@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "name": "拳打脚踢·默认桌规",
+  "base": 1,
+  "cap": 8,
+  "readyMultiplier": 2,
+  "directKong": 2,
+  "addedKong": 1,
+  "concealedKong": 2,
+  "buyHorse": false,
+  "drawCheck": false
+}

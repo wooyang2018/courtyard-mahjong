@@ -1,0 +1,13 @@
+{
+  "height": 1080,
+  "networkTest": "Sampled process TCP connections; system network adapter was not disabled.",
+  "width": 1920,
+  "executable": "D:\\Workspace\\QuanDaJiaoTi\\Builds\\Windows\\QuanDaJiaoTi\\Binaries\\Win64\\QuanDaJiaoTi.exe",
+  "standalone": true,
+  "completed": true,
+  "observedUdpEndpoints": 0,
+  "nextHand": true,
+  "performance": "[2026.10.18-15.42.06:544][646]LogTemp: Display: MJ_PERF avg_fps=58.32 p95_ms=16.67 samples=352",
+  "observedExternalTcpConnections": 0,
+  "resultDismissedAndReopened": true
+}

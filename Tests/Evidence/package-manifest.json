@@ -1,0 +1,42 @@
+[
+  {
+    "file": "QuanDaJiaoTi.exe",
+    "bytes": 171520,
+    "sha256": "77B3362FD9C96CE53EFBCE092D5A8CA8D5E74672EBFDB3C9494F0915B2B32AFC"
+  },
+  {
+    "file": "Prerequisites\\VC_redist.x64.exe",
+    "bytes": 18731856,
+    "sha256": "843068991DAAA1F73AD9F6239BCE4D0F6A07A51F18C37EA2A867E9BECA71295C"
+  },
+  {
+    "file": "QuanDaJiaoTi\\Binaries\\Win64\\QuanDaJiaoTi.exe",
+    "bytes": 331533312,
+    "sha256": "2D96D307C0231CFC759765A5B214452B6A3FE7BB5947D61DE2B143E83703EDE3"
+  },
+  {
+    "file": "QuanDaJiaoTi\\Content\\Paks\\global.ucas",
+    "bytes": 3207168,
+    "sha256": "533586DC045AA298D97E7950A25C5627A8A767B0F18D88145975F60253EF4427"
+  },
+  {
+    "file": "QuanDaJiaoTi\\Content\\Paks\\global.utoc",
+    "bytes": 782,
+    "sha256": "1AD73A187DF44F3240F9D9A8377B2FC24B01AEBE2F58992C48090A6E8E4EC4FD"
+  },
+  {
+    "file": "QuanDaJiaoTi\\Content\\Paks\\QuanDaJiaoTi-Windows.pak",
+    "bytes": 12370439,
+    "sha256": "17B7B49F2766F53D745BC5B0D3FE8842D443BAFBD403C3C1444B3C88B817A38D"
+  },
+  {
+    "file": "QuanDaJiaoTi\\Content\\Paks\\QuanDaJiaoTi-Windows.ucas",
+    "bytes": 122423584,
+    "sha256": "BC43E3C2B7D3765292140E804CFDE00C45D619C3B460BB4A1142BAA50331CC97"
+  },
+  {
+    "file": "QuanDaJiaoTi\\Content\\Paks\\QuanDaJiaoTi-Windows.utoc",
+    "bytes": 126678,
+    "sha256": "F7F26F842FBFAF5A34E3C83FB12C1E2EB35A978B3E945C139E4B61F6504CE953"
+  }
+]

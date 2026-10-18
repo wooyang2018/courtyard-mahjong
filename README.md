@@ -1,0 +1,61 @@
+# 拳打脚踢
+
+UE 5.8.1 三人地方麻将：Windows 离线单机，你与竹影、松风两名电脑玩家对局。
+采用已确认的“拳打脚踢·默认桌规 v1”，不是对所有孝感、随州牌桌规则的统一声明。
+
+## 运行
+
+双击根目录 `开始游戏.cmd`，或运行 `Builds/Windows/QuanDaJiaoTi.exe`。
+**拷贝给另一台电脑时带上整个 `Builds/Windows` 文件夹，不要只复制 exe。**
+不需要 UE 编辑器、Blender、账号或联网。缺少 VC++ 运行库时，可运行包内
+`Prerequisites/VC_redist.x64.exe`。它来自本机 Visual Studio 的官方可再发行组件，
+只随包提供，不会被游戏自动安装。
+也可从 [Microsoft 官方说明](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist/)
+获取对应的 x64 运行库。
+
+## 操作
+
+- 单击选择手牌，再次点击确认出牌；摸进的牌单独摆在右侧。
+- 到你响应时，按“碰 / 杠 / 胡 / 过”。系统只提供合法操作。
+- 选中能让手牌听牌的弃牌后，按“亮倒”，阅读确认再执行；亮倒后不能换手牌。
+- 设置可保存音量、电脑节奏、出牌确认方式和画质。
+- 若切换为单击出牌，按住 Shift 点击可只选牌，用于亮倒。
+- 结算支持滚动查看账单，按“继续下一局”保留累计分数。
+- 返回主菜单会放弃当前未完成牌局；退出时不保存中途牌局。
+- Alt+Enter 切换全屏。建议使用 16:9，支持 720p / 1080p / 1440p。
+
+## 开发与复现
+
+- 工程：`QuanDaJiaoTi.uproject`；UE 安装路径：`D:/Software/UE_5.8`。
+- `Scripts/build-editor.ps1` 编译编辑器模块。
+- `Scripts/test-core.cmd 1000 full` 用 VS C++ 编译规则测试并完成 1,000 局正式 AI 对局。
+- `Scripts/package.ps1` 编译、烘焙、打包到 `Builds/Windows`。
+- `Scripts/create_art.py` 用 Blender 后台生成 `.blend` / FBX 原创源资产。
+- `Scripts/render_faces.py` 从同一份 Blender 源模型渲染透明手牌图。
+- `Scripts/import_art.py` 在 UE Python 中导入资产、生成材质、UMG 子蓝图和初始地图。
+- `Scripts/validate-package.ps1` 验证独立包菜单、设置、完整对局、结算、续局及截图。
+
+构建脚本中的工具路径对应本机安装位置，换机器时修改脚本开头的路径即可。
+游戏运行本身不依赖这些路径。
+
+## 文件与设计
+
+- `Source/QuanDaJiaoTi/MahjongCore.*`：不依赖 UE 的 C++ 规则、状态机与 AI。
+- `Source/QuanDaJiaoTi/MahjongGame.*`：UE 运行时、UMG 交互、3D 表现。
+- `Content/Mahjong/UI/WBP_Table` 与 `BP_MahjongGame`：可在 UE 中继续扩展的子蓝图。
+- `Content/Rules/default-v1.json`：版本、底分、封顶、亮倒与杠分参数。
+- `SourceArt/Mahjong.blend`：原创建模源文件，含牌体、21 种牌面、牌背、桌面、骰子。
+- `docs/规则说明.md`：准确的计分及边界定义。
+- `Tests/Evidence`：测试输出、导入尺寸报告和实际游戏截图。
+
+已结束牌局的种子、庄家、操作序列、支付账单在本地 `Saved/Records/`。
+打包版的 Saved 目录可能由 UE 重定向到 `%LOCALAPPDATA%/QuanDaJiaoTi/Saved/`。
+设置同样保存在 UE 的本地用户配置中。
+
+## 资产与依赖
+
+模型、牌面、UI 排版及音效均为本工程原创。Blender 使用系统字体生成“中 / 發”的
+轮廓网格，不分发系统字体。游戏中文字体为 UE 随附的 Droid Sans Fallback，
+随包保留其 Apache 许可文本。UE 本身适用 Epic 的许可。
+
+首版没有联机、买马、漂分、荒庄查叫、付费服务和排行榜。

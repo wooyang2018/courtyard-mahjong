@@ -1,0 +1,12 @@
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Builds/
+.vs/
+*.sln
+Tests/bin/
+/*.log
+*.blend1
+/Build/**/FileOpenOrder/
+**/runtime-backup-*.log

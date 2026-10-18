@@ -1,0 +1,16 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.8",
+  "Category": "Games",
+  "Description": "拳打脚踢 · 三人地方麻将",
+  "Modules": [{"Name":"QuanDaJiaoTi","Type":"Runtime","LoadingPhase":"Default"}],
+  "Plugins": [
+    {"Name":"PythonScriptPlugin","Enabled":true,"TargetAllowList":["Editor"]},
+    {"Name":"EditorScriptingUtilities","Enabled":true,"TargetAllowList":["Editor"]},
+    {"Name":"UdpMessaging","Enabled":false},
+    {"Name":"TcpMessaging","Enabled":false},
+    {"Name":"OnlineServicesEOS","Enabled":false},
+    {"Name":"OnlineSubsystemEOS","Enabled":false},
+    {"Name":"EOSShared","Enabled":false}
+  ]
+}
