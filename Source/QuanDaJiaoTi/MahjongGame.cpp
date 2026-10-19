@@ -1,4 +1,18 @@
 #include "MahjongGame.h"
+#include "Async/Async.h"
+#include <random>
+#include <fstream>
+#include <filesystem>
+
+// Worker owns only ordinary C++ values. It never captures a UObject or the live Match.
+struct FMahjongSearchJob {
+    mj::Observation View;
+    mj::SearchResult Result;
+    std::atomic<bool> Cancel=false,Done=false;
+    uint64 Generation=0,Seed=0;
+    int Revision=0,Actor=0;
+    std::string ReceiptPath;
+};
 #include "Blueprint/WidgetTree.h"
 #include "Components/CanvasPanel.h"
 #include "Components/CanvasPanelSlot.h"
@@ -170,7 +184,7 @@ void UGameBoardWidget::Command(const FString& C){
     else if(C=="close"){G->RulesOpen=G->Settings=G->ConfirmQuit=G->ConfirmReady=false;if(G->Game.phase==mj::Phase::Finished)G->ResultOpen=false;}
     else if(C=="result"){G->ResultOpen=true;}
     else if(C=="quit"){if(G->Playing && G->Game.phase==mj::Phase::Finished){G->Playing=false;G->RebuildPieces();}else if(G->Playing)G->ConfirmQuit=true;else UKismetSystemLibrary::QuitGame(this,GetOwningPlayer(),EQuitPreference::Quit,false);}
-    else if(C=="leave"){G->Playing=false;G->ConfirmQuit=false;G->RebuildPieces();}
+    else if(C=="leave"){G->CancelSearch();G->Playing=false;G->ConfirmQuit=false;G->RebuildPieces();}
     else if(C=="vol-"){G->Volume=FMath::Max(0.f,G->Volume-0.1f);G->SavePreferences();}
     else if(C=="vol+"){G->Volume=FMath::Min(1.f,G->Volume+0.1f);G->SavePreferences();}
     else if(C=="speed"){G->Fast=!G->Fast;G->SavePreferences();}
@@ -185,6 +199,7 @@ void UGameBoardWidget::Command(const FString& C){
 AMahjongGameMode::AMahjongGameMode(){PrimaryActorTick.bCanEverTick=true;DefaultPawnClass=nullptr;}
 void AMahjongGameMode::BeginPlay(){
     Super::BeginPlay();Smoke=FParse::Param(FCommandLine::Get(),TEXT("MjSmoke"));
+    SmokeLayout=FParse::Param(FCommandLine::Get(),TEXT("MjSmokeLayout"));
     GConfig->GetFloat(TEXT("Mahjong"),TEXT("Volume"),Volume,GGameUserSettingsIni);GConfig->GetBool(TEXT("Mahjong"),TEXT("Fast"),Fast,GGameUserSettingsIni);
     GConfig->GetBool(TEXT("Mahjong"),TEXT("TwoClick"),TwoClick,GGameUserSettingsIni);
     FString RulesText;if(FFileHelper::LoadFileToString(RulesText,*(FPaths::ProjectContentDir()/TEXT("Rules/default-v1.json")))){TSharedPtr<FJsonObject> R;auto Reader=TJsonReaderFactory<>::Create(RulesText);if(FJsonSerializer::Deserialize(Reader,R) && R.IsValid()){
@@ -227,7 +242,7 @@ void AMahjongGameMode::RebuildPieces(){
     for(size_t i=0;i<Game.wall.size();++i)Piece(0,FVector(-46+float(i/2)*4.4f,43,float(i%2)*1.9f),FRotator::ZeroRotator,true);
     for(int p=0;p<3;++p){
         const auto& P=Game.players[p];
-        if(p>0){for(size_t i=0;i<P.hand.size();++i){bool visible=P.ready || Game.phase==mj::Phase::Finished;float x=p==1?58:-58;float y=-33+float(i)*5.0f;Piece(visible?P.hand[i]:0,FVector(x,y,0),FRotator(0,p==1?90:-90,0),!visible);}}
+        if(p>0){bool DrawHidden=false;for(size_t i=0;i<P.hand.size();++i){bool hiddenDraw=P.ready&&!DrawHidden&&P.drawn>=0&&P.hand[i]==P.drawn;if(hiddenDraw)DrawHidden=true;bool visible=(P.ready&&!hiddenDraw) || Game.phase==mj::Phase::Finished;float x=p==1?58:-58;float y=-33+float(i)*5.0f;Piece(visible?P.hand[i]:0,FVector(x,y,0),FRotator(0,p==1?90:-90,0),!visible);}}
         for(size_t i=0;i<P.river.size();++i){FVector Pos;FRotator Rot=FRotator::ZeroRotator;int col=int(i)%7,row=int(i)/7;
             if(p==0)Pos=FVector(-14+col*4.3f,-33+row*6,0);
             else if(p==1){Pos=FVector(44-row*5.4f,-18+col*5.5f,0);Rot.Yaw=90;}
@@ -243,13 +258,14 @@ void AMahjongGameMode::RebuildPieces(){
     HideUnused();
 }
 void AMahjongGameMode::Start(bool Reset){
+    CancelSearch();++MatchGeneration;SearchRecords.Empty();
     Playing=true;Selected=-1;Notice.Empty();RulesOpen=Settings=ConfirmQuit=ConfirmReady=false;ResultOpen=true;
     PreviousMelds={};
     uint32 Seed=uint32(FDateTime::UtcNow().GetTicks());FParse::Value(FCommandLine::Get(),TEXT("MjSeed="),Seed);
     int Dealer=Reset?int(Seed%3):Game.nextDealer;Game.Start(Seed+uint32(HandNumber)*7919,Dealer,Reset);HandNumber=Reset?1:HandNumber+1;AiClock=0;Refresh();
 }
 void AMahjongGameMode::Execute(mj::Action A){
-    if(Game.Submit(0,A)){Selected=-1;Notice.Empty();PlayClick();AiClock=0;Refresh();}
+    if(Game.Submit(0,A)){CancelSearch();Selected=-1;Notice.Empty();PlayClick();AiClock=0;Refresh();}
     else{Notice=TEXT("当前不能执行此操作，请选择允许的牌。 ");Board->Refresh();}
 }
 void AMahjongGameMode::Refresh(){RebuildPieces();SeenRevision=Game.revision;if(Board)Board->Refresh();if(Playing && Game.phase==mj::Phase::Finished)ExportLog();}
@@ -257,13 +273,28 @@ void AMahjongGameMode::PlayClick(){if(ClickSound)UGameplayStatics::PlaySound2D(t
 void AMahjongGameMode::SavePreferences(){GConfig->SetFloat(TEXT("Mahjong"),TEXT("Volume"),Volume,GGameUserSettingsIni);GConfig->SetBool(TEXT("Mahjong"),TEXT("Fast"),Fast,GGameUserSettingsIni);GConfig->SetBool(TEXT("Mahjong"),TEXT("TwoClick"),TwoClick,GGameUserSettingsIni);GConfig->Flush(false,GGameUserSettingsIni);}
 void AMahjongGameMode::ExportLog(){
     FString Out=TEXT("rules=default-v1\n");for(auto Line:Game.log)Out+=S(Line)+TEXT("\n");
+    Out+=TEXT("\nAI searches:\n");for(const auto& Record:SearchRecords)Out+=Record+TEXT("\n");
     Out+=TEXT("\nPayments:\n");for(auto Pay:Game.payments)Out+=FString::Printf(TEXT("%d -> %d : %d "),Pay.from,Pay.to,Pay.amount)+S(Pay.reason)+TEXT("\n");
     FString Dir=FPaths::ProjectSavedDir()/TEXT("Records");IFileManager::Get().MakeDirectory(*Dir,true);FFileHelper::SaveStringToFile(Out,*(Dir/FString::Printf(TEXT("hand-%u-%d.txt"),Game.seed,HandNumber)),FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
 }
+void AMahjongGameMode::CancelSearch(){
+    if(SearchJob){SearchJob->Cancel.store(true);SearchRecords.Add(FString::Printf(TEXT("cancel generation=%llu revision=%d actor=%d seed=%llu"),SearchJob->Generation,SearchJob->Revision,SearchJob->Actor,SearchJob->Seed));SearchJob.reset();}
+}
+void AMahjongGameMode::EndPlay(const EEndPlayReason::Type Reason){CancelSearch();Super::EndPlay(Reason);}
 void AMahjongGameMode::Tick(float Dt){
     Super::Tick(Dt);SmokeAge+=Dt;
     for(int i=0;i<PieceCursor;++i)if(Pieces[i])Pieces[i]->SetActorLocation(FMath::VInterpTo(Pieces[i]->GetActorLocation(),PieceTargets[i],Dt,14));
     if(Smoke){
+        if(!SmokeAsyncChecked&&SearchJob&&!SearchJob->Done.load(std::memory_order_acquire)){
+            SmokeCancelledJob=SearchJob;auto OldGeneration=MatchGeneration;
+            Board->Command(TEXT("quit"));Board->Command(TEXT("leave"));Board->Command(TEXT("start"));SmokeAsyncChecked=true;
+            if(!SmokeCancelledJob->Cancel.load()||SearchJob||MatchGeneration==OldGeneration){UE_LOG(LogTemp,Error,TEXT("MJ_SMOKE_CANCEL_FAILED"));}
+            else{UE_LOG(LogTemp,Display,TEXT("MJ_SMOKE_CANCEL_PASSED"));}
+        }
+        if(SmokeCancelledJob&&SmokeCancelledJob->Done.load(std::memory_order_acquire)){
+            if(SmokeCancelledJob->Result.cancelled&&SmokeCancelledJob->Generation!=MatchGeneration){UE_LOG(LogTemp,Display,TEXT("MJ_SMOKE_STALE_PASSED"));}
+            else{UE_LOG(LogTemp,Error,TEXT("MJ_SMOKE_STALE_FAILED"));}SmokeCancelledJob.reset();
+        }
         if(SmokeAge>5)FrameSamples.Add(Dt);
         if(SmokeAge>2 && SmokeAge-Dt<=2)FScreenshotRequest::RequestScreenshot(TEXT("Menu.png"),true,false);
         if(SmokeAge>3 && SmokeAge-Dt<=3)Board->Command(TEXT("settings"));
@@ -272,6 +303,7 @@ void AMahjongGameMode::Tick(float Dt){
         if(SmokeAge>4 && !Playing)Board->Command(TEXT("start"));
         if(SmokeAge>6 && SmokeAge-Dt<=6)FScreenshotRequest::RequestScreenshot(TEXT("Table.png"),true,false);
         if(SmokeAge>8.8f && SmokeAge-Dt<=8.8f)FScreenshotRequest::RequestScreenshot(TEXT("Midgame.png"),true,false);
+        if(SmokeLayout&&SmokeAge>12&&SmokeAsyncChecked&&!SmokeCancelledJob){CancelSearch();UE_LOG(LogTemp,Display,TEXT("MJ_LAYOUT_COMPLETE"));FPlatformMisc::RequestExit(false);return;}
         if(SmokeStage==0 && SmokeAge>8 && AiClock>=0.10f && Playing && Game.phase!=mj::Phase::Finished){auto V=Game.View(0);if(!V.legal.empty()){
             auto A=mj::Decide(V);
             if(A.kind==mj::Kind::Discard){Selected=-1;Board->Command(FString::Printf(TEXT("tile:%d"),A.tile));if(TwoClick)Board->Command(FString::Printf(TEXT("tile:%d"),A.tile));}
@@ -290,10 +322,34 @@ void AMahjongGameMode::Tick(float Dt){
             if(!FrameSamples.IsEmpty()){float Sum=0;for(float V:FrameSamples)Sum+=V;FrameSamples.Sort();UE_LOG(LogTemp,Display,TEXT("MJ_PERF avg_fps=%.2f p95_ms=%.2f samples=%d"),FrameSamples.Num()/Sum,FrameSamples[FMath::Min(FrameSamples.Num()-1,int(FrameSamples.Num()*.95f))]*1000,FrameSamples.Num());}
             Smoke=false;SmokeAge=-2;
         }
-        if(SmokeAge>100){UE_LOG(LogTemp,Error,TEXT("MJ_SMOKE_TIMEOUT"));FPlatformMisc::RequestExit(false);}
+        if(SmokeAge>7200){UE_LOG(LogTemp,Error,TEXT("MJ_SMOKE_TIMEOUT"));FPlatformMisc::RequestExit(false);}
     }
     if(!Smoke && SmokeAge<0){if(SmokeAge+Dt>=0){UE_LOG(LogTemp,Display,TEXT("MJ_SMOKE_COMPLETE"));FPlatformMisc::RequestExit(false);}return;}
     if(!Playing || Game.phase==mj::Phase::Finished || Settings || RulesOpen || ConfirmQuit || ConfirmReady)return;
-    AiClock+=Dt;if(AiClock<(Smoke?0.10f:(Fast?0.12f:AiDelay)))return;
-    for(int a=1;a<3;++a){auto V=Game.View(a);if(V.legal.empty())continue;auto A=mj::Decide(V);Game.Submit(a,A);PlayClick();AiClock=0;Refresh();break;}
+    AiClock+=Dt;
+    if(SearchJob){
+        if(SearchJob->Generation!=MatchGeneration||SearchJob->Revision!=Game.revision){CancelSearch();return;}
+        if(!SearchJob->Done.load(std::memory_order_acquire))return;
+        if(AiClock<(Fast?0.12f:AiDelay))return;
+        auto Job=SearchJob;SearchJob.reset();
+        FString Record=FString::Printf(TEXT("generation=%llu revision=%d actor=%d "),Job->Generation,Job->Revision,Job->Actor)+S(mj::DescribeSearch(Job->Result));SearchRecords.Add(Record);UE_LOG(LogTemp,Display,TEXT("MJ_AI %s"),*Record);
+        if(Job->Result.cancelled)return;
+        Notice.Empty();if(Game.Submit(Job->Actor,Job->Result.action)){PlayClick();AiClock=0;Refresh();}else{Notice=TEXT("电脑操作已过期，正在重新计算。");Board->Refresh();}return;
+    }
+    for(int a=1;a<3;++a){auto V=Game.View(a);if(V.legal.empty())continue;
+        auto Job=std::make_shared<FMahjongSearchJob>();Job->View=std::move(V);Job->Actor=a;Job->Revision=Game.revision;Job->Generation=MatchGeneration;
+        std::random_device Random;Job->Seed=(uint64(Random())<<32)^uint64(Random());SearchJob=Job;Notice=TEXT("电脑思考中……");Board->Refresh();
+        if(Smoke&&!SmokeAsyncChecked)FScreenshotRequest::RequestScreenshot(TEXT("Thinking.png"),true,false);
+        FString ReceiptDir=FPaths::ProjectSavedDir()/TEXT("Records/AI");IFileManager::Get().MakeDirectory(*ReceiptDir,true);
+        FString ReceiptPath=FPaths::ConvertRelativePathToFull(ReceiptDir/FString::Printf(TEXT("%llu-%d-%d-%llu.txt"),MatchGeneration,Job->Revision,a,Job->Seed));Job->ReceiptPath=TCHAR_TO_UTF8(*ReceiptPath);
+        FString Replay=FString::Printf(TEXT("rules=%d,%d,%d,%d,%d,%d,%d\nReplay prefix:\n"),Game.rules.version,Game.rules.base,Game.rules.cap,Game.rules.readyMultiplier,Game.rules.directKong,Game.rules.addedKong,Game.rules.concealedKong);
+        for(const auto& Line:Game.log)Replay+=S(Line)+TEXT("\n");Replay+=TEXT("Search receipt:\n");
+        FFileHelper::SaveStringToFile(Replay,*ReceiptPath,FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
+        Async(EAsyncExecution::ThreadPool,[Job](){
+            try{Job->Result=mj::DecideSearch(Job->View,Job->Seed,{},&Job->Cancel);}
+            catch(const std::exception& Error){Job->Result.seed=Job->Seed;Job->Result.action=mj::DecideFast(Job->View);Job->Result.fallback=true;Job->Result.reason=Error.what();}
+            std::ofstream Receipt(std::filesystem::u8path(Job->ReceiptPath),std::ios::app);Receipt<<"generation="<<Job->Generation<<" revision="<<Job->Revision<<" actor="<<Job->Actor<<"\n"<<mj::DescribeSearch(Job->Result);
+            Job->Done.store(true,std::memory_order_release);
+        });break;
+    }
 }

@@ -1,21 +1,23 @@
-param([int]$Width=1920,[int]$Height=1080,[switch]$Editor)
+param([int]$Width=1920,[int]$Height=1080,[switch]$Editor,[switch]$LayoutOnly)
 $ErrorActionPreference = 'Stop'
 $taskProject = Split-Path $PSScriptRoot -Parent
 $taskEvidence = Join-Path $taskProject "Tests/Evidence/${Width}x${Height}"
 New-Item -ItemType Directory -Path $taskEvidence -Force | Out-Null
 $taskLog = Join-Path $taskEvidence 'runtime.log'
 $taskArgs = @('-windowed','-ForceRes',"-ResX=$Width","-ResY=$Height",'-RenderOffscreen','-unattended','-nosplash','-MjSmoke','-MjSeed=42',"-abslog=$taskLog",'-SaveToUserDir')
+if ($LayoutOnly) { $taskArgs += '-MjSmokeLayout' }
 if ($Editor) {
     $taskExe = 'D:/Software/UE_5.8/Engine/Binaries/Win64/UnrealEditor.exe'
     $taskArgs = @("$taskProject/QuanDaJiaoTi.uproject",'/Game/Maps/Table','-game') + $taskArgs
 } else {
     $taskExe = Join-Path $taskProject 'Builds/Windows/QuanDaJiaoTi/Binaries/Win64/QuanDaJiaoTi.exe'
-    if (Get-Process UnrealEditor -ErrorAction SilentlyContinue) { throw 'Close the editor before standalone package acceptance.' }
+    $taskEditors = Get-CimInstance Win32_Process -Filter "Name='UnrealEditor.exe'" | Where-Object { $_.CommandLine -like '*QuanDaJiaoTi.uproject*' }
+    if ($taskEditors) { throw 'Close this project editor before standalone package acceptance.' }
 }
 $taskScreens = Join-Path $env:LOCALAPPDATA 'QuanDaJiaoTi/Saved/Screenshots'
 $taskStartedAt = Get-Date
 $taskProc = Start-Process -FilePath $taskExe -ArgumentList $taskArgs -WindowStyle Hidden -PassThru
-$taskDeadline = (Get-Date).AddSeconds(150)
+$taskDeadline = (Get-Date).AddSeconds(7350)
 $taskConnections = @()
 $taskUdpObservations = 0
 while (-not $taskProc.HasExited) {
@@ -28,9 +30,14 @@ while (-not $taskProc.HasExited) {
 $taskProc.WaitForExit()
 if ($taskProc.ExitCode -ne 0) { throw "Game exit code: $($taskProc.ExitCode)" }
 $taskOutput = Get-Content -LiteralPath $taskLog -Raw
-if ($taskOutput -notmatch 'MJ_SMOKE_COMPLETE' -or $taskOutput -notmatch 'MJ_SMOKE_NEXT_PASSED' -or $taskOutput -notmatch 'MJ_SMOKE_RESULT_PASSED' -or $taskOutput -match 'MJ_SMOKE_.*FAILED|MJ_SMOKE_TIMEOUT|Fatal error') { throw 'Runtime acceptance failed; inspect runtime.log.' }
+if ($taskOutput -notmatch 'MJ_SMOKE_CANCEL_PASSED' -or $taskOutput -notmatch 'MJ_SMOKE_STALE_PASSED' -or $taskOutput -match 'MJ_SMOKE_.*FAILED|MJ_SMOKE_TIMEOUT|Fatal error') { throw 'Runtime acceptance failed; inspect runtime.log.' }
+if ($LayoutOnly) {
+    if ($taskOutput -notmatch 'MJ_LAYOUT_COMPLETE') { throw 'Layout acceptance failed' }
+} elseif ($taskOutput -notmatch 'MJ_SMOKE_COMPLETE' -or $taskOutput -notmatch 'MJ_SMOKE_NEXT_PASSED' -or $taskOutput -notmatch 'MJ_SMOKE_RESULT_PASSED') { throw 'Full-match acceptance failed' }
 $taskFiles = @(Get-ChildItem -LiteralPath $taskScreens -Recurse -Filter '*.png' -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -ge $taskStartedAt })
-foreach ($taskName in @('Menu.png','Settings.png','Table.png','Midgame.png','Result.png')) {
+$taskNames = @('Menu.png','Settings.png','Table.png','Midgame.png','Thinking.png')
+if (-not $LayoutOnly) { $taskNames += 'Result.png' }
+foreach ($taskName in $taskNames) {
     $taskImage = $taskFiles | Where-Object Name -eq $taskName | Select-Object -First 1
     if (-not $taskImage) { throw "Missing screenshot: $taskName" }
     Add-Type -AssemblyName System.Drawing
@@ -41,10 +48,10 @@ foreach ($taskName in @('Menu.png','Settings.png','Table.png','Midgame.png','Res
 }
 $taskSummary = @{
     width=$Width; height=$Height; executable=$taskExe; standalone=(-not $Editor);
-    completed=$true; nextHand=$true; resultDismissedAndReopened=$true; observedExternalTcpConnections=$taskConnections.Count;
+    completed=$true; fullMatch=(-not $LayoutOnly); nextHand=(-not $LayoutOnly); resultDismissedAndReopened=(-not $LayoutOnly); cancelledSearch=$true; staleSearchDiscarded=$true; observedExternalTcpConnections=$taskConnections.Count;
     observedUdpEndpoints=$taskUdpObservations;
     networkTest='Sampled process TCP connections; system network adapter was not disabled.';
-    performance=($taskOutput -split "`n" | Where-Object { $_ -match 'MJ_PERF' } | Select-Object -Last 1).Trim()
+    performance=($taskOutput -split "`n" | Where-Object { $_ -match 'MJ_PERF' } | Select-Object -Last 1)
 }
 $taskSummary | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $taskEvidence 'result.json') -Encoding utf8
 $taskSummary | Format-List

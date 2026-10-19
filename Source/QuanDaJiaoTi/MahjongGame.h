@@ -4,6 +4,8 @@
 #include "Blueprint/UserWidget.h"
 #include "Components/Button.h"
 #include "MahjongCore.h"
+#include "MahjongAI.h"
+#include <memory>
 #include "MahjongGame.generated.h"
 
 class UCanvasPanel;
@@ -16,6 +18,7 @@ class USoundBase;
 class UStaticMesh;
 class UBorder;
 class UGameBoardWidget;
+struct FMahjongSearchJob;
 
 UCLASS()
 class QUANDAJIAOTI_API UMahjongActionButton : public UButton {
@@ -52,6 +55,7 @@ public:
     AMahjongGameMode();
     virtual void BeginPlay() override;
     virtual void Tick(float DeltaSeconds) override;
+    virtual void EndPlay(const EEndPlayReason::Type Reason) override;
     mj::Match Game;
     UPROPERTY() TObjectPtr<UGameBoardWidget> Board;
     UPROPERTY() TArray<TObjectPtr<AActor>> Pieces;
@@ -74,11 +78,18 @@ public:
     void SavePreferences();
     void ExportLog();
     void Execute(mj::Action Action);
+    void CancelSearch();
 private:
+    std::shared_ptr<FMahjongSearchJob> SearchJob;
+    uint64 MatchGeneration=0;
+    TArray<FString> SearchRecords;
     void BuildScene();
     AActor* Piece(int Tile,FVector Position,FRotator Rotation,bool Back=false,FVector Scale=FVector::OneVector);
     FVector CameraLocation;
     bool Smoke=false;
+    bool SmokeLayout=false;
+    bool SmokeAsyncChecked=false;
+    std::shared_ptr<FMahjongSearchJob> SmokeCancelledJob;
     float SmokeAge=0;
     int SmokeStage=0;
     float SmokeResultAt=0;

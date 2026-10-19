@@ -1,0 +1,17 @@
+{
+  "games": 21,
+  "complete_seeds": 7,
+  "incomplete_games": 7,
+  "mean_net": -0.14285714285714282,
+  "cluster_bootstrap_95": [
+    -0.8571428571428571,
+    0.6190476190476191
+  ],
+  "hu_rate": 0.23809523809523808,
+  "deal_in_rate": 0.09523809523809523,
+  "mean_package_loss": 0,
+  "mean_seconds": 303.0322761904762,
+  "fallbacks": 0,
+  "production_budget": true,
+  "accepted": false
+}

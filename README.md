@@ -28,7 +28,10 @@ UE 5.8.1 三人地方麻将：Windows 离线单机，你与竹影、松风两名
 
 - 工程：`QuanDaJiaoTi.uproject`；UE 安装路径：`D:/Software/UE_5.8`。
 - `Scripts/build-editor.ps1` 编译编辑器模块。
-- `Scripts/test-core.cmd 1000 full` 用 VS C++ 编译规则测试并完成 1,000 局正式 AI 对局。
+- `Scripts/test-core.cmd 1000 full` 用 VS C++ 编译规则测试并完成 1,000 局旧策略回归对局。
+- `Scripts/test-ai.cmd 1000` 验证增强策略的信息边界、终局搜索、取消及 1,000 局快速推进。
+- `Scripts/replay-ai.cmd <搜索记录.txt>` 重放本局操作并核对已完成搜索的全部候选统计。
+- 强策略的算法、6,000 局验收命令和当前进度见 [强策略 AI](docs/强策略AI.md)。
 - `Scripts/package.ps1` 编译、烘焙、打包到 `Builds/Windows`。
 - `Scripts/create_art.py` 用 Blender 后台生成 `.blend` / FBX 原创源资产。
 - `Scripts/render_faces.py` 从同一份 Blender 源模型渲染透明手牌图。
@@ -40,7 +43,8 @@ UE 5.8.1 三人地方麻将：Windows 离线单机，你与竹影、松风两名
 
 ## 文件与设计
 
-- `Source/QuanDaJiaoTi/MahjongCore.*`：不依赖 UE 的 C++ 规则、状态机与 AI。
+- `Source/QuanDaJiaoTi/MahjongCore.*`：不依赖 UE 的 C++ 规则、状态机与固定旧策略。
+- `Source/QuanDaJiaoTi/MahjongAI.*`：公平观察下的牌理、未知牌采样与期望净得分搜索。
 - `Source/QuanDaJiaoTi/MahjongGame.*`：UE 运行时、UMG 交互、3D 表现。
 - `Content/Mahjong/UI/WBP_Table` 与 `BP_MahjongGame`：可在 UE 中继续扩展的子蓝图。
 - `Content/Rules/default-v1.json`：版本、底分、封顶、亮倒与杠分参数。

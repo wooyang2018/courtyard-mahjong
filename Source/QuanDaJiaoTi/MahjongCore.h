@@ -22,6 +22,8 @@ struct Player {
     std::vector<int> lockedWaits;
 };
 struct Rules { int version=1, base=1, cap=8, readyMultiplier=2, directKong=2, addedKong=1, concealedKong=2; };
+enum class EventKind { Draw, Discard, Ready, Pong, KongOpen, KongAdded, KongClosed };
+struct PublicEvent { EventKind kind; int actor; int tile=-1; };
 struct Pattern { std::string name; int multiplier; };
 struct Win {
     bool valid=false;
@@ -40,6 +42,13 @@ struct Observation {
     std::array<std::vector<int>,3> rivers;
     std::array<bool,3> ready{};
     std::array<int,3> handSizes{};
+    // Other ready hands exclude their uncommitted draw. Concealed kong kinds use tile=-1.
+    std::array<std::vector<int>,3> knownHands;
+    std::array<int,3> scores{};
+    std::vector<PublicEvent> history;
+    Rules rules;
+    int dealer=0, chain=0;
+    bool afterKong=false, kongDiscard=false, pendingAdded=false;
     std::vector<Action> legal;
 };
 Counts Count(const std::vector<int>& hand);
@@ -47,6 +56,7 @@ Win Evaluate(const Player& player, int winningTile, bool selfDraw, bool afterKon
 std::vector<int> Waits(const Player& player);
 int Shanten(const std::vector<int>& hand, int meldCount);
 Action Decide(const Observation& view);
+Action DecideLegacy(const Observation& view);
 std::string TileName(int tile);
 std::string ActionName(Kind kind);
 
@@ -59,6 +69,8 @@ public:
     std::vector<int> wall;
     std::vector<Payment> payments;
     std::vector<std::string> log;
+    std::vector<PublicEvent> history;
+    bool simulation=false;
     std::vector<int> winners;
     std::array<Win,3> winningHands;
     Phase phase=Phase::Finished;
@@ -68,9 +80,11 @@ public:
     bool afterKong=false, kongDiscard=false, pendingAdded=false;
     std::string message;
     void Start(uint32_t newSeed, int newDealer, bool resetScores=false);
-    std::vector<Action> Legal(int actor) const;
+    std::vector<Action> Legal(int actor,bool includeReady=true) const;
+    bool IsLegal(int actor,Action action) const;
     bool Submit(int actor, Action action);
-    Observation View(int actor) const;
+    Observation View(int actor,bool includeReady=true) const;
+    static Match Sampled(const Observation& view,const std::array<Player,3>& sampled,const std::vector<int>& sampledWall);
     bool Invariant(std::string* error=nullptr) const;
 private:
     std::array<int,3> responseState{};

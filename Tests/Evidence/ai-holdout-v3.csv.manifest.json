@@ -1,0 +1,14 @@
+{
+  "first_seed": 300000,
+  "seeds": 2000,
+  "games": 6000,
+  "min_simulations": 4096,
+  "max_simulations": 65536,
+  "sources": {
+    "Source/QuanDaJiaoTi/MahjongCore.cpp": "1a6b7b3c2315eeee9294d275a7b4540d4e71eb129948c97b4c5404c1043fe6f2",
+    "Source/QuanDaJiaoTi/MahjongCore.h": "d362158c9d1c9478031369acf56c3beb1d4b05286a53b85100accdda773a89d4",
+    "Source/QuanDaJiaoTi/MahjongAI.cpp": "6906df1dedbb315ed60fe41e5e2065e9a97ca1e94c310d65c4a4a624b66e120f",
+    "Source/QuanDaJiaoTi/MahjongAI.h": "e6eba47947327e39df13fdf106cbb3a59e44a74210df1f556f3918590a9f70e4",
+    "Tests/AIBenchmark.cpp": "87813201b19eec28b02d104aa89ec2a73257c3873cb421ec952b43099e4f1723"
+  }
+}
