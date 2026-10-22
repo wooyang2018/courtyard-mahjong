@@ -1,0 +1,14 @@
+{
+    "running":  true,
+    "writers":  1,
+    "workerPid":  [
+                      20104
+                  ],
+    "completedGames":  51,
+    "targetGames":  6000,
+    "completeSeedGroups":  15,
+    "fallbackDecisions":  0,
+    "lastGameWrite":  "2026-10-22T08:32:02.6708667+08:00",
+    "lastSearchWrite":  "2026-10-22T08:32:02.6708667+08:00",
+    "finalReportExists":  false
+}

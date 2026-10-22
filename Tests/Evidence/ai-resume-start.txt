@@ -1,0 +1,38 @@
+
+
+Name  : workerPid
+Value : 20104
+
+Name  : workerCreatedAt
+Value : 2026-10-22T08:25:38.0105480+08:00
+
+Name  : launcherPid
+Value : 54436
+
+Name  : commandLine
+Value : D:\Workspace\QuanDaJiaoTi\Tests\bin\eec91a067321ea8c\AIBenchmark.exe 300000 2000 12 Tests/Evidence/ai-holdout-v
+        3.csv 4096 65536
+
+Name  : launchMethod
+Value : local WMI; hidden window
+
+Name  : completedGames
+Value : 43
+
+Name  : targetGames
+Value : 6000
+
+Name  : progressFile
+Value : D:\Workspace\QuanDaJiaoTi\Tests\Evidence\ai-holdout-v3.csv
+
+Name  : logFile
+Value : D:\Workspace\QuanDaJiaoTi\ai-holdout-v3.log
+
+Name  : checkedAt
+Value : 2026-10-22T08:28:56.9792896+08:00
+
+Name  : sourceFingerprintVerified
+Value : True
+
+
+

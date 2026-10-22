@@ -32,6 +32,7 @@ UE 5.8.1 三人地方麻将：Windows 离线单机，你与竹影、松风两名
 - `Scripts/test-ai.cmd 1000` 验证增强策略的信息边界、终局搜索、取消及 1,000 局快速推进。
 - `Scripts/replay-ai.cmd <搜索记录.txt>` 重放本局操作并核对已完成搜索的全部候选统计。
 - 强策略的算法、6,000 局验收命令和当前进度见 [强策略 AI](docs/强策略AI.md)。
+- `Scripts/start-ai-acceptance.ps1` 独立后台接续冻结版本的验收，重复启动不创建第二个写入者；`Scripts/ai-acceptance-status.ps1` 查询真实进度。
 - `Scripts/package.ps1` 编译、烘焙、打包到 `Builds/Windows`。
 - `Scripts/create_art.py` 用 Blender 后台生成 `.blend` / FBX 原创源资产。
 - `Scripts/render_faces.py` 从同一份 Blender 源模型渲染透明手牌图。

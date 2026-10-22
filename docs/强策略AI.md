@@ -34,12 +34,15 @@
 ```bat
 Scripts\test-ai.cmd 1000
 Scripts\test-core.cmd 1000 full
-Scripts\benchmark-ai.cmd 300000 2000 12 Tests/Evidence/ai-holdout-v3.csv 4096 65536
+powershell -NoProfile -ExecutionPolicy Bypass -File Scripts/start-ai-acceptance.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File Scripts/ai-acceptance-status.ps1
 C:\Users\24218\.venv\Scripts\python.exe Scripts\report-ai.py Tests/Evidence/ai-holdout-v3.csv
 Scripts\replay-ai.cmd Tests/Evidence/ai-replay-receipt.txt
 ```
 
-第三条使用一名新策略对两名固定旧策略，每个种子轮换三个座位。旧策略与新策略都通过同一公平观察接口；旧启发式保留在 `DecideLegacy` 中。开发种子是 `10000…10003`、`10020`，当前正式验收种子为 `300000…301999`。开发样本不用于最终强度结论。
+第三条启动或接续独立后台验收，第四条查询实际进程、已保存局数、完成三座位的种子数、回退数和最近写入时间。启动器核对源码指纹，并用启动互斥锁及实际工作进程检查避免重复写入；窗口隐藏，不创建服务、计划任务或登录启动项。使用本机 `Win32_Process.Create` 提供程序启动工作进程，避免依赖当前命令行的存活。需要前台调试时仍可用 `Scripts/benchmark-ai.cmd 300000 2000 12 Tests/Evidence/ai-holdout-v3.csv 4096 65536`，但不要与后台写入者同时运行。
+
+验收使用一名新策略对两名固定旧策略，每个种子轮换三个座位。旧策略与新策略都通过同一公平观察接口；旧启发式保留在 `DecideLegacy` 中。开发种子是 `10000…10003`、`10020`，当前正式验收种子为 `300000…301999`。开发样本不用于最终强度结论。
 
 早期 v2 的 `200000…201999` 验收在边界复核后中止：牌理分析要跳过已经看齐四张的牌，避免试算不可能的第五张污染五进制缓存键；拒绝采样还需要更充足的重试和互不重叠的随机流索引。已保存的 v2 部分结果只作排错证据，不混入 v3 验收，也不据此调参。v3 使用新的验收种子段和新的源码指纹。
 
@@ -56,5 +59,7 @@ Windows v3 最终包已通过 1080p 独立启动、完整对局、结算开关�
 真实 UE 搜索记录已在独立 C++ 工具中重放，65,536 次模拟的候选样本数、收益、标准误与原始记录逐字一致，见 `ai-replay.txt`。取消记录可恢复输入状态，但取消的发生时刻取决于线程调度，工具不会把它冒称完整搜索一致性测试。
 
 正式 6,000 局对战正在进行；**尚未认定强度验收通过**。`ai-progress-v3.json` 是中途快照，包含 7 个完整种子／21 局，均值约 −0.143 分，95% 区间约 [−0.857, 0.619]，不能得出提升结论。此后进度以 CSV 已落盘行数为准，最终看完成后自动生成的 `.report.json`，不预填最终统计。
+
+2026-10-22 接续检查发现旧对战进程已经停止，实际只保存了 37 局，没有最终报告。本轮在核对原指纹后恢复，迁移独立启动期间已保存到 42 局，新启动器随后继续写出第 43 局；均未发生搜索回退。重复调用启动器保持同一工作进程。`ai-background-chain.json` 记录实际进程链，`ai-resume-status.json` 是本轮状态快照；最新状态请运行查询命令。仅恢复计算，没有更换策略、降低预算或混用种子。
 
 参考：[Cowling、Powley 与 Whitehouse，Information Set Monte Carlo Tree Search (2012)](https://eprints.whiterose.ac.uk/id/eprint/75048/1/CowlingPowleyWhitehouse2012.pdf)。实现采用信息边界约束下的根行动蒙特卡洛评估，没有冒称完整 ISMCTS 搜索树。
