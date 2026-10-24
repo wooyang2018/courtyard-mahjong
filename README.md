@@ -38,6 +38,8 @@ UE 5.8.1 三人地方麻将：Windows 离线单机，你与竹影、松风两名
 - `Scripts/render_faces.py` 从同一份 Blender 源模型渲染透明手牌图。
 - `Scripts/import_art.py` 在 UE Python 中导入资产、生成材质、UMG 子蓝图和初始地图。
 - `Scripts/create_salon.py` 与 `Scripts/import_salon.py` 生成、导入新版深色牌室和桌面材质。
+- 当前牌型使用 `Scripts/create_classic_tiles.py` 生成的 `SourceArt/ClassicTiles.blend`：21 种牌面、牌背和透明手牌图。随后在 UE 中运行 `Scripts/import_classic_tiles.py` 更新模型、材质与手牌图；该脚本不改牌室、地图或规则。
+- `Scripts/render_faces.py` 优先从 `ClassicTiles.blend` 重新渲染手牌，保留其中的摄影棚和色彩设置。完整重建时先运行旧版基础资产脚本，再运行新版牌室和经典牌型脚本，避免旧脚本覆盖新牌型。
 - `Scripts/validate-package.ps1` 验证独立包菜单、设置、完整对局、结算、续局及截图。
 - `Scripts/review-command.py <证据目录> <命令>` 操作以 `-RenderOffscreen -MjReview -MjReviewDir=<绝对目录>` 启动的独立验收实例；经同一 UI 命令入口操作并保存截图，不占用桌面鼠标。
 - 每次离屏验收使用新的证据目录，避免执行上次遗留命令。种子 42 的实例可运行 `Tests/ReviewUITest.py <证据目录>` 检查选牌槽位、过期命令及弹窗；该脚本完成后退出自己的实例。
@@ -54,6 +56,7 @@ UE 5.8.1 三人地方麻将：Windows 离线单机，你与竹影、松风两名
 - `Content/Rules/default-v1.json`：版本、底分、封顶、亮倒与杠分参数。
 - `SourceArt/Mahjong.blend`：原创建模源文件，含牌体、21 种牌面、牌背、桌面、骰子。
 - `SourceArt/Salon.blend`：新版牌桌、椅子、灯、绿植和材质源文件。
+- `SourceArt/ClassicTiles.blend`：当前使用的原创牌体、筒圈、竹节、鸟形一条、楷书字牌和绿色牌背。
 - `docs/规则说明.md`：准确的计分及边界定义。
 - `docs/画面与实战验收.md`：新版画面、交互修复及截图验收方式。
 - `Tests/Evidence`：测试输出、导入尺寸报告和实际游戏截图。

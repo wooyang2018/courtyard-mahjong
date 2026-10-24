@@ -163,16 +163,16 @@ void UGameBoardWidget::Refresh(){
         auto tiles=M.players[0].hand;
         // Keep the drawn tile separate. All other tiles are sorted by suit.
         int drawn=M.players[0].drawn;bool HasDrawn=false;if(drawn>=0){auto it=std::find(tiles.begin(),tiles.end(),drawn);if(it!=tiles.end()){tiles.erase(it);HasDrawn=true;}}std::sort(tiles.begin(),tiles.end());if(HasDrawn)tiles.push_back(drawn);
-        float total=float(tiles.size())*73+(HasDrawn?16:0);Place(Hand,-total/2,-151,total,108,{0.5f,1});
+        float total=float(tiles.size())*75+(HasDrawn?16:0);Place(Hand,-total/2,-151,total,108,{0.5f,1});
         bool SelectedShown=false;
         for(size_t i=0;i<tiles.size();++i){int t=tiles[i];bool IsSelected=t==G->Selected&&(G->SelectedIndex>=0?G->SelectedIndex==int(i):!SelectedShown);if(IsSelected)SelectedShown=true;
-            auto* B=Button(S(mj::TileName(t)),FString::Printf(TEXT("tile:%d:%d"),t,int(i)),64,96);
+            auto* B=Button(S(mj::TileName(t)),FString::Printf(TEXT("tile:%d:%d"),t,int(i)),72,100);
             auto style=B->GetStyle();style.Normal.TintColor=FSlateColor(IsSelected?Gold:FLinearColor(.025f,.04f,.045f,0));style.Normal.OutlineSettings.Width=IsSelected?2:0;style.Hovered.TintColor=FSlateColor(Gold);B->SetStyle(style);
             bool CanDiscard=M.phase==mj::Phase::Turn&&M.current==0&&std::find(legal.begin(),legal.end(),mj::Action{mj::Kind::Discard,t})!=legal.end();B->SetVisibility(CanDiscard?ESlateVisibility::Visible:ESlateVisibility::HitTestInvisible);
             auto* Box=Cast<USizeBox>(B->GetContent());
             if(Box && G->Faces.IsValidIndex(t) && G->Faces[t]){Box->ClearChildren();auto* Face=WidgetTree->ConstructWidget<UImage>();Face->SetBrushFromTexture(G->Faces[t]);Box->AddChild(Face);}
             else if(Box){auto* T=Cast<UTextBlock>(Box->GetContent());if(T){T->SetColorAndOpacity(t>=18?FLinearColor(0.60f,0.06f,0.04f):t<9?FLinearColor(0.03f,0.17f,0.34f):FLinearColor(0.015f,0.28f,0.14f));T->SetFont(Font(23));}}
-            auto* HandSlot=Hand->AddChildToHorizontalBox(B);HandSlot->SetPadding(FMargin(i==tiles.size()-1 && drawn>=0?16:0,IsSelected?-14:0,9,0));
+            auto* HandSlot=Hand->AddChildToHorizontalBox(B);HandSlot->SetPadding(FMargin(i==tiles.size()-1 && drawn>=0?16:0,IsSelected?-14:0,3,0));
         }
         auto* Actions=WidgetTree->ConstructWidget<UHorizontalBox>();Place(Actions,-420,-276,840,56,{0.5f,1});
         Actions->AddChildToHorizontalBox(WidgetTree->ConstructWidget<USpacer>())->SetSize(FSlateChildSize(ESlateSizeRule::Fill));

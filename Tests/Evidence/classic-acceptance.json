@@ -1,0 +1,140 @@
+{
+  "date": "2026-10-24",
+  "meshCount": 22,
+  "faceCount": 21,
+  "faceSize": [
+    256,
+    352
+  ],
+  "ui": {
+    "passed": true,
+    "revision": 1,
+    "wrongTileSlotRejected": true,
+    "identicalTileSlotSelection": true,
+    "staleCommandRejected": true,
+    "rules": true,
+    "settings": true,
+    "quitCancelledWithoutMutation": true
+  },
+  "runtime": {
+    "1280x720": {
+      "cancelledSearch": true,
+      "fullMatch": false,
+      "nextHand": false,
+      "executable": "D:\\Workspace\\QuanDaJiaoTi\\Builds\\Windows\\QuanDaJiaoTi\\Binaries\\Win64\\QuanDaJiaoTi.exe",
+      "performance": null,
+      "completed": true,
+      "observedExternalTcpConnections": 0,
+      "staleSearchDiscarded": true,
+      "standalone": true,
+      "resultDismissedAndReopened": false,
+      "width": 1280,
+      "networkTest": "Sampled process TCP connections; system network adapter was not disabled.",
+      "observedUdpEndpoints": 0,
+      "height": 720
+    },
+    "1920x1080": {
+      "cancelledSearch": true,
+      "fullMatch": true,
+      "nextHand": true,
+      "executable": "D:\\Workspace\\QuanDaJiaoTi\\Builds\\Windows\\QuanDaJiaoTi\\Binaries\\Win64\\QuanDaJiaoTi.exe",
+      "performance": "[2026.10.24-11.52.29:634][699]LogTemp: Display: MJ_PERF avg_fps=59.91 p95_ms=16.67 samples=19411\r",
+      "completed": true,
+      "observedExternalTcpConnections": 0,
+      "staleSearchDiscarded": true,
+      "standalone": true,
+      "resultDismissedAndReopened": true,
+      "width": 1920,
+      "networkTest": "Sampled process TCP connections; system network adapter was not disabled.",
+      "observedUdpEndpoints": 0,
+      "height": 1080
+    },
+    "2560x1440": {
+      "cancelledSearch": true,
+      "fullMatch": false,
+      "nextHand": false,
+      "executable": "D:\\Workspace\\QuanDaJiaoTi\\Builds\\Windows\\QuanDaJiaoTi\\Binaries\\Win64\\QuanDaJiaoTi.exe",
+      "performance": null,
+      "completed": true,
+      "observedExternalTcpConnections": 0,
+      "staleSearchDiscarded": true,
+      "standalone": true,
+      "resultDismissedAndReopened": false,
+      "width": 2560,
+      "networkTest": "Sampled process TCP connections; system network adapter was not disabled.",
+      "observedUdpEndpoints": 0,
+      "height": 1440
+    }
+  },
+  "screenshotDimensions": {
+    "1280x720/Menu.png": [
+      1280,
+      720
+    ],
+    "1280x720/Settings.png": [
+      1280,
+      720
+    ],
+    "1280x720/Table.png": [
+      1280,
+      720
+    ],
+    "1280x720/Midgame.png": [
+      1280,
+      720
+    ],
+    "1280x720/Thinking.png": [
+      1280,
+      720
+    ],
+    "1920x1080/Menu.png": [
+      1920,
+      1080
+    ],
+    "1920x1080/Settings.png": [
+      1920,
+      1080
+    ],
+    "1920x1080/Table.png": [
+      1920,
+      1080
+    ],
+    "1920x1080/Midgame.png": [
+      1920,
+      1080
+    ],
+    "1920x1080/Thinking.png": [
+      1920,
+      1080
+    ],
+    "2560x1440/Menu.png": [
+      2560,
+      1440
+    ],
+    "2560x1440/Settings.png": [
+      2560,
+      1440
+    ],
+    "2560x1440/Table.png": [
+      2560,
+      1440
+    ],
+    "2560x1440/Midgame.png": [
+      2560,
+      1440
+    ],
+    "2560x1440/Thinking.png": [
+      2560,
+      1440
+    ]
+  },
+  "packageHashesVerified": true,
+  "frozenRulesAndAIUnchanged": true,
+  "fullRoundControl": "automated regression",
+  "sourceHashes": {
+    "SourceArt/ClassicTiles.blend": "31e183295b8829c7aae472e5d0b69b1f27bdb8392e77e4bd95da7af40ec6faff",
+    "Scripts/create_classic_tiles.py": "4a732c0cbf5cfbc316246b8c2196385f121e66a2a09c649acce7031b92e3b094",
+    "Scripts/import_classic_tiles.py": "c7dab447d91d97604a55b8b4fa5979a2736d3e29f7fe8b568809d6cccb910e07",
+    "Source/QuanDaJiaoTi/MahjongGame.cpp": "886aa3054fedcd3a93ac6643045e1c324555507828193cab84b7bc0ccf69d436"
+  }
+}

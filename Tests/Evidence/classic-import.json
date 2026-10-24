@@ -1,0 +1,359 @@
+{
+  "Tile00": {
+    "size_cm": [
+      3.200000286102295,
+      4.250000476837158,
+      2.124000072479248
+    ],
+    "materials": [
+      "/Game/Mahjong/Materials/Classic_Ivory.Classic_Ivory",
+      "/Game/Mahjong/Materials/Classic_Jade.Classic_Jade",
+      "/Game/Mahjong/Materials/Classic_Green.Classic_Green",
+      "/Game/Mahjong/Materials/Classic_Red.Classic_Red",
+      "/Game/Mahjong/Materials/Classic_Ink.Classic_Ink"
+    ]
+  },
+  "Tile01": {
+    "size_cm": [
+      3.200000286102295,
+      4.250000476837158,
+      2.114000082015991
+    ],
+    "materials": [
+      "/Game/Mahjong/Materials/Classic_Ivory.Classic_Ivory",
+      "/Game/Mahjong/Materials/Classic_Jade.Classic_Jade",
+      "/Game/Mahjong/Materials/Classic_Ink.Classic_Ink"
+    ]
+  },
+  "Tile02": {
+    "size_cm": [
+      3.200000286102295,
+      4.250000476837158,
+      2.114000082015991
+    ],
+    "materials": [
+      "/Game/Mahjong/Materials/Classic_Ivory.Classic_Ivory",
+      "/Game/Mahjong/Materials/Classic_Jade.Classic_Jade",
+      "/Game/Mahjong/Materials/Classic_Ink.Classic_Ink",
+      "/Game/Mahjong/Materials/Classic_Red.Classic_Red"
+    ]
+  },
+  "Tile03": {
+    "size_cm": [
+      3.200000286102295,
+      4.250000476837158,
+      2.114000082015991
+    ],
+    "materials": [
+      "/Game/Mahjong/Materials/Classic_Ivory.Classic_Ivory",
+      "/Game/Mahjong/Materials/Classic_Jade.Classic_Jade",
+      "/Game/Mahjong/Materials/Classic_Ink.Classic_Ink"
+    ]
+  },
+  "Tile04": {
+    "size_cm": [
+      3.200000286102295,
+      4.250000476837158,
+      2.114000082015991
+    ],
+    "materials": [
+      "/Game/Mahjong/Materials/Classic_Ivory.Classic_Ivory",
+      "/Game/Mahjong/Materials/Classic_Jade.Classic_Jade",
+      "/Game/Mahjong/Materials/Classic_Ink.Classic_Ink",
+      "/Game/Mahjong/Materials/Classic_Red.Classic_Red"
+    ]
+  },
+  "Tile05": {
+    "size_cm": [
+      3.200000286102295,
+      4.250000476837158,
+      2.114000082015991
+    ],
+    "materials": [
+      "/Game/Mahjong/Materials/Classic_Ivory.Classic_Ivory",
+      "/Game/Mahjong/Materials/Classic_Jade.Classic_Jade",
+      "/Game/Mahjong/Materials/Classic_Ink.Classic_Ink"
+    ]
+  },
+  "Tile06": {
+    "size_cm": [
+      3.200000286102295,
+      4.250000476837158,
+      2.114000082015991
+    ],
+    "materials": [
+      "/Game/Mahjong/Materials/Classic_Ivory.Classic_Ivory",
+      "/Game/Mahjong/Materials/Classic_Jade.Classic_Jade",
+      "/Game/Mahjong/Materials/Classic_Red.Classic_Red",
+      "/Game/Mahjong/Materials/Classic_Ink.Classic_Ink"
+    ]
+  },
+  "Tile07": {
+    "size_cm": [
+      3.200000286102295,
+      4.250000476837158,
+      2.114000082015991
+    ],
+    "materials": [
+      "/Game/Mahjong/Materials/Classic_Ivory.Classic_Ivory",
+      "/Game/Mahjong/Materials/Classic_Jade.Classic_Jade",
+      "/Game/Mahjong/Materials/Classic_Ink.Classic_Ink"
+    ]
+  },
+  "Tile08": {
+    "size_cm": [
+      3.200000286102295,
+      4.250000476837158,
+      2.114000082015991
+    ],
+    "materials": [
+      "/Game/Mahjong/Materials/Classic_Ivory.Classic_Ivory",
+      "/Game/Mahjong/Materials/Classic_Jade.Classic_Jade",
+      "/Game/Mahjong/Materials/Classic_Ink.Classic_Ink"
+    ]
+  },
+  "Tile09": {
+    "size_cm": [
+      3.200000286102295,
+      4.250000476837158,
+      2.0910000801086426
+    ],
+    "materials": [
+      "/Game/Mahjong/Materials/Classic_Ivory.Classic_Ivory",
+      "/Game/Mahjong/Materials/Classic_Jade.Classic_Jade",
+      "/Game/Mahjong/Materials/Classic_Green.Classic_Green",
+      "/Game/Mahjong/Materials/Classic_Red.Classic_Red",
+      "/Game/Mahjong/Materials/Classic_Ink.Classic_Ink"
+    ]
+  },
+  "Tile10": {
+    "size_cm": [
+      3.200000286102295,
+      4.250000476837158,
+      2.069499969482422
+    ],
+    "materials": [
+      "/Game/Mahjong/Materials/Classic_Ivory.Classic_Ivory",
+      "/Game/Mahjong/Materials/Classic_Jade.Classic_Jade",
+      "/Game/Mahjong/Materials/Classic_Green.Classic_Green"
+    ]
+  },
+  "Tile11": {
+    "size_cm": [
+      3.200000286102295,
+      4.250000476837158,
+      2.069499969482422
+    ],
+    "materials": [
+      "/Game/Mahjong/Materials/Classic_Ivory.Classic_Ivory",
+      "/Game/Mahjong/Materials/Classic_Jade.Classic_Jade",
+      "/Game/Mahjong/Materials/Classic_Green.Classic_Green"
+    ]
+  },
+  "Tile12": {
+    "size_cm": [
+      3.200000286102295,
+      4.250000476837158,
+      2.069499969482422
+    ],
+    "materials": [
+      "/Game/Mahjong/Materials/Classic_Ivory.Classic_Ivory",
+      "/Game/Mahjong/Materials/Classic_Jade.Classic_Jade",
+      "/Game/Mahjong/Materials/Classic_Green.Classic_Green"
+    ]
+  },
+  "Tile13": {
+    "size_cm": [
+      3.200000286102295,
+      4.250000476837158,
+      2.069499969482422
+    ],
+    "materials": [
+      "/Game/Mahjong/Materials/Classic_Ivory.Classic_Ivory",
+      "/Game/Mahjong/Materials/Classic_Jade.Classic_Jade",
+      "/Game/Mahjong/Materials/Classic_Red.Classic_Red",
+      "/Game/Mahjong/Materials/Classic_Green.Classic_Green"
+    ]
+  },
+  "Tile14": {
+    "size_cm": [
+      3.200000286102295,
+      4.250000476837158,
+      2.069499969482422
+    ],
+    "materials": [
+      "/Game/Mahjong/Materials/Classic_Ivory.Classic_Ivory",
+      "/Game/Mahjong/Materials/Classic_Jade.Classic_Jade",
+      "/Game/Mahjong/Materials/Classic_Green.Classic_Green"
+    ]
+  },
+  "Tile15": {
+    "size_cm": [
+      3.200000286102295,
+      4.250000476837158,
+      2.069499969482422
+    ],
+    "materials": [
+      "/Game/Mahjong/Materials/Classic_Ivory.Classic_Ivory",
+      "/Game/Mahjong/Materials/Classic_Jade.Classic_Jade",
+      "/Game/Mahjong/Materials/Classic_Red.Classic_Red",
+      "/Game/Mahjong/Materials/Classic_Green.Classic_Green"
+    ]
+  },
+  "Tile16": {
+    "size_cm": [
+      3.200000286102295,
+      4.250000476837158,
+      2.069499969482422
+    ],
+    "materials": [
+      "/Game/Mahjong/Materials/Classic_Ivory.Classic_Ivory",
+      "/Game/Mahjong/Materials/Classic_Jade.Classic_Jade",
+      "/Game/Mahjong/Materials/Classic_Green.Classic_Green"
+    ]
+  },
+  "Tile17": {
+    "size_cm": [
+      3.200000286102295,
+      4.250000476837158,
+      2.069499969482422
+    ],
+    "materials": [
+      "/Game/Mahjong/Materials/Classic_Ivory.Classic_Ivory",
+      "/Game/Mahjong/Materials/Classic_Jade.Classic_Jade",
+      "/Game/Mahjong/Materials/Classic_Red.Classic_Red",
+      "/Game/Mahjong/Materials/Classic_Green.Classic_Green"
+    ]
+  },
+  "Tile18": {
+    "size_cm": [
+      3.200000286102295,
+      4.250000476837158,
+      2.0409998893737793
+    ],
+    "materials": [
+      "/Game/Mahjong/Materials/Classic_Ivory.Classic_Ivory",
+      "/Game/Mahjong/Materials/Classic_Jade.Classic_Jade",
+      "/Game/Mahjong/Materials/Classic_Red.Classic_Red"
+    ]
+  },
+  "Tile19": {
+    "size_cm": [
+      3.200000286102295,
+      4.250000476837158,
+      2.0409998893737793
+    ],
+    "materials": [
+      "/Game/Mahjong/Materials/Classic_Ivory.Classic_Ivory",
+      "/Game/Mahjong/Materials/Classic_Jade.Classic_Jade",
+      "/Game/Mahjong/Materials/Classic_Green.Classic_Green"
+    ]
+  },
+  "Tile20": {
+    "size_cm": [
+      3.200000286102295,
+      4.250000476837158,
+      2.053999900817871
+    ],
+    "materials": [
+      "/Game/Mahjong/Materials/Classic_Ivory.Classic_Ivory",
+      "/Game/Mahjong/Materials/Classic_Jade.Classic_Jade",
+      "/Game/Mahjong/Materials/Classic_Ink.Classic_Ink"
+    ]
+  },
+  "TileBack": {
+    "size_cm": [
+      3.200000286102295,
+      4.250000476837158,
+      2.0399999618530273
+    ],
+    "materials": [
+      "/Game/Mahjong/Materials/Classic_Ivory.Classic_Ivory",
+      "/Game/Mahjong/Materials/Classic_Jade.Classic_Jade"
+    ]
+  },
+  "Face00": {
+    "width": 256,
+    "height": 352
+  },
+  "Face01": {
+    "width": 256,
+    "height": 352
+  },
+  "Face02": {
+    "width": 256,
+    "height": 352
+  },
+  "Face03": {
+    "width": 256,
+    "height": 352
+  },
+  "Face04": {
+    "width": 256,
+    "height": 352
+  },
+  "Face05": {
+    "width": 256,
+    "height": 352
+  },
+  "Face06": {
+    "width": 256,
+    "height": 352
+  },
+  "Face07": {
+    "width": 256,
+    "height": 352
+  },
+  "Face08": {
+    "width": 256,
+    "height": 352
+  },
+  "Face09": {
+    "width": 256,
+    "height": 352
+  },
+  "Face10": {
+    "width": 256,
+    "height": 352
+  },
+  "Face11": {
+    "width": 256,
+    "height": 352
+  },
+  "Face12": {
+    "width": 256,
+    "height": 352
+  },
+  "Face13": {
+    "width": 256,
+    "height": 352
+  },
+  "Face14": {
+    "width": 256,
+    "height": 352
+  },
+  "Face15": {
+    "width": 256,
+    "height": 352
+  },
+  "Face16": {
+    "width": 256,
+    "height": 352
+  },
+  "Face17": {
+    "width": 256,
+    "height": 352
+  },
+  "Face18": {
+    "width": 256,
+    "height": 352
+  },
+  "Face19": {
+    "width": 256,
+    "height": 352
+  },
+  "Face20": {
+    "width": 256,
+    "height": 352
+  }
+}
