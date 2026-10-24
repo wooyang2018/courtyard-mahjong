@@ -1,0 +1,79 @@
+{
+	"commandId": 14,
+	"status": "command=tile:13:6 before=29 after=29",
+	"revision": 29,
+	"phase": 0,
+	"playing": true,
+	"thinking": false,
+	"current": 0,
+	"wall": 33,
+	"selected": 13,
+	"handNumber": 1,
+	"resultOpen": true,
+	"confirmReady": false,
+	"twoClick": true,
+	"hand": [
+		2,
+		2,
+		4,
+		5,
+		7,
+		8,
+		13,
+		13,
+		19,
+		19,
+		19
+	],
+	"scores": [
+		0,
+		0,
+		0
+	],
+	"delta": [
+		0,
+		0,
+		0
+	],
+	"winners": [],
+	"legal": [
+		{
+			"kind": 0,
+			"tile": 2,
+			"label": "出牌"
+		},
+		{
+			"kind": 0,
+			"tile": 4,
+			"label": "出牌"
+		},
+		{
+			"kind": 0,
+			"tile": 5,
+			"label": "出牌"
+		},
+		{
+			"kind": 0,
+			"tile": 7,
+			"label": "出牌"
+		},
+		{
+			"kind": 0,
+			"tile": 8,
+			"label": "出牌"
+		},
+		{
+			"kind": 0,
+			"tile": 13,
+			"label": "出牌"
+		},
+		{
+			"kind": 0,
+			"tile": 19,
+			"label": "出牌"
+		}
+	],
+	"invariant": true,
+	"invariantError": "",
+	"screenshot": "D:/Workspace/QuanDaJiaoTi/Tests/Evidence/UXFinal/step-0014-r0029.png"
+}

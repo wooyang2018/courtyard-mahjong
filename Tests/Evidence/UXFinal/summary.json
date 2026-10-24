@@ -1,0 +1,19 @@
+{
+  "seed": 42,
+  "manualSeat": 0,
+  "smoke": false,
+  "receipts": 53,
+  "allInvariants": true,
+  "allScoresSumZero": true,
+  "finishedRevision": 54,
+  "winners": [
+    2
+  ],
+  "scores": [
+    -1,
+    -5,
+    6
+  ],
+  "nextHand": true,
+  "method": "Reviewer selected seat 0 actions through the UMG command handler in an offscreen standalone process; no desktop input."
+}

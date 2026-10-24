@@ -1,0 +1,45 @@
+{
+	"commandId": 10,
+	"status": "command=tile:18:13 before=19 after=20",
+	"revision": 20,
+	"phase": 1,
+	"playing": true,
+	"thinking": false,
+	"current": 0,
+	"wall": 36,
+	"selected": -1,
+	"handNumber": 1,
+	"resultOpen": true,
+	"confirmReady": false,
+	"twoClick": true,
+	"hand": [
+		2,
+		2,
+		4,
+		5,
+		7,
+		8,
+		9,
+		13,
+		13,
+		14,
+		19,
+		19,
+		19
+	],
+	"scores": [
+		0,
+		0,
+		0
+	],
+	"delta": [
+		0,
+		0,
+		0
+	],
+	"winners": [],
+	"legal": [],
+	"invariant": true,
+	"invariantError": "",
+	"screenshot": "D:/Workspace/QuanDaJiaoTi/Tests/Evidence/UXFinal/step-0010-r0020.png"
+}

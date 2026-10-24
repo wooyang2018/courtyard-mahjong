@@ -1,18 +1,16 @@
-﻿{
-    "performance":  {
-
-                    },
-    "standalone":  true,
-    "width":  1280,
-    "resultDismissedAndReopened":  false,
-    "networkTest":  "Sampled process TCP connections; system network adapter was not disabled.",
-    "height":  720,
-    "completed":  true,
-    "fullMatch":  false,
-    "nextHand":  false,
-    "executable":  "D:\\Workspace\\QuanDaJiaoTi\\Builds\\Windows\\QuanDaJiaoTi\\Binaries\\Win64\\QuanDaJiaoTi.exe",
-    "staleSearchDiscarded":  true,
-    "cancelledSearch":  true,
-    "observedUdpEndpoints":  0,
-    "observedExternalTcpConnections":  0
+{
+  "nextHand": false,
+  "cancelledSearch": true,
+  "fullMatch": false,
+  "networkTest": "Sampled process TCP connections; system network adapter was not disabled.",
+  "observedExternalTcpConnections": 0,
+  "width": 1280,
+  "resultDismissedAndReopened": false,
+  "height": 720,
+  "performance": null,
+  "staleSearchDiscarded": true,
+  "standalone": true,
+  "observedUdpEndpoints": 0,
+  "executable": "D:\\Workspace\\QuanDaJiaoTi\\Builds\\Windows\\QuanDaJiaoTi\\Binaries\\Win64\\QuanDaJiaoTi.exe",
+  "completed": true
 }

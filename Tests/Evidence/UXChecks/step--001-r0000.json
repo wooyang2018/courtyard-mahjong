@@ -1,0 +1,33 @@
+{
+	"commandId": -1,
+	"status": "state",
+	"revision": 0,
+	"phase": 2,
+	"playing": false,
+	"thinking": false,
+	"current": 0,
+	"wall": 0,
+	"selected": -1,
+	"handNumber": 0,
+	"resultOpen": false,
+	"confirmReady": false,
+	"selectedIndex": -1,
+	"drawn": -1,
+	"twoClick": true,
+	"hand": [],
+	"scores": [
+		0,
+		0,
+		0
+	],
+	"delta": [
+		0,
+		0,
+		0
+	],
+	"winners": [],
+	"legal": [],
+	"invariant": true,
+	"invariantError": "",
+	"screenshot": "D:/Workspace/QuanDaJiaoTi/Tests/Evidence/UXChecks/step--001-r0000.png"
+}

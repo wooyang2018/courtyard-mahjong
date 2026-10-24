@@ -24,6 +24,7 @@ struct FMahjongSearchJob {
 #include "Components/Border.h"
 #include "Components/SizeBox.h"
 #include "Components/SizeBoxSlot.h"
+#include "Components/ButtonSlot.h"
 #include "Components/ScrollBox.h"
 #include "Components/Spacer.h"
 #include "Components/Image.h"
@@ -57,7 +58,7 @@ struct FMahjongSearchJob {
 #include "Serialization/JsonSerializer.h"
 #include <algorithm>
 
-static const FLinearColor Ink(0.025f,0.075f,0.065f,1),Cream(0.94f,0.91f,0.82f,1),Gold(0.78f,0.58f,0.24f,1),Muted(0.57f,0.69f,0.64f,1);
+static const FLinearColor Ink(0.018f,0.027f,0.034f,1),Cream(0.94f,0.90f,0.79f,1),Gold(0.72f,0.51f,0.23f,1),Muted(0.56f,0.63f,0.62f,1);
 static FString S(const std::string& Value){return UTF8_TO_TCHAR(Value.c_str());}
 static FString Who(int P){return P==0?TEXT("你"):P==1?TEXT("左席 · 竹影"):TEXT("右席 · 松风");}
 static AMahjongGameMode* GM(const UUserWidget* W){return Cast<AMahjongGameMode>(UGameplayStatics::GetGameMode(W));}
@@ -73,21 +74,31 @@ TSharedRef<SWidget> UGameBoardWidget::RebuildWidget(){
 }
 void UGameBoardWidget::NativeTick(const FGeometry& Geometry,float Dt){
     Super::NativeTick(Geometry,Dt);
+    auto* G=GM(this);if(ThinkingStatus&&G&&G->IsThinking()&&G->Game.Legal(0,false).empty()){
+        int Dots=int(FPlatformTime::Seconds()*2)%4;FString Wait=TEXT("对手思考中");for(int i=0;i<Dots;++i)Wait+=TEXT("·");ThinkingStatus->SetText(FText::FromString(Wait));
+    }
     if(MotionPanel && MotionAge<1){MotionAge=FMath::Min(1.f,MotionAge+Dt/0.18f);float Ease=1-FMath::Pow(1-MotionAge,3);MotionPanel->SetRenderOpacity(Ease);MotionPanel->SetRenderScale(FVector2D(0.96f+0.04f*Ease));}
 }
 UTextBlock* UGameBoardWidget::Text(const FString& V,int Size,FLinearColor Color){
-    auto* T=WidgetTree->ConstructWidget<UTextBlock>();T->SetText(FText::FromString(V));T->SetFont(Font(Size));T->SetColorAndOpacity(Color);return T;
+    auto* T=WidgetTree->ConstructWidget<UTextBlock>();T->SetText(FText::FromString(V));T->SetFont(Font(Size));T->SetColorAndOpacity(Color);T->SetShadowColorAndOpacity(FLinearColor(0,0,0,.25f));T->SetShadowOffset(FVector2D(0,1));return T;
+}
+UBorder* UGameBoardWidget::Panel(FLinearColor Fill,float Radius){
+    auto* P=WidgetTree->ConstructWidget<UBorder>();FSlateBrush Brush;Brush.DrawAs=ESlateBrushDrawType::RoundedBox;Brush.TintColor=Fill;
+    Brush.OutlineSettings.CornerRadii=FVector4(Radius,Radius,Radius,Radius);Brush.OutlineSettings.RoundingType=ESlateBrushRoundingType::FixedRadius;
+    Brush.OutlineSettings.Color=FSlateColor(FLinearColor(.30f,.35f,.34f,.30f));Brush.OutlineSettings.Width=1;
+    P->SetBrush(Brush);P->SetPadding(FMargin(0));P->SetVisibility(ESlateVisibility::SelfHitTestInvisible);return P;
 }
 UMahjongActionButton* UGameBoardWidget::Button(const FString& Label,const FString& Cmd,float W,float H,bool Accent){
     auto* B=WidgetTree->ConstructWidget<UMahjongActionButton>();B->Board=this;B->Command=Cmd;B->OnClicked.AddDynamic(B,&UMahjongActionButton::Invoke);
-    FButtonStyle Style;Style.Normal.TintColor=FSlateColor(Accent?Gold:FLinearColor(0.055f,0.15f,0.12f,1));
+    FButtonStyle Style;Style.Normal.TintColor=FSlateColor(Accent?Gold:FLinearColor(0.027f,0.045f,0.050f,.94f));
     Style.Hovered.TintColor=FSlateColor(Accent?FLinearColor(0.96f,0.75f,0.36f,1):FLinearColor(0.12f,0.28f,0.22f,1));
     Style.Pressed.TintColor=FSlateColor(FLinearColor(0.38f,0.34f,0.20f,1));
     Style.Normal.DrawAs=Style.Hovered.DrawAs=Style.Pressed.DrawAs=ESlateBrushDrawType::RoundedBox;
-    Style.Normal.OutlineSettings.CornerRadii=Style.Hovered.OutlineSettings.CornerRadii=Style.Pressed.OutlineSettings.CornerRadii=FVector4(9,9,9,9);
+    Style.Normal.OutlineSettings.CornerRadii=Style.Hovered.OutlineSettings.CornerRadii=Style.Pressed.OutlineSettings.CornerRadii=FVector4(12,12,12,12);
     Style.Normal.OutlineSettings.RoundingType=Style.Hovered.OutlineSettings.RoundingType=Style.Pressed.OutlineSettings.RoundingType=ESlateBrushRoundingType::FixedRadius;
+    Style.Normal.OutlineSettings.Color=FSlateColor(FLinearColor(.40f,.43f,.39f,.35f));Style.Normal.OutlineSettings.Width=1;
     B->SetStyle(Style);B->SetClickMethod(EButtonClickMethod::DownAndUp);
-    auto* Box=WidgetTree->ConstructWidget<USizeBox>();Box->SetWidthOverride(W);Box->SetHeightOverride(H);B->AddChild(Box);
+    auto* Box=WidgetTree->ConstructWidget<USizeBox>();Box->SetWidthOverride(W);Box->SetHeightOverride(H);auto* ContentSlot=Cast<UButtonSlot>(B->AddChild(Box));ContentSlot->SetPadding(FMargin(0));
     auto* T=Text(Label,20,Accent?Ink:Cream);T->SetJustification(ETextJustify::Center);auto* LabelSlot=Cast<USizeBoxSlot>(Box->AddChild(T));LabelSlot->SetVerticalAlignment(VAlign_Center);return B;
 }
 void UGameBoardWidget::Place(UWidget* W,float X,float Y,float Width,float Height,FVector2D Anchor){
@@ -96,9 +107,9 @@ void UGameBoardWidget::Place(UWidget* W,float X,float Y,float Width,float Height
 void UGameBoardWidget::Dialog(const FString& Title,const FString& Body,const FString& Mode){
     auto* Shade=WidgetTree->ConstructWidget<UBorder>();Shade->SetBrushColor(FLinearColor(0,0.025f,0.02f,0.88f));
     auto* SS=Root->AddChildToCanvas(Shade);SS->SetAnchors(FAnchors(0,0,1,1));SS->SetOffsets(FMargin(0));
-    auto* Panel=WidgetTree->ConstructWidget<UBorder>();Panel->SetBrushColor(Ink);Panel->SetPadding(FMargin(36));Place(Panel,-450,-340,900,680,{0.5f,0.5f});
-    MotionPanel=Panel;MotionAge=0;Panel->SetRenderTransformPivot(FVector2D(0.5f));Panel->SetRenderOpacity(0);Panel->SetRenderScale(FVector2D(0.96f));
-    auto* V=WidgetTree->ConstructWidget<UVerticalBox>();Panel->AddChild(V);
+    auto* Card=Panel(Ink,24);Card->SetPadding(FMargin(36));Place(Card,-450,-340,900,680,{0.5f,0.5f});
+    MotionPanel=Card;MotionAge=0;Card->SetRenderTransformPivot(FVector2D(0.5f));Card->SetRenderOpacity(0);Card->SetRenderScale(FVector2D(0.96f));
+    auto* V=WidgetTree->ConstructWidget<UVerticalBox>();Card->AddChild(V);
     V->AddChildToVerticalBox(Text(Title,34,Gold))->SetPadding(FMargin(0,0,0,18));
     auto* Scroll=WidgetTree->ConstructWidget<UScrollBox>();auto* VS=V->AddChildToVerticalBox(Scroll);VS->SetSize(FSlateChildSize(ESlateSizeRule::Fill));
     auto* T=Text(Body,21,Cream);T->SetAutoWrapText(true);T->SetWrapTextAt(810);Scroll->AddChild(T);
@@ -108,67 +119,79 @@ void UGameBoardWidget::Dialog(const FString& Title,const FString& Body,const FSt
     else if(Mode=="settings"){
         H->AddChildToHorizontalBox(Button(TEXT("音量 -"),"vol-",120));H->AddChildToHorizontalBox(Button(TEXT("音量 +"),"vol+",120));
         H->AddChildToHorizontalBox(Button(TEXT("切换节奏"),"speed",140));H->AddChildToHorizontalBox(Button(TEXT("出牌确认"),"twoclick",140));H->AddChildToHorizontalBox(Button(TEXT("画质"),"quality",110));H->AddChildToHorizontalBox(Button(TEXT("关闭"),"close",110,52,true));
+    } else if(Mode=="result"){
+        H->AddChildToHorizontalBox(Button(TEXT("返回牌桌"),"close",200,54));
+        H->AddChildToHorizontalBox(Button(TEXT("继续下一局  →"),"next",250,54,true))->SetPadding(FMargin(20,0,0,0));
     } else H->AddChildToHorizontalBox(Button(TEXT("返回牌桌"),"close",200,54,true));
 }
 void UGameBoardWidget::Refresh(){
-    auto* G=GM(this);if(!G || !Root)return;MotionPanel=nullptr;Root->ClearChildren();
+    auto* G=GM(this);if(!G || !Root)return;MotionPanel=nullptr;ThinkingStatus=nullptr;Root->ClearChildren();
     // Main chrome stays at the edges; the playable table remains unobstructed.
-    auto* Header=WidgetTree->ConstructWidget<UBorder>();Header->SetBrushColor(FLinearColor(0.015f,0.04f,0.035f,0.93f));
-    auto* HS=Root->AddChildToCanvas(Header);HS->SetAnchors(FAnchors(0,0,1,0));HS->SetOffsets(FMargin(0,0,0,90));
-    Place(Text(TEXT("拳 打 脚 踢"),29,Cream),46,19,330,48);
-    Place(Text(TEXT("孝感 · 随州  /  三人麻将"),15,Muted),340,33,380,28);
-    Place(Button(TEXT("桌规"),"rules",98,44),-366,23,98,44,{1,0});Place(Button(TEXT("设置"),"settings",98,44),-254,23,98,44,{1,0});
-    Place(Button(G->Playing?TEXT("返回"):TEXT("退出"),"quit",98,44),-142,23,98,44,{1,0});
+    Place(Panel(FLinearColor(.014f,.024f,.029f,.90f)),28,24,320,78);
+    Place(Text(TEXT("拳 打 脚 踢"),28,Cream),49,31,288,40);
+    Place(Text(TEXT("孝感 · 随州  /  三人麻将"),14,Muted),51,74,276,25);
+    Place(Button(TEXT("桌规"),"rules",90,42),-330,36,90,42,{1,0});Place(Button(TEXT("设置"),"settings",90,42),-230,36,90,42,{1,0});
+    Place(Button(G->Playing?TEXT("返回"):TEXT("退出"),"quit",90,42),-130,36,90,42,{1,0});
     if(!G->Playing){
-        auto* P=WidgetTree->ConstructWidget<UBorder>();P->SetBrushColor(FLinearColor(0.015f,0.055f,0.045f,0.94f));P->SetPadding(FMargin(42));Place(P,90,-260,620,570,{0,0.5f});
+        auto* P=Panel(FLinearColor(.015f,.027f,.032f,.96f),26);P->SetPadding(FMargin(38));Place(P,76,-260,525,570,{0,0.5f});
         auto* V=WidgetTree->ConstructWidget<UVerticalBox>();P->AddChild(V);
-        V->AddChildToVerticalBox(Text(TEXT("一桌好牌"),57,Cream));V->AddChildToVerticalBox(Text(TEXT("三人过招"),57,Gold))->SetPadding(FMargin(0,0,0,22));
-        auto* Intro=Text(TEXT("筒条中发白，碰杠见真章。\n与竹影、松风一起，来一局拳打脚踢。"),22,Muted);V->AddChildToVerticalBox(Intro)->SetPadding(FMargin(0,0,0,28));
-        V->AddChildToVerticalBox(Button(TEXT("开始对局  →"),"start",510,68,true))->SetPadding(FMargin(0,0,0,14));
-        V->AddChildToVerticalBox(Text(TEXT("离线单机  ·  默认桌规 v1  ·  鼠标操作"),17,Muted));
-        Place(Text(TEXT("玉色牌身  /  竹青牌背  /  原创桌面"),17,Muted),90,-70,800,30,{0,1});
+        V->AddChildToVerticalBox(Text(TEXT("入 席"),18,Gold))->SetPadding(FMargin(0,0,0,18));
+        V->AddChildToVerticalBox(Text(TEXT("一桌三人"),53,Cream));V->AddChildToVerticalBox(Text(TEXT("一局好牌"),53,Gold))->SetPadding(FMargin(0,0,0,24));
+        auto* Intro=Text(TEXT("筒、条、中发白，碰杠见真章。\n与竹影、松风来一局地方麻将。"),20,Muted);V->AddChildToVerticalBox(Intro)->SetPadding(FMargin(0,0,0,32));
+        V->AddChildToVerticalBox(Button(TEXT("开始对局  →"),"start",440,64,true))->SetPadding(FMargin(0,0,0,20));
+        V->AddChildToVerticalBox(Text(TEXT("离线单机  ·  默认桌规  ·  鼠标操作"),15,Muted));
     } else {
         auto& M=G->Game;
-        Place(Text(FString::Printf(TEXT("第 %02d 局  ·  余牌 %d  ·  庄家 %s"),G->HandNumber,int(M.wall.size()),*Who(M.dealer)),20,Cream),44,107,950,34);
-        for(int a=1;a<3;++a){float x=a==1?46:-316;FVector2D anchor=a==1?FVector2D(0,0):FVector2D(1,0);
-            FString Name=Who(a)+FString::Printf(TEXT("   %+d 分"),M.scores[a]);if(M.players[a].ready)Name+=TEXT("  亮倒");if(M.current==a && M.phase==mj::Phase::Turn)Name+=TEXT("  ●");
-            Place(Text(Name,21,M.players[a].ready?Gold:Cream),x,162,310,68,anchor);
+        Place(Panel(FLinearColor(.014f,.024f,.029f,.90f),16),-250,30,500,65,{.5f,0});
+        auto* Round=Text(FString::Printf(TEXT("第 %02d 局    ·    余牌 %d    ·    庄家 %s"),G->HandNumber,int(M.wall.size()),*Who(M.dealer)),18,Cream);Round->SetJustification(ETextJustify::Center);Place(Round,-240,48,480,32,{.5f,0});
+        for(int a=1;a<3;++a){float x=a==1?44:-290;FVector2D anchor=a==1?FVector2D(0,0):FVector2D(1,0);
+            Place(Panel(FLinearColor(.014f,.024f,.029f,.92f),16),x,137,246,84,anchor);
+            Place(Text(Who(a),18,Cream),x+16,146,214,29,anchor);
+            FString Score=FString::Printf(TEXT("累计 %+d 分"),M.scores[a]);if(M.players[a].ready)Score+=TEXT(" · 亮倒");if(M.current==a && M.phase==mj::Phase::Turn)Score+=TEXT("  ●");
+            Place(Text(Score,16,M.players[a].ready?Gold:Muted),x+16,182,214,28,anchor);
         }
-        auto* Bottom=WidgetTree->ConstructWidget<UBorder>();Bottom->SetBrushColor(FLinearColor(0.015f,0.05f,0.04f,0.94f));auto* BS=Root->AddChildToCanvas(Bottom);BS->SetAnchors(FAnchors(0,1,1,1));BS->SetOffsets(FMargin(0,-238,0,238));
-        Place(Text(FString::Printf(TEXT("你   %+d 分%s"),M.scores[0],M.players[0].ready?TEXT("  /  已亮倒"):TEXT("")),22,Gold),44,-223,400,36,{0,1});
+        Place(Panel(FLinearColor(.014f,.024f,.029f,.94f),24),-650,-205,1300,183,{.5f,1});
+        Place(Panel(FLinearColor(.014f,.024f,.029f,.94f),18),42,-112,256,84,{0,1});
+        Place(Text(FString::Printf(TEXT("你    %+d 分%s"),M.scores[0],M.players[0].ready?TEXT(" · 亮倒"):TEXT("")),20,Gold),60,-90,222,44,{0,1});
         FString Hint=M.phase==mj::Phase::Turn?(M.current==0?(G->TwoClick?TEXT("轮到你 · 单击选牌，再次点击出牌"):TEXT("轮到你 · 单击出牌，Shift+点击选牌可亮倒")):TEXT("对手正在思考…")):TEXT("等待碰、杠、胡响应");
+        const auto legal=M.Legal(0);
         if(!G->Notice.IsEmpty())Hint=G->Notice;
-        Place(Text(Hint,18,Muted),400,-217,1100,32,{0,1});
+        if(M.phase==mj::Phase::Responses&&!legal.empty())Hint=TEXT("有可响应的牌 · 请选择碰、杠、胡或过");
+        if(M.phase==mj::Phase::Finished)Hint=TEXT("本局已结束 · 查看结算或继续下一局");
+        ThinkingStatus=Text(Hint,17,Muted);ThinkingStatus->SetJustification(ETextJustify::Center);Place(ThinkingStatus,-550,-195,1100,30,{.5f,1});
         auto* Hand=WidgetTree->ConstructWidget<UHorizontalBox>();
         auto tiles=M.players[0].hand;
         // Keep the drawn tile separate. All other tiles are sorted by suit.
         int drawn=M.players[0].drawn;bool HasDrawn=false;if(drawn>=0){auto it=std::find(tiles.begin(),tiles.end(),drawn);if(it!=tiles.end()){tiles.erase(it);HasDrawn=true;}}std::sort(tiles.begin(),tiles.end());if(HasDrawn)tiles.push_back(drawn);
-        float total=float(tiles.size())*71;Place(Hand,-total/2,-168,total+25,108,{0.5f,1});
-        for(size_t i=0;i<tiles.size();++i){int t=tiles[i];auto* B=Button(S(mj::TileName(t)),FString::Printf(TEXT("tile:%d"),t),64,96);
-            auto style=B->GetStyle();style.Normal.TintColor=FSlateColor(t==G->Selected?Gold:Cream);style.Hovered.TintColor=FSlateColor(FLinearColor(1,0.97f,0.84f));B->SetStyle(style);
+        float total=float(tiles.size())*73+(HasDrawn?16:0);Place(Hand,-total/2,-151,total,108,{0.5f,1});
+        bool SelectedShown=false;
+        for(size_t i=0;i<tiles.size();++i){int t=tiles[i];bool IsSelected=t==G->Selected&&(G->SelectedIndex>=0?G->SelectedIndex==int(i):!SelectedShown);if(IsSelected)SelectedShown=true;
+            auto* B=Button(S(mj::TileName(t)),FString::Printf(TEXT("tile:%d:%d"),t,int(i)),64,96);
+            auto style=B->GetStyle();style.Normal.TintColor=FSlateColor(IsSelected?Gold:FLinearColor(.025f,.04f,.045f,0));style.Normal.OutlineSettings.Width=IsSelected?2:0;style.Hovered.TintColor=FSlateColor(Gold);B->SetStyle(style);
+            bool CanDiscard=M.phase==mj::Phase::Turn&&M.current==0&&std::find(legal.begin(),legal.end(),mj::Action{mj::Kind::Discard,t})!=legal.end();B->SetVisibility(CanDiscard?ESlateVisibility::Visible:ESlateVisibility::HitTestInvisible);
             auto* Box=Cast<USizeBox>(B->GetContent());
             if(Box && G->Faces.IsValidIndex(t) && G->Faces[t]){Box->ClearChildren();auto* Face=WidgetTree->ConstructWidget<UImage>();Face->SetBrushFromTexture(G->Faces[t]);Box->AddChild(Face);}
             else if(Box){auto* T=Cast<UTextBlock>(Box->GetContent());if(T){T->SetColorAndOpacity(t>=18?FLinearColor(0.60f,0.06f,0.04f):t<9?FLinearColor(0.03f,0.17f,0.34f):FLinearColor(0.015f,0.28f,0.14f));T->SetFont(Font(23));}}
-            auto* HandSlot=Hand->AddChildToHorizontalBox(B);HandSlot->SetPadding(FMargin(i==tiles.size()-1 && drawn>=0?16:0,t==G->Selected?-12:0,7,0));
+            auto* HandSlot=Hand->AddChildToHorizontalBox(B);HandSlot->SetPadding(FMargin(i==tiles.size()-1 && drawn>=0?16:0,IsSelected?-14:0,9,0));
         }
-        auto* Actions=WidgetTree->ConstructWidget<UHorizontalBox>();Place(Actions,-420,-305,840,56,{0.5f,1});
-        const auto legal=M.Legal(0);bool ready=false;
+        auto* Actions=WidgetTree->ConstructWidget<UHorizontalBox>();Place(Actions,-420,-276,840,56,{0.5f,1});
+        Actions->AddChildToHorizontalBox(WidgetTree->ConstructWidget<USpacer>())->SetSize(FSlateChildSize(ESlateSizeRule::Fill));
+        bool ready=false;
         for(auto a:legal)if(a.kind!=mj::Kind::Discard){
             if(a.kind==mj::Kind::Ready){if(ready)continue;ready=true;auto* B=Button(TEXT("亮倒"),"ready",140,52,true);B->SetIsEnabled(G->Selected>=0 && std::find(legal.begin(),legal.end(),mj::Action{mj::Kind::Ready,G->Selected})!=legal.end());Actions->AddChildToHorizontalBox(B)->SetPadding(FMargin(4,0));continue;}
             FString label=S(mj::ActionName(a.kind));if(a.kind!=mj::Kind::Hu && a.tile>=0)label+=TEXT(" ")+S(mj::TileName(a.tile));
             Actions->AddChildToHorizontalBox(Button(label,FString::Printf(TEXT("act:%d:%d"),int(a.kind),a.tile),150,52,a.kind==mj::Kind::Hu))->SetPadding(FMargin(4,0));
         }
         if(M.phase==mj::Phase::Finished){Actions->AddChildToHorizontalBox(Button(TEXT("查看结算"),"result",180));Actions->AddChildToHorizontalBox(Button(TEXT("下一局"),"next",180,52,true));}
-        Place(Text(TEXT("胡牌封顶 8 倍  ·  亮倒另计 ×2  ·  杠分独立结算"),16,Muted),-325,-42,800,26,{0.5f,1});
+        Actions->AddChildToHorizontalBox(WidgetTree->ConstructWidget<USpacer>())->SetSize(FSlateChildSize(ESlateSizeRule::Fill));
+        auto* Foot=Text(TEXT("胡牌封顶 8 倍    ·    亮倒另计 ×2    ·    杠分独立结算"),13,Muted);Foot->SetJustification(ETextJustify::Center);Place(Foot,-420,-43,840,23,{0.5f,1});
         // Compact center turn marker.
-        if(M.phase!=mj::Phase::Finished){FString Center=FString::Printf(TEXT("余牌 %d\n%s"),int(M.wall.size()),M.phase==mj::Phase::Turn?*Who(M.current):TEXT("响应中"));auto* T=Text(Center,19,Gold);T->SetJustification(ETextJustify::Center);Place(T,-90,-55,180,100,{0.5f,0.45f});}
         if(M.phase==mj::Phase::Finished && G->ResultOpen){
             FString Body=M.winners.empty()?TEXT("荒庄，已结杠分保留。\n"):TEXT("");
             for(int a:M.winners){const auto& W=M.winningHands[a];Body+=Who(a)+TEXT(" 胡牌\n");for(auto p:W.patterns)Body+=S(p.name)+FString::Printf(TEXT(" ×%d   "),p.multiplier);Body+=FString::Printf(TEXT("\n牌型 %d 倍 → 封顶后 %d 倍；亮倒按支付双方另计。\n\n"),W.raw,W.capped);}
             for(auto pay:M.payments)Body+=Who(pay.from)+TEXT(" → ")+Who(pay.to)+FString::Printf(TEXT("：%d 分  "),pay.amount)+S(pay.reason)+TEXT("\n");
             for(int a=0;a<3;++a)Body+=Who(a)+FString::Printf(TEXT("  本局 %+d  /  累计 %+d\n"),M.delta[a],M.scores[a]);
             Dialog(M.winners.empty()?TEXT("流局 · 下局再战"):TEXT("这一局，有来有往"),Body,"result");
-            Place(Button(TEXT("继续下一局  →"),"next",250,54,true),-125,270,250,54,{0.5f,0.5f});
         }
     }
     if(G->RulesOpen)Dialog(TEXT("拳打脚踢 · 默认桌规 v1"),TEXT("三人，84张：筒、条、中发白。可碰、杠、胡，不吃牌。\n任意对子作将，支持普通胡、七对。平胡可自摸，点炮至少2倍。\n\n×2：碰碰胡、卡五星、明四归、手抓一、杠开、杠上炮、抢补杠。\n×4：暗四归、七对、清一色、小三元。\n×8：龙七对、大三元。\n牌型相乘、封顶8倍。龙七对不重复计算七对和四归。\n\n亮倒后公开并锁定手牌，可做不改变听口的杠。涉及亮倒者的胡牌支付另乘2，双方亮倒只乘一次。未亮倒者点炮给亮倒者，承担两家胡牌支付。\n\n直杠：点杠者付2分；补杠：另两家各付1分；暗杠：另两家各付2分。连续杠逐次翻倍，杠分不封顶。\n\n支持一炮双响，过胡后至自己下次摸牌解除，仅补杠可抢。荒庄保留杠分、不换庄。胡者坐庄，双响放炮者坐庄。\n最后一张摸完仍可出牌和胡，不再碰杠。\n\n本桌不含买马、漂分和荒庄查叫。"),"rules");
@@ -192,7 +215,10 @@ void UGameBoardWidget::Command(const FString& C){
     else if(C=="quality"){auto* U=GEngine->GetGameUserSettings();U->SetOverallScalabilityLevel(U->GetOverallScalabilityLevel()<=1?3:1);U->ApplySettings(false);U->SaveSettings();}
     else if(C=="ready"){G->ConfirmReady=true;}
     else if(C=="confirmready"){G->ConfirmReady=false;G->Execute({mj::Kind::Ready,G->Selected});return;}
-    else if(C.StartsWith("tile:")){int t=FCString::Atoi(*C.Mid(5));bool SelectOnly=GetOwningPlayer()->IsInputKeyDown(EKeys::LeftShift);if(!SelectOnly && (G->Selected==t || !G->TwoClick)){G->Execute({mj::Kind::Discard,t});return;}G->Selected=t;}
+    else if(C.StartsWith("tile:")){TArray<FString> Parts;C.ParseIntoArray(Parts,TEXT(":"));if(Parts.Num()<2||Parts.Num()>3)return;int t=FCString::Atoi(*Parts[1]);int Index=Parts.Num()>2?FCString::Atoi(*Parts[2]):-1;
+        if(!G->Game.IsLegal(0,{mj::Kind::Discard,t}))return;
+        if(Index>=0){auto Tiles=G->Game.players[0].hand;int Drawn=G->Game.players[0].drawn;auto Draw=std::find(Tiles.begin(),Tiles.end(),Drawn);bool HasDraw=Drawn>=0&&Draw!=Tiles.end();if(HasDraw)Tiles.erase(Draw);std::sort(Tiles.begin(),Tiles.end());if(HasDraw)Tiles.push_back(Drawn);if(Index>=int(Tiles.size())||Tiles[Index]!=t)return;}
+        bool SelectOnly=GetOwningPlayer()->IsInputKeyDown(EKeys::LeftShift);if(!SelectOnly && ((G->Selected==t&&G->SelectedIndex==Index) || !G->TwoClick)){G->Execute({mj::Kind::Discard,t});return;}G->Selected=t;G->SelectedIndex=Index;}
     else if(C.StartsWith("act:")){TArray<FString> Parts;C.ParseIntoArray(Parts,TEXT(":"));if(Parts.Num()==3){G->Execute({mj::Kind(FCString::Atoi(*Parts[1])),FCString::Atoi(*Parts[2])});return;}}
     Refresh();
 }
@@ -200,6 +226,8 @@ AMahjongGameMode::AMahjongGameMode(){PrimaryActorTick.bCanEverTick=true;DefaultP
 void AMahjongGameMode::BeginPlay(){
     Super::BeginPlay();Smoke=FParse::Param(FCommandLine::Get(),TEXT("MjSmoke"));
     SmokeLayout=FParse::Param(FCommandLine::Get(),TEXT("MjSmokeLayout"));
+    ReviewMode=FParse::Param(FCommandLine::Get(),TEXT("MjReview"));
+    if(ReviewMode){FParse::Value(FCommandLine::Get(),TEXT("MjReviewDir="),ReviewDir);if(ReviewDir.IsEmpty())ReviewDir=FPaths::ProjectSavedDir()/TEXT("Review");ReviewDir=FPaths::ConvertRelativePathToFull(ReviewDir);IFileManager::Get().MakeDirectory(*ReviewDir,true);}
     GConfig->GetFloat(TEXT("Mahjong"),TEXT("Volume"),Volume,GGameUserSettingsIni);GConfig->GetBool(TEXT("Mahjong"),TEXT("Fast"),Fast,GGameUserSettingsIni);
     GConfig->GetBool(TEXT("Mahjong"),TEXT("TwoClick"),TwoClick,GGameUserSettingsIni);
     FString RulesText;if(FFileHelper::LoadFileToString(RulesText,*(FPaths::ProjectContentDir()/TEXT("Rules/default-v1.json")))){TSharedPtr<FJsonObject> R;auto Reader=TJsonReaderFactory<>::Create(RulesText);if(FJsonSerializer::Deserialize(Reader,R) && R.IsValid()){
@@ -217,13 +245,17 @@ void AMahjongGameMode::BeginPlay(){
 }
 void AMahjongGameMode::BuildScene(){
     auto* Table=GetWorld()->SpawnActor<AStaticMeshActor>();auto* C=Table->GetStaticMeshComponent();C->SetMobility(EComponentMobility::Movable);
-    C->SetStaticMesh(LoadObject<UStaticMesh>(nullptr,TEXT("/Game/Mahjong/Meshes/Table.Table")));Table->SetActorLocation({0,0,-5});
+    auto* Desk=LoadObject<UStaticMesh>(nullptr,TEXT("/Game/Mahjong/Meshes/SalonTable.SalonTable"));if(!Desk)Desk=LoadObject<UStaticMesh>(nullptr,TEXT("/Game/Mahjong/Meshes/Table.Table"));C->SetStaticMesh(Desk);Table->SetActorLocation({0,0,-5});
+    if(auto* RoomMesh=LoadObject<UStaticMesh>(nullptr,TEXT("/Game/Mahjong/Meshes/SalonRoom.SalonRoom"))){auto* Room=GetWorld()->SpawnActor<AStaticMeshActor>();Room->GetStaticMeshComponent()->SetMobility(EComponentMobility::Movable);Room->GetStaticMeshComponent()->SetStaticMesh(RoomMesh);Room->SetActorRotation(FRotator(0,180,0));}
     auto* DiceMesh=LoadObject<UStaticMesh>(nullptr,TEXT("/Game/Mahjong/Meshes/Dice.Dice"));
     for(int i=0;i<2;++i){auto* Dice=GetWorld()->SpawnActor<AStaticMeshActor>();auto* DC=Dice->GetStaticMeshComponent();DC->SetMobility(EComponentMobility::Movable);DC->SetStaticMesh(DiceMesh);Dice->SetActorLocationAndRotation(FVector(28+i*7,22,0),FRotator(i==0?0:90,25+i*35,0));}
-    auto* Light=GetWorld()->SpawnActor<ADirectionalLight>(FVector(0,0,180),FRotator(-55,-35,0));Light->GetLightComponent()->SetIntensity(1.5f);Light->GetLightComponent()->SetLightColor(FLinearColor(1,0.91f,0.74f));
-    auto* Fill=GetWorld()->SpawnActor<APointLight>(FVector(0,-65,120),FRotator::ZeroRotator);Fill->PointLightComponent->SetIntensity(1600);Fill->PointLightComponent->SetAttenuationRadius(500);Fill->PointLightComponent->SetLightColor(FLinearColor(0.73f,0.87f,1));
-    CameraLocation=FVector(0,-145,175);auto* Camera=GetWorld()->SpawnActor<ACameraActor>(CameraLocation,UKismetMathLibrary::FindLookAtRotation(CameraLocation,FVector(0,3,0)));
-    Camera->GetCameraComponent()->SetProjectionMode(ECameraProjectionMode::Orthographic);Camera->GetCameraComponent()->OrthoWidth=145;Camera->GetCameraComponent()->bConstrainAspectRatio=false;
+    auto* Light=GetWorld()->SpawnActor<ADirectionalLight>(FVector(0,0,180),FRotator(-62,-28,0));Light->GetLightComponent()->SetIntensity(1.8f);Light->GetLightComponent()->SetLightColor(FLinearColor(1,.86f,.66f));
+    auto* Fill=GetWorld()->SpawnActor<APointLight>(FVector(-70,-55,135),FRotator::ZeroRotator);Fill->PointLightComponent->SetIntensity(2600);Fill->PointLightComponent->SetAttenuationRadius(520);Fill->PointLightComponent->SetLightColor(FLinearColor(.69f,.83f,1));
+    auto* Warm=GetWorld()->SpawnActor<APointLight>(FVector(92,68,65),FRotator::ZeroRotator);Warm->PointLightComponent->SetIntensity(1000);Warm->PointLightComponent->SetAttenuationRadius(230);Warm->PointLightComponent->SetLightColor(FLinearColor(1,.62f,.28f));
+    CameraLocation=FVector(0,-210,175);auto* Camera=GetWorld()->SpawnActor<ACameraActor>(CameraLocation,UKismetMathLibrary::FindLookAtRotation(CameraLocation,FVector(0,-10,0)));
+    auto* View=Camera->GetCameraComponent();View->SetProjectionMode(ECameraProjectionMode::Orthographic);View->OrthoWidth=116;View->bConstrainAspectRatio=false;
+    View->PostProcessSettings.bOverride_VignetteIntensity=true;View->PostProcessSettings.VignetteIntensity=.28f;
+    View->PostProcessSettings.bOverride_AmbientOcclusionIntensity=true;View->PostProcessSettings.AmbientOcclusionIntensity=.65f;
     UGameplayStatics::GetPlayerController(this,0)->SetViewTarget(Camera);
     RebuildPieces();
 }
@@ -237,35 +269,35 @@ AActor* AMahjongGameMode::Piece(int T,FVector Pos,FRotator Rot,bool Back,FVector
 void AMahjongGameMode::RebuildPieces(){
     PieceCursor=0;
     auto HideUnused=[this](){for(int i=PieceCursor;i<Pieces.Num();++i)Pieces[i]->SetActorHiddenInGame(true);};
-    if(!Playing){for(int i=0;i<9;++i)Piece(i,FVector(-32+(i%3)*11,-14+(i/3)*14,0),FRotator(0,-18,0),false,FVector(2.3f));HideUnused();return;}
+    if(!Playing){for(int i=0;i<7;++i)Piece(std::array<int,7>{0,3,4,9,12,18,19}[i],FVector(-14-i*6,6-FMath::Abs(i-3)*2,0),FRotator(0,180+(i-3)*-7,0),false,FVector(2.4f));HideUnused();return;}
     // Only the count is rendered. Wall faces are never exposed by the presentation layer.
     for(size_t i=0;i<Game.wall.size();++i)Piece(0,FVector(-46+float(i/2)*4.4f,43,float(i%2)*1.9f),FRotator::ZeroRotator,true);
     for(int p=0;p<3;++p){
         const auto& P=Game.players[p];
-        if(p>0){bool DrawHidden=false;for(size_t i=0;i<P.hand.size();++i){bool hiddenDraw=P.ready&&!DrawHidden&&P.drawn>=0&&P.hand[i]==P.drawn;if(hiddenDraw)DrawHidden=true;bool visible=(P.ready&&!hiddenDraw) || Game.phase==mj::Phase::Finished;float x=p==1?58:-58;float y=-33+float(i)*5.0f;Piece(visible?P.hand[i]:0,FVector(x,y,0),FRotator(0,p==1?90:-90,0),!visible);}}
+        if(p>0){bool DrawHidden=false;for(size_t i=0;i<P.hand.size();++i){bool hiddenDraw=P.ready&&!DrawHidden&&P.drawn>=0&&P.hand[i]==P.drawn;if(hiddenDraw)DrawHidden=true;bool visible=(P.ready&&!hiddenDraw) || Game.phase==mj::Phase::Finished;float x=p==1?62:-62;float y=-29+float(i)*5.0f;Piece(visible?P.hand[i]:0,FVector(x,y,0),FRotator(0,p==1?90:-90,0),!visible,FVector(1.12f));}}
         for(size_t i=0;i<P.river.size();++i){FVector Pos;FRotator Rot=FRotator::ZeroRotator;int col=int(i)%7,row=int(i)/7;
-            if(p==0)Pos=FVector(-14+col*4.3f,-33+row*6,0);
-            else if(p==1){Pos=FVector(44-row*5.4f,-18+col*5.5f,0);Rot.Yaw=90;}
-            else{Pos=FVector(-44+row*5.4f,-18+col*5.5f,0);Rot.Yaw=-90;}
-            auto* A=Piece(P.river[i],Pos,Rot);
+            if(p==0){Pos=FVector(14-col*4.3f,-23+row*6.1f,0);Rot.Yaw=180;}
+            else if(p==1){Pos=FVector(38-row*5.4f,-16+col*5.5f,0);Rot.Yaw=90;}
+            else{Pos=FVector(-38+row*5.4f,-16+col*5.5f,0);Rot.Yaw=-90;}
+            auto* A=Piece(P.river[i],Pos,Rot,false,FVector(1.12f));
             if(p==Game.source && i==P.river.size()-1 && Game.phase==mj::Phase::Responses)A->SetActorLocation(Pos+FVector(0,0,8));
         }
         int index=0;std::vector<int> MeldCodes;
         for(auto meld:P.melds){int Code=meld.tile*16+int(meld.kind);bool NewMeld=index>=int(PreviousMelds[p].size()) || PreviousMelds[p][index]!=Code;MeldCodes.push_back(Code);int count=meld.kind==mj::Kind::Pong?3:4;
-            for(int n=0;n<count;++n){FVector Pos=p==0?FVector(-48+(index*4+n)*3.8f,-40,0):FVector((p==1?1:-1)*float(66+index*5),-33+n*4.8f,0);auto* A=Piece(meld.tile,Pos,FRotator(0,p==0?0:p==1?90:-90,0),meld.kind==mj::Kind::KongClosed && p!=0 && !P.ready && Game.phase!=mj::Phase::Finished);if(NewMeld)A->SetActorLocation(Pos+FVector(0,0,6));}++index;}
+            for(int n=0;n<count;++n){FVector Pos=p==0?FVector(40-(index*4+n)*4.0f,-39,0):FVector((p==1?1:-1)*51.f,36-index*18.f-n*4.6f,0);auto* A=Piece(meld.tile,Pos,FRotator(0,p==0?180:p==1?90:-90,0),meld.kind==mj::Kind::KongClosed && p!=0 && !P.ready && Game.phase!=mj::Phase::Finished,FVector(1.12f));if(NewMeld)A->SetActorLocation(Pos+FVector(0,0,6));}++index;}
         PreviousMelds[p]=MeldCodes;
     }
     HideUnused();
 }
 void AMahjongGameMode::Start(bool Reset){
     CancelSearch();++MatchGeneration;SearchRecords.Empty();
-    Playing=true;Selected=-1;Notice.Empty();RulesOpen=Settings=ConfirmQuit=ConfirmReady=false;ResultOpen=true;
+    Playing=true;Selected=SelectedIndex=-1;Notice.Empty();RulesOpen=Settings=ConfirmQuit=ConfirmReady=false;ResultOpen=true;
     PreviousMelds={};
     uint32 Seed=uint32(FDateTime::UtcNow().GetTicks());FParse::Value(FCommandLine::Get(),TEXT("MjSeed="),Seed);
     int Dealer=Reset?int(Seed%3):Game.nextDealer;Game.Start(Seed+uint32(HandNumber)*7919,Dealer,Reset);HandNumber=Reset?1:HandNumber+1;AiClock=0;Refresh();
 }
 void AMahjongGameMode::Execute(mj::Action A){
-    if(Game.Submit(0,A)){CancelSearch();Selected=-1;Notice.Empty();PlayClick();AiClock=0;Refresh();}
+    if(Game.Submit(0,A)){CancelSearch();Selected=SelectedIndex=-1;Notice.Empty();PlayClick();AiClock=0;Refresh();}
     else{Notice=TEXT("当前不能执行此操作，请选择允许的牌。 ");Board->Refresh();}
 }
 void AMahjongGameMode::Refresh(){RebuildPieces();SeenRevision=Game.revision;if(Board)Board->Refresh();if(Playing && Game.phase==mj::Phase::Finished)ExportLog();}
@@ -280,9 +312,11 @@ void AMahjongGameMode::ExportLog(){
 void AMahjongGameMode::CancelSearch(){
     if(SearchJob){SearchJob->Cancel.store(true);SearchRecords.Add(FString::Printf(TEXT("cancel generation=%llu revision=%d actor=%d seed=%llu"),SearchJob->Generation,SearchJob->Revision,SearchJob->Actor,SearchJob->Seed));SearchJob.reset();}
 }
+bool AMahjongGameMode::IsThinking()const{return bool(SearchJob);}
 void AMahjongGameMode::EndPlay(const EEndPlayReason::Type Reason){CancelSearch();Super::EndPlay(Reason);}
 void AMahjongGameMode::Tick(float Dt){
     Super::Tick(Dt);SmokeAge+=Dt;
+    ReviewTick(Dt);
     for(int i=0;i<PieceCursor;++i)if(Pieces[i])Pieces[i]->SetActorLocation(FMath::VInterpTo(Pieces[i]->GetActorLocation(),PieceTargets[i],Dt,14));
     if(Smoke){
         if(!SmokeAsyncChecked&&SearchJob&&!SearchJob->Done.load(std::memory_order_acquire)){
@@ -310,7 +344,9 @@ void AMahjongGameMode::Tick(float Dt){
             else if(A.kind==mj::Kind::Ready){Selected=A.tile;Board->Command(TEXT("ready"));Board->Command(TEXT("confirmready"));}
             else Board->Command(FString::Printf(TEXT("act:%d:%d"),int(A.kind),A.tile));
         }}
-        if(SmokeStage==0 && Playing && Game.phase==mj::Phase::Finished && SmokeAge>10){FScreenshotRequest::RequestScreenshot(TEXT("Result.png"),true,false);SmokeStage=1;SmokeResultAt=SmokeAge;}
+        if(SmokeStage==0 && Playing && Game.phase==mj::Phase::Finished && SmokeAge>10){SmokeStage=1;SmokeResultAt=SmokeAge;}
+        // Capture the settled dialog, rather than its first translucent animation frame.
+        if(SmokeStage==1 && SmokeAge>SmokeResultAt+.35f && SmokeAge-Dt<=SmokeResultAt+.35f)FScreenshotRequest::RequestScreenshot(TEXT("Result.png"),true,false);
         if(SmokeStage==1 && SmokeAge>SmokeResultAt+1){
             Board->Command(TEXT("close"));
             if(ResultOpen || !Playing || Game.phase!=mj::Phase::Finished){UE_LOG(LogTemp,Error,TEXT("MJ_SMOKE_RESULT_FAILED"));}
@@ -337,6 +373,9 @@ void AMahjongGameMode::Tick(float Dt){
         Notice.Empty();if(Game.Submit(Job->Actor,Job->Result.action)){PlayClick();AiClock=0;Refresh();}else{Notice=TEXT("电脑操作已过期，正在重新计算。");Board->Refresh();}return;
     }
     for(int a=1;a<3;++a){auto V=Game.View(a);if(V.legal.empty())continue;
+        // An unambiguous legal move needs presentation pacing, not Monte Carlo work.
+        // The search implementation and its benchmark remain unchanged.
+        if(V.legal.size()==1){if(AiClock<(Fast?.12f:AiDelay))return;auto A=V.legal.front();if(Game.Submit(a,A)){SearchRecords.Add(FString::Printf(TEXT("forced actor=%d kind=%d tile=%d search=not_needed"),a,int(A.kind),A.tile));UE_LOG(LogTemp,Display,TEXT("MJ_AI_FORCED actor=%d kind=%d tile=%d"),a,int(A.kind),A.tile);AiClock=0;Refresh();}return;}
         auto Job=std::make_shared<FMahjongSearchJob>();Job->View=std::move(V);Job->Actor=a;Job->Revision=Game.revision;Job->Generation=MatchGeneration;
         std::random_device Random;Job->Seed=(uint64(Random())<<32)^uint64(Random());SearchJob=Job;Notice=TEXT("电脑思考中……");Board->Refresh();
         if(Smoke&&!SmokeAsyncChecked)FScreenshotRequest::RequestScreenshot(TEXT("Thinking.png"),true,false);

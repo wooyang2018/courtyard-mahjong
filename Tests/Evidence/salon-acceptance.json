@@ -1,0 +1,150 @@
+{
+  "date": "2026-10-24",
+  "manual": {
+    "seed": 42,
+    "manualSeat": 0,
+    "smoke": false,
+    "receipts": 53,
+    "allInvariants": true,
+    "allScoresSumZero": true,
+    "finishedRevision": 54,
+    "winners": [
+      2
+    ],
+    "scores": [
+      -1,
+      -5,
+      6
+    ],
+    "nextHand": true,
+    "method": "Reviewer selected seat 0 actions through the UMG command handler in an offscreen standalone process; no desktop input."
+  },
+  "ui": {
+    "passed": true,
+    "revision": 1,
+    "wrongTileSlotRejected": true,
+    "identicalTileSlotSelection": true,
+    "staleCommandRejected": true,
+    "rules": true,
+    "settings": true,
+    "quitCancelledWithoutMutation": true
+  },
+  "runtime": {
+    "1280x720": {
+      "nextHand": false,
+      "cancelledSearch": true,
+      "fullMatch": false,
+      "networkTest": "Sampled process TCP connections; system network adapter was not disabled.",
+      "observedExternalTcpConnections": 0,
+      "width": 1280,
+      "resultDismissedAndReopened": false,
+      "height": 720,
+      "performance": null,
+      "staleSearchDiscarded": true,
+      "standalone": true,
+      "observedUdpEndpoints": 0,
+      "executable": "D:\\Workspace\\QuanDaJiaoTi\\Builds\\Windows\\QuanDaJiaoTi\\Binaries\\Win64\\QuanDaJiaoTi.exe",
+      "completed": true
+    },
+    "1920x1080": {
+      "nextHand": true,
+      "cancelledSearch": true,
+      "fullMatch": true,
+      "networkTest": "Sampled process TCP connections; system network adapter was not disabled.",
+      "observedExternalTcpConnections": 0,
+      "width": 1920,
+      "resultDismissedAndReopened": true,
+      "height": 1080,
+      "performance": "[2026.10.24-06.22.44:820][439]LogTemp: Display: MJ_PERF avg_fps=59.79 p95_ms=16.67 samples=9151\r",
+      "staleSearchDiscarded": true,
+      "standalone": true,
+      "observedUdpEndpoints": 0,
+      "executable": "D:\\Workspace\\QuanDaJiaoTi\\Builds\\Windows\\QuanDaJiaoTi\\Binaries\\Win64\\QuanDaJiaoTi.exe",
+      "completed": true
+    },
+    "2560x1440": {
+      "nextHand": false,
+      "cancelledSearch": true,
+      "fullMatch": false,
+      "networkTest": "Sampled process TCP connections; system network adapter was not disabled.",
+      "observedExternalTcpConnections": 0,
+      "width": 2560,
+      "resultDismissedAndReopened": false,
+      "height": 1440,
+      "performance": null,
+      "staleSearchDiscarded": true,
+      "standalone": true,
+      "observedUdpEndpoints": 0,
+      "executable": "D:\\Workspace\\QuanDaJiaoTi\\Builds\\Windows\\QuanDaJiaoTi\\Binaries\\Win64\\QuanDaJiaoTi.exe",
+      "completed": true
+    }
+  },
+  "screenshotDimensions": {
+    "1280x720/Menu.png": [
+      1280,
+      720
+    ],
+    "1280x720/Settings.png": [
+      1280,
+      720
+    ],
+    "1280x720/Table.png": [
+      1280,
+      720
+    ],
+    "1280x720/Midgame.png": [
+      1280,
+      720
+    ],
+    "1280x720/Thinking.png": [
+      1280,
+      720
+    ],
+    "1920x1080/Menu.png": [
+      1920,
+      1080
+    ],
+    "1920x1080/Settings.png": [
+      1920,
+      1080
+    ],
+    "1920x1080/Table.png": [
+      1920,
+      1080
+    ],
+    "1920x1080/Midgame.png": [
+      1920,
+      1080
+    ],
+    "1920x1080/Thinking.png": [
+      1920,
+      1080
+    ],
+    "2560x1440/Menu.png": [
+      2560,
+      1440
+    ],
+    "2560x1440/Settings.png": [
+      2560,
+      1440
+    ],
+    "2560x1440/Table.png": [
+      2560,
+      1440
+    ],
+    "2560x1440/Midgame.png": [
+      2560,
+      1440
+    ],
+    "2560x1440/Thinking.png": [
+      2560,
+      1440
+    ]
+  },
+  "packageHashesVerified": true,
+  "compiledSourceHashes": {
+    "Source/QuanDaJiaoTi/MahjongGame.cpp": "bfd5316331f1437934e52386325be5333b12f9b993d0e4d9d642766157046aca",
+    "Source/QuanDaJiaoTi/MahjongGame.h": "702c3d4aad8b0957f06456a71f8a3474639cfdc02f7dd607433d29f7f9d7ff88",
+    "Source/QuanDaJiaoTi/MahjongReview.cpp": "664e3bcfe7e206771cab1a663281e54e6e8534a35eec145a37bd16f2060acf46"
+  }
+}

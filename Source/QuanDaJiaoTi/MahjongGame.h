@@ -41,11 +41,13 @@ protected:
     virtual void NativeTick(const FGeometry& Geometry,float DeltaSeconds) override;
 private:
     UPROPERTY() TObjectPtr<UBorder> MotionPanel;
+    UPROPERTY() TObjectPtr<UTextBlock> ThinkingStatus;
     float MotionAge=1;
     UTextBlock* Text(const FString& Value,int Size,FLinearColor Color);
     UMahjongActionButton* Button(const FString& Label,const FString& Cmd,float Width=150,float Height=52,bool Accent=false);
     void Place(UWidget* Widget,float X,float Y,float W,float H,FVector2D Anchor=FVector2D::ZeroVector);
     void Dialog(const FString& Title,const FString& Body,const FString& Mode);
+    UBorder* Panel(FLinearColor Fill,float Radius=18);
 };
 
 UCLASS()
@@ -67,7 +69,7 @@ public:
     std::array<std::vector<int>,3> PreviousMelds;
     UPROPERTY() TObjectPtr<USoundBase> ClickSound;
     bool Playing=false,Settings=false,RulesOpen=false,ConfirmQuit=false,ConfirmReady=false,ResultOpen=true;
-    int Selected=-1,SeenRevision=-1,HandNumber=0;
+    int Selected=-1,SelectedIndex=-1,SeenRevision=-1,HandNumber=0;
     float AiClock=0,Volume=0.65f,AiDelay=0.65f;
     bool Fast=false,TwoClick=true;
     FString Notice;
@@ -79,7 +81,13 @@ public:
     void ExportLog();
     void Execute(mj::Action Action);
     void CancelSearch();
+    bool IsThinking() const;
 private:
+    void ReviewTick(float DeltaSeconds);
+    bool ReviewMode=false;
+    FString ReviewDir;
+    int ReviewCommand=-1,ReviewRevision=-1;
+    float ReviewClock=0;
     std::shared_ptr<FMahjongSearchJob> SearchJob;
     uint64 MatchGeneration=0;
     TArray<FString> SearchRecords;

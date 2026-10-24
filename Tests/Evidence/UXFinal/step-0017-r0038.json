@@ -1,0 +1,58 @@
+{
+	"commandId": 17,
+	"status": "state",
+	"revision": 38,
+	"phase": 1,
+	"playing": true,
+	"thinking": false,
+	"current": 1,
+	"wall": 29,
+	"selected": -1,
+	"handNumber": 1,
+	"resultOpen": true,
+	"confirmReady": false,
+	"twoClick": true,
+	"hand": [
+		2,
+		2,
+		4,
+		5,
+		7,
+		8,
+		13,
+		19,
+		19,
+		19
+	],
+	"scores": [
+		0,
+		0,
+		0
+	],
+	"delta": [
+		0,
+		0,
+		0
+	],
+	"winners": [],
+	"legal": [
+		{
+			"kind": 7,
+			"tile": -1,
+			"label": "过"
+		},
+		{
+			"kind": 2,
+			"tile": 19,
+			"label": "碰"
+		},
+		{
+			"kind": 3,
+			"tile": 19,
+			"label": "直杠"
+		}
+	],
+	"invariant": true,
+	"invariantError": "",
+	"screenshot": "D:/Workspace/QuanDaJiaoTi/Tests/Evidence/UXFinal/step-0017-r0038.png"
+}

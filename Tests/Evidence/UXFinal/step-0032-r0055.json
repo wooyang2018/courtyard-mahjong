@@ -1,0 +1,45 @@
+{
+	"commandId": 32,
+	"status": "captured",
+	"revision": 55,
+	"phase": 0,
+	"playing": true,
+	"thinking": true,
+	"current": 2,
+	"wall": 44,
+	"selected": -1,
+	"handNumber": 2,
+	"resultOpen": true,
+	"confirmReady": false,
+	"twoClick": true,
+	"hand": [
+		4,
+		4,
+		6,
+		6,
+		8,
+		8,
+		10,
+		13,
+		14,
+		15,
+		17,
+		18,
+		19
+	],
+	"scores": [
+		-1,
+		-5,
+		6
+	],
+	"delta": [
+		0,
+		0,
+		0
+	],
+	"winners": [],
+	"legal": [],
+	"invariant": true,
+	"invariantError": "",
+	"screenshot": "D:/Workspace/QuanDaJiaoTi/Tests/Evidence/UXFinal/step-0032-r0055.png"
+}
