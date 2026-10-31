@@ -74,6 +74,10 @@ public:
     bool Fast=false,TwoClick=true;
     FString Notice;
     FString RulePage=TEXT("guide");
+    bool Teaching=true,LessonPaused=false,LessonOpen=false;
+    int LessonIndex=-1;
+    TArray<FString> Lessons;
+    void RecordLesson(int Actor,mj::Action Action,const FString& Body);
     float OpeningAge=20;
     int DiceA=1,DiceB=1,OpeningSide=0,OpeningOffset=0;
     bool IsOpening()const{return Playing&&OpeningAge<8;}

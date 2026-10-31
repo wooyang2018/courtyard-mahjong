@@ -1,0 +1,54 @@
+{
+  "packageRoot": "Builds\\Teaching-20261031\\Windows",
+  "ui": {
+    "1080": {
+      "passed": true,
+      "pausedRevision": 5,
+      "firstCount": 1,
+      "continuedRevision": 7,
+      "history": true,
+      "teachingDisabledWithoutPause": true
+    },
+    "720": {
+      "passed": true,
+      "pausedRevision": 5,
+      "firstCount": 1,
+      "continuedRevision": 6,
+      "history": true,
+      "teachingDisabledWithoutPause": true
+    },
+    "1440": {
+      "passed": true,
+      "pausedRevision": 5,
+      "firstCount": 1,
+      "continuedRevision": 6,
+      "history": true,
+      "teachingDisabledWithoutPause": true
+    }
+  },
+  "fullRound": {
+    "height": 1080,
+    "networkTest": "Sampled process TCP connections; system network adapter was not disabled.",
+    "completed": true,
+    "resultDismissedAndReopened": true,
+    "staleSearchDiscarded": true,
+    "performance": "[2026.10.31-05.49.03:414][121]LogTemp: Display: MJ_PERF avg_fps=59.11 p95_ms=16.67 samples=1832\r",
+    "fullMatch": true,
+    "cancelledSearch": true,
+    "width": 1920,
+    "standalone": true,
+    "observedExternalTcpConnections": 0,
+    "nextHand": true,
+    "executable": "D:\\Workspace\\QuanDaJiaoTi\\Builds\\Teaching-20261031\\Windows\\QuanDaJiaoTi\\Binaries\\Win64\\QuanDaJiaoTi.exe",
+    "observedUdpEndpoints": 0
+  },
+  "pureTeachingTests": true,
+  "hiddenInformationIsolation": true,
+  "approximateIntervalsLabeled": true,
+  "aiStrengthNotCertified": true,
+  "sourceHashes": {
+    "Source/QuanDaJiaoTi/MahjongGame.cpp": "2b427e9f00b641a7ab7745faddc32a787f6de84244debc0bbb57918aca1830bc",
+    "Source/QuanDaJiaoTi/MahjongTeaching.cpp": "f42c5062b1dee9c0907a26a3dc95a3a6fe7332a78cee4a55644b047e7c6c799b",
+    "Source/QuanDaJiaoTi/MahjongAI.cpp": "45104e35f226fd7f78969e6a2591b2765caed94409d2ec036a346281ec2bff49"
+  }
+}

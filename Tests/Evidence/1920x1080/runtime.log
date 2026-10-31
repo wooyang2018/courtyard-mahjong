@@ -1,4 +1,4 @@
-﻿Log file open, 10/31/26 11:19:05
+﻿Log file open, 10/31/26 13:48:25
 LogWindows: Failed to load 'aqProf.dll' (GetLastError=126)
 LogWindows: File 'aqProf.dll' does not exist
 LogProfilingDebugging: Loading WinPixEventRuntime.dll for PIX profiling (from ../../../Engine/Binaries/ThirdParty/Windows/WinPixEventRuntime/x64).
@@ -39,14 +39,14 @@ LogPakFile: Display: Mounted Pak file '../../../QuanDaJiaoTi/Content/Paks/QuanDa
 LogCsvProfiler: Display: Metadata set : zenstreaming="0"
 LogInit: Running DelayedAutoRegister Phase FileSystemReady
 LogInit: Running DelayedAutoRegister Phase TaskGraphSystemReady
-LogStats: Stats thread started at 0.215884
+LogStats: Stats thread started at 0.145562
 LogInit: Running DelayedAutoRegister Phase StatSystemReady
 LogCsvProfiler: Display: Metadata set : systemresolution.resx="1280"
 LogCsvProfiler: Display: Metadata set : systemresolution.resy="720"
 LogICUInternationalization: OS requested locale 'zh-CN' is not supported. Using the OS requested language of 'zh-CN' as the locale.
 LogICUInternationalization: ICU TimeZone Detection - Raw Offset: +8:00, Platform Override: ''
 LogInit: Session CrashGUID >====================================================
-         Session CrashGUID >   UECC-Windows-7EB21FE2456D3888500B58B6B4FF6F83
+         Session CrashGUID >   UECC-Windows-2973FD014EFE6A8C9349778290788261
          Session CrashGUID >====================================================
 LogConfig: No local boot hotfix file found at: [C:/Users/24218/AppData/Local/QuanDaJiaoTi/Saved/PersistentDownloadDir/HotfixForNextBoot.txt]
 LogInit: Running DelayedAutoRegister Phase IniSystemReady
@@ -296,7 +296,7 @@ LogInit: Compiled with Visual C++: 19.44.35228.00
 LogInit: Build Configuration: Development
 LogInit: Branch Name: ++UE5+Release-5.8
 LogInit: Command Line:  -windowed -ForceRes -ResX=1920 -ResY=1080 -RenderOffscreen -unattended -nosplash -MjSmoke -MjSeed=42 -abslog=D:\Workspace\QuanDaJiaoTi\Tests\Evidence\1920x1080\runtime.log -SaveToUserDir
-LogInit: Base Directory: D:/Workspace/QuanDaJiaoTi/Builds/Opening-20261031/Windows/QuanDaJiaoTi/Binaries/Win64/
+LogInit: Base Directory: D:/Workspace/QuanDaJiaoTi/Builds/Teaching-20261031/Windows/QuanDaJiaoTi/Binaries/Win64/
 LogInit: Allocator: Binned3
 LogInit: Installed Engine Build: 0
 LogInit: This binary is optimized with LTO: no, PGO: no, instrumented for PGO data collection: no
@@ -363,901 +363,880 @@ LogConfig: Set CVar [[D3D12.Bindless.SamplerDescriptorHeapSize:2048]]
 LogConfig: Set CVar [[r.PSOPrecache.GlobalShaders:1]]
 LogConfig: Set CVar [[r.VRS.EnableSoftware:1]]
 LogConfig: Set CVar [[r.VRS.ContrastAdaptiveShading:1]]
-[2026.10.31-03.19.05:469][  0]LogConfig: CVar [[con.DebugLateDefault:1]] deferred - dummy variable created
-[2026.10.31-03.19.05:469][  0]LogConfig: CVar [[con.DebugLateCheat:1]] deferred - dummy variable created
-[2026.10.31-03.19.05:469][  0]LogConfig: CVar [[LogNamedEventFilters:Frame *]] deferred - dummy variable created
-[2026.10.31-03.19.05:469][  0]LogConfig: CVar [[framepro.ScopeMinTimeMicroseconds:10]] deferred - dummy variable created
-[2026.10.31-03.19.05:469][  0]LogConfig: CVar [[QualityLevelMapping:high]] deferred - dummy variable created
-[2026.10.31-03.19.05:469][  0]LogConfig: CVar [[r.Occlusion.SingleRHIThreadStall:1]] deferred - dummy variable created
-[2026.10.31-03.19.05:469][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.RendererSettings] File [Engine]
-[2026.10.31-03.19.05:469][  0]LogConfig: CVar [[VisualizeCalibrationColorMaterialPath:/Engine/EngineMaterials/PPM_DefaultCalibrationColor.PPM_DefaultCalibrationColor]] deferred - dummy variable created
-[2026.10.31-03.19.05:469][  0]LogConfig: CVar [[VisualizeCalibrationGrayscaleMaterialPath:/Engine/EngineMaterials/PPM_DefaultCalibrationGrayscale.PPM_DefaultCalibrationGrayscale]] deferred - dummy variable created
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[r.GPUCrashDebugging:0]]
-[2026.10.31-03.19.05:469][  0]LogConfig: CVar [[MaxSkinBones:(Default=65536,PerPlatform=(("Mobile", 256)))]] deferred - dummy variable created
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[r.Shaders.RemoveUnusedInterpolators:1]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[r.Shadow.DetectVertexShaderLayerAtRuntime:1]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[r.Substrate.RoughDiffuse:1]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[r.Substrate.ShadingQuality:1]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[r.Substrate.TileCoord8bits:0]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[r.Substrate.Glints:1]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[r.Substrate.ClosuresPerPixel:4]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[r.Refraction.Blur:1]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[r.DynamicGlobalIlluminationMethod:0]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[r.ReflectionMethod:0]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[r.DefaultFeature.AutoExposure:0]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[r.DefaultFeature.MotionBlur:0]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[r.AntiAliasingMethod:2]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[r.Shadow.Virtual.Enable:0]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.RendererOverrideSettings] File [Engine]
-[2026.10.31-03.19.05:469][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.StreamingSettings] File [Engine]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[s.MinBulkDataSizeForAsyncLoading:131072]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[s.AsyncLoadingThreadEnabled:1]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[s.EventDrivenLoaderEnabled:1]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[s.WarnIfTimeLimitExceeded:0]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[s.TimeLimitExceededMultiplier:1.5]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[s.TimeLimitExceededMinTime:0.005]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[s.UseBackgroundLevelStreaming:1]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[s.PriorityAsyncLoadingExtraTime:15.0]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[s.LevelStreamingActorsUpdateTimeLimit:5.0]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[s.PriorityLevelStreamingActorsUpdateExtraTime:5.0]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[s.LevelStreamingComponentsRegistrationGranularity:10]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[s.UnregisterComponentsTimeLimit:1.0]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[s.LevelStreamingComponentsUnregistrationGranularity:5]]
-[2026.10.31-03.19.05:469][  0]LogConfig: CVar [[s.MaxPackageSummarySize:16384]] deferred - dummy variable created
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[s.FlushStreamingOnExit:1]]
-[2026.10.31-03.19.05:469][  0]LogConfig: CVar [[FixedBootOrder:/Script/Engine/Default__SoundBase]] deferred - dummy variable created
-[2026.10.31-03.19.05:469][  0]LogConfig: CVar [[FixedBootOrder:/Script/Engine/Default__MaterialInterface]] deferred - dummy variable created
-[2026.10.31-03.19.05:469][  0]LogConfig: CVar [[FixedBootOrder:/Script/Engine/Default__DeviceProfileManager]] deferred - dummy variable created
-[2026.10.31-03.19.05:469][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.GarbageCollectionSettings] File [Engine]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[gc.MaxObjectsNotConsideredByGC:1]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[gc.NumRetriesBeforeForcingGC:10]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[gc.AllowParallelGC:1]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[gc.TimeBetweenPurgingPendingKillObjects:61.1]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[gc.MaxObjectsInEditor:25165824]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[gc.IncrementalBeginDestroyEnabled:1]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[gc.CreateGCClusters:1]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[gc.MinGCClusterSize:5]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[gc.AssetClustreringEnabled:0]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[gc.ActorClusteringEnabled:0]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[gc.VerifyUObjectsAreNotFGCObjects:0]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.NetworkSettings] File [Engine]
-[2026.10.31-03.19.05:469][  0]LogConfig: CVar [[NetworkEmulationProfiles:(ProfileName="Average",ToolTip="Simulates average internet conditions")]] deferred - dummy variable created
-[2026.10.31-03.19.05:469][  0]LogConfig: CVar [[NetworkEmulationProfiles:(ProfileName="Bad",ToolTip="Simulates laggy internet conditions")]] deferred - dummy variable created
-[2026.10.31-03.19.05:469][  0]LogConfig: CVar [[NetworkEmulationProfiles:(ProfileName="BufferBloat",ToolTip="Simulates a connection affected by buffer bloat (in and out)")]] deferred - dummy variable created
-[2026.10.31-03.19.05:469][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resx="1920"
-[2026.10.31-03.19.05:469][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resy="1080"
-[2026.10.31-03.19.05:469][  0]LogConfig: Applying CVar settings from Section [ViewDistanceQuality@3] File [Scalability]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[r.SkeletalMeshLODBias:0]]
-[2026.10.31-03.19.05:469][  0]LogConfig: Set CVar [[r.ViewDistanceScale:1.0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Applying CVar settings from Section [AntiAliasingQuality@3] File [Scalability]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.FXAA.Quality:4]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.TemporalAA.Quality:2]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.TSR.History.R11G11B10:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.TSR.History.ScreenPercentage:200]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.TSR.History.UpdateQuality:3]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.TSR.ShadingRejection.Flickering:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.TSR.RejectionAntiAliasingQuality:2]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.TSR.ReprojectionField:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.TSR.Resurrection:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Applying CVar settings from Section [ShadowQuality@3] File [Scalability]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.LightFunctionQuality:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.ShadowQuality:5]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Shadow.CSM.MaxCascades:10]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Shadow.MaxResolution:2048]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Shadow.MaxCSMResolution:2048]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Shadow.RadiusThreshold:0.01]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Shadow.DistanceScale:1.0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Shadow.CSM.TransitionScale:1.0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Shadow.PreShadowResolutionFactor:1.0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.DistanceFieldShadowing:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.VolumetricFog:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.VolumetricFog.GridPixelSize:8]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.VolumetricFog.GridSizeZ:128]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.VolumetricFog.HistoryMissSupersampleCount:4]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.LightMaxDrawDistanceScale:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.CapsuleShadows:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Shadow.Virtual.MaxPhysicalPages:4096]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectional:-1.5]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectionalMoving:-1.5]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasLocal:0.0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasLocalMoving:1.0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.RayCountDirectional:8]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.SamplesPerRayDirectional:4]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.RayCountLocal:8]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.SamplesPerRayLocal:4]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Shadow.Virtual.MarkCoarsePagesLocal:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.MegaLights.NumSamplesPerPixel:4]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.MegaLights.DownsampleMode:2]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.MegaLights.ScreenTraces.Quality:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.MegaLights.FrontLayerTranslucency.Allow:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.MegaLights.FrontLayerTranslucency.SpecularOnly:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.MegaLights.FrontLayerTranslucency.SoftShadows:0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.MegaLights.FrontLayerTranslucency.TexturedRectLights:0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.MegaLights.Spatial.UseHistorySpatialVariance:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.MegaLights.Volume.GridPixelSize:8]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.MegaLights.Volume.GridSizeZ:128]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Applying CVar settings from Section [GlobalIlluminationQuality@3] File [Scalability]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.DistanceFieldAO:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.SkylightIntensityMultiplier:1.0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.AOQuality:2]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.DiffuseIndirect.Allow:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.FinalGatherMethod:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.LumenScene.SurfaceCache.AtlasSize:4096]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.LumenScene.SurfaceCache.CardTexelDensityScale:100]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.LumenScene.SurfaceCache.CardMinResolution:2]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.LumenScene.SurfaceCache.CardMaxResolution:512]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.LumenScene.DirectLighting.MaxLightsPerTile:8]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.LumenScene.DirectLighting.UpdateFactor:32]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.LumenScene.Radiosity.UpdateFactor:64]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.LumenScene.Radiosity.ProbeSpacing:4]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.LumenScene.Radiosity.HemisphereProbeResolution:4]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.TraceMeshSDFs.Allow:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.RadianceCache.ProbeResolution:32]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.RadianceCache.NumProbesToTraceBudget:150]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.DownsampleFactor:16]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.NumAdaptiveProbes:8]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.TracingOctahedronResolution:8]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.IrradianceFormat:0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.StochasticInterpolation:0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.FullResolutionJitterWidth:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.TwoSidedFoliageBackfaceDiffuse:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ScreenTraces.HZBTraversal.FullResDepth:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.DownsampleFactor:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.HorizonSearch.SliceCount:2]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.BentNormal:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.HorizonSearch.HZB:0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.HorizonSearch.ForegroundSampleRejectPower:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.FoliageOcclusionStrength:.7]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.GridPixelSize:32]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.TraceFromVolume:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.ShareRadianceCacheWithOpaque:0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.SpatialFilter:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.TracingOctahedronResolution:3]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.RadianceCache.ProbeResolution:8]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.RadianceCache.GridResolution:24]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.RadianceCache.NumProbesToTraceBudget:100]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.HardwareRayTracing.HitLighting.Allowed:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.RayTracing.Scene.BuildMode:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.RayTracing.Geometry.SkeletalMeshes:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.MeshCardRepresentation.SkeletalMesh:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.RayTracing.DynamicGeometry.MaxUpdatePrimitivesPerFrame:-1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Applying CVar settings from Section [ReflectionQuality@3] File [Scalability]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.SSR.Quality:3]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.SSR.HalfResSceneColor:0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.Reflections.Allow:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.Reflections.DownsampleFactor:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.Reflections.MaxRoughnessToTraceForFoliage:0.4]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.MaxRoughnessToEvaluateRoughSpecularForFoliage:0.8]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.NumSamples:5]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.MinWeight:0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyReflections.FrontLayer.Allow:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyReflections.FrontLayer.Enable:0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Applying CVar settings from Section [PostProcessQuality@3] File [Scalability]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.MotionBlurQuality:4]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.MotionBlur.HalfResGather:0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.AmbientOcclusionMipLevelFactor:0.4]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.AmbientOcclusionMaxQuality:100]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.AmbientOcclusionLevels:-1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.AmbientOcclusionRadiusScale:1.0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.DepthOfFieldQuality:2]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.RenderTargetPoolMin:400]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.LensFlareQuality:2]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.SceneColorFringeQuality:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.EyeAdaptationQuality:2]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.BloomQuality:5]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Bloom.ScreenPercentage:50.000]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.FastBlurThreshold:100]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Upscale.Quality:3]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.LightShaftQuality:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Filter.SizeScale:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.LUT.Shaper:0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.LUT.Size:32]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Tonemapper.Quality:5]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.DOF.Gather.ResolutionDivisor:2         ; lower gathering resolution]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.DOF.Gather.AccumulatorQuality:1        ; higher gathering accumulator quality]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.DOF.Gather.PostfilterMethod:1          ; Median3x3 postfilering method]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.DOF.Gather.EnableBokehSettings:0       ; no bokeh simulation when gathering]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.DOF.Gather.RingCount:4                 ; medium number of samples when gathering]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.DOF.Scatter.ForegroundCompositing:1    ; additive foreground scattering]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.DOF.Scatter.BackgroundCompositing:2    ; additive background scattering]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.DOF.Scatter.EnableBokehSettings:1      ; bokeh simulation when scattering]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.DOF.Scatter.MaxSpriteRatio:0.1         ; only a maximum of 10% of scattered bokeh]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.DOF.Recombine.Quality:1                ; cheap slight out of focus]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.DOF.Recombine.EnableBokehSettings:0    ; no bokeh simulation on slight out of focus]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.DOF.TemporalAAQuality:1                ; more stable temporal accumulation]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.DOF.Kernel.MaxForegroundRadius:0.025]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.DOF.Kernel.MaxBackgroundRadius:0.025]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Applying CVar settings from Section [TextureQuality@3] File [Scalability]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Streaming.MipBias:0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Streaming.AmortizeCPUToGPUCopy:0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Streaming.MaxNumTexturesToStreamPerFrame:0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Streaming.Boost:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.MaxAnisotropy:8]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.VT.MaxAnisotropy:8]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Streaming.LimitPoolSizeToVRAM:0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Streaming.PoolSize:1000]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Streaming.MaxEffectiveScreenSize:0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Applying CVar settings from Section [EffectsQuality@3] File [Scalability]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.TranslucencyLightingVolume.Dim:64]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.RefractionQuality:2]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.SceneColorFormat:4]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.DetailMode:3]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.TranslucencyLightingVolume.Blur:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.MaterialQualityLevel:1 ; High quality]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.SSS.Scale:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.SSS.SampleSet:2]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.SSS.Quality:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.SSS.HalfRes:0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.SSGI.Quality:3]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.EmitterSpawnRateScale:1.0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.ParticleLightQuality:2]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.FastApplyOnOpaque:1 ; Always have FastSkyLUT 1 in this case to avoid wrong sky]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.SampleCountMaxPerSlice:4]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.DepthResolution:16.0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT.SampleCountMin:4.0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT.SampleCountMax:128.0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.SkyAtmosphere.SampleCountMin:4.0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.SkyAtmosphere.SampleCountMax:128.0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.SkyAtmosphere.TransmittanceLUT.UseSmallFormat:0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.SkyAtmosphere.TransmittanceLUT.SampleCount:10.0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.SkyAtmosphere.MultiScatteringLUT.SampleCount:15.0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Fog.SeparateComposition:-1	; Allow fog separate composition when FSSS is enabled.]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[fx.Niagara.QualityLevel:3]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.Refraction.OffsetQuality:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.Allowed:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.DownsampleFactor:2]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.MaxStepCount:256]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.Shadows.Resolution:512]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.Shadows.Precision:0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.UseExistenceMask:0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Applying CVar settings from Section [FoliageQuality@3] File [Scalability]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[foliage.DensityScale:1.0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[grass.DensityScale:1.0]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[pcg.Quality:3]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Applying CVar settings from Section [ShadingQuality@3] File [Scalability]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.HairStrands.SkyLighting.IntegrationType:2]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.HairStrands.SkyAO.SampleCount:4]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.HairStrands.Visibility.MSAA.SamplePerPixel:4]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Set CVar [[r.AnisotropicMaterials:1]]
-[2026.10.31-03.19.05:471][  0]LogConfig: Applying CVar settings from Section [LandscapeQuality@3] File [Scalability]
-[2026.10.31-03.19.05:472][  0]LogRHI: Using Default RHI: D3D12
-[2026.10.31-03.19.05:845][  0]LogRHI: Using Highest Feature Level of D3D12: SM5
-[2026.10.31-03.19.05:845][  0]LogRHI: Loading RHI module D3D12RHI
-[2026.10.31-03.19.05:845][  0]LogD3D12RHI: Loading WinPixEventRuntime.dll for PIX profiling (from ../../../Engine/Binaries/ThirdParty/Windows/WinPixEventRuntime/x64).
-[2026.10.31-03.19.05:845][  0]LogRHI: Checking if RHI D3D12 with Feature Level SM5 is supported by your system.
-[2026.10.31-03.19.05:845][  0]LogD3D12RHI: Found D3D12 adapter 0: NVIDIA GeForce RTX 5060 Laptop GPU (VendorId: 10de, DeviceId: 2d19, SubSysId: 605c1d05, Revision: 00a1
-[2026.10.31-03.19.05:845][  0]LogD3D12RHI:   Max supported Feature Level 12_2, shader model 6.7, binding tier 3, wave ops supported, atomic64 supported
-[2026.10.31-03.19.05:845][  0]LogD3D12RHI:   Adapter has 7899MB of dedicated video memory, 0MB of dedicated system memory, and 15984MB of shared system memory, 1 output[s], TileBased:false UMA:false CacheCoherentUMA:false GPU Upload Heaps:true
-[2026.10.31-03.19.05:846][  0]LogD3D12RHI:   Driver Version: 617.42 (internal:32.0.16.1742, unified:617.42)
-[2026.10.31-03.19.05:846][  0]LogD3D12RHI:      Driver Date: 9-30-2026
-[2026.10.31-03.19.05:846][  0]LogD3D12RHI: Found D3D12 adapter 1: AMD Radeon(TM) 610M (VendorId: 1002, DeviceId: 164e, SubSysId: 50051d05, Revision: 00d8
-[2026.10.31-03.19.05:846][  0]LogD3D12RHI:   Max supported Feature Level 12_1, shader model 6.7, binding tier 3, wave ops supported, atomic64 supported
-[2026.10.31-03.19.05:846][  0]LogD3D12RHI:   Adapter has 465MB of dedicated video memory, 0MB of dedicated system memory, and 15984MB of shared system memory, 1 output[s], TileBased:false UMA:true CacheCoherentUMA:false GPU Upload Heaps:true
-[2026.10.31-03.19.05:846][  0]LogD3D12RHI:   Driver Version: AMD Software: Adrenalin Edition 24.30.34.07 (internal:32.0.13034.7001, unified:32.0.13034.7001)
-[2026.10.31-03.19.05:846][  0]LogD3D12RHI:      Driver Date: 5-30-2025
-[2026.10.31-03.19.05:846][  0]LogD3D12RHI: Found D3D12 adapter 2: Microsoft Basic Render Driver (VendorId: 1414, DeviceId: 008c, SubSysId: 0000, Revision: 0000
-[2026.10.31-03.19.05:846][  0]LogD3D12RHI:   Max supported Feature Level 12_1, shader model 6.7, binding tier 3, wave ops supported, atomic64 supported
-[2026.10.31-03.19.05:846][  0]LogD3D12RHI:   Adapter has 0MB of dedicated video memory, 0MB of dedicated system memory, and 15984MB of shared system memory, 0 output[s], TileBased:false UMA:true CacheCoherentUMA:true GPU Upload Heaps:true
-[2026.10.31-03.19.05:846][  0]LogD3D12RHI:   D3D10Warp Version: 10.0.26100.9711
-[2026.10.31-03.19.05:846][  0]LogD3D12RHI: DirectX Agility SDK runtime found.
-[2026.10.31-03.19.05:846][  0]LogD3D12RHI: Chosen D3D12 Adapter Id = 0
-[2026.10.31-03.19.05:846][  0]LogRHI: RHI D3D12 with Feature Level SM5 is supported and will be used.
-[2026.10.31-03.19.05:846][  0]LogInit: Selected Device Profile: [Windows]
-[2026.10.31-03.19.05:846][  0]LogHAL: Display: Platform has ~ 32 GB [33521250304 / 34359738368 / 32], which maps to Largest [LargestMinGB=32, LargerMinGB=12, DefaultMinGB=8, SmallerMinGB=6, SmallestMinGB=0)
-[2026.10.31-03.19.05:846][  0]LogDeviceProfileManager: Going up to parent DeviceProfile []
-[2026.10.31-03.19.05:846][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[UI.SlateSDFText.RasterizationMode:Bitmap -> Msdf]]
-[2026.10.31-03.19.05:846][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[UI.SlateSDFText.ResolutionLevel:2 -> 2]]
-[2026.10.31-03.19.05:846][  0]LogConfig: Applying CVar settings from Section [ViewDistanceQuality@2] File [Scalability]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.ViewDistanceScale:0.8]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Applying CVar settings from Section [AntiAliasingQuality@2] File [Scalability]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.FXAA.Quality:3]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.TemporalAA.Quality:1]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.TSR.History.ScreenPercentage:100]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.TSR.History.UpdateQuality:2]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.TSR.RejectionAntiAliasingQuality:1]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Applying CVar settings from Section [ShadowQuality@2] File [Scalability]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.Shadow.CSM.MaxCascades:4]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.Shadow.MaxResolution:1024]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.Shadow.RadiusThreshold:0.04]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.Shadow.DistanceScale:0.85]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.Shadow.CSM.TransitionScale:0.8]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.Shadow.PreShadowResolutionFactor:0.5]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.VolumetricFog.GridPixelSize:16]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.VolumetricFog.GridSizeZ:64]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.Shadow.Virtual.MaxPhysicalPages:2048]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectional:0.0]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectionalMoving:0.0]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.RayCountLocal:4]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.Shadow.Virtual.MarkCoarsePagesLocal:2]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.MegaLights.Volume.GridPixelSize:16]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.MegaLights.Volume.GridSizeZ:64]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Applying CVar settings from Section [GlobalIlluminationQuality@0] File [Scalability]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.AOQuality:0]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.DistanceFieldAO:0]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.SkylightIntensityMultiplier:0.8]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.Lumen.DiffuseIndirect.Allow:0]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.RayTracing.Scene.BuildMode:0]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Applying CVar settings from Section [ReflectionQuality@0] File [Scalability]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.SSR.Quality:0]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.SSR.HalfResSceneColor:1]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.Lumen.Reflections.Allow:0]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Applying CVar settings from Section [PostProcessQuality@2] File [Scalability]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.MotionBlurQuality:3]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.AmbientOcclusionMipLevelFactor:0.6]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.AmbientOcclusionRadiusScale:1.5]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.FastBlurThreshold:3]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.Upscale.Quality:2]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.Filter.SizeScale:0.8]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.DOF.Gather.AccumulatorQuality:0        ; lower gathering accumulator quality]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.DOF.Gather.PostfilterMethod:2          ; Max3x3 postfilering method]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.DOF.Scatter.BackgroundCompositing:1    ; no background occlusion]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.DOF.Scatter.EnableBokehSettings:0      ; no bokeh simulation when scattering]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.DOF.Scatter.MaxSpriteRatio:0.04        ; only a maximum of 4% of scattered bokeh]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.DOF.Recombine.Quality:0                ; no slight out of focus]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.DOF.TemporalAAQuality:0                ; faster temporal accumulation]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.DOF.Kernel.MaxForegroundRadius:0.012   ; required because of AccumulatorQuality=0]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.DOF.Kernel.MaxBackgroundRadius:0.012   ; required because of AccumulatorQuality=0]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Applying CVar settings from Section [TextureQuality@2] File [Scalability]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.MaxAnisotropy:4]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.Streaming.LimitPoolSizeToVRAM:1]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.Streaming.PoolSize:800]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Applying CVar settings from Section [EffectsQuality@2] File [Scalability]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.TranslucencyLightingVolume.Dim:48]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.SceneColorFormat:3]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.DetailMode:1]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.SSS.SampleSet:1]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.SSS.Quality:-1]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.SSS.HalfRes:1]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.SSGI.Quality:2]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.EmitterSpawnRateScale:0.5]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.ParticleLightQuality:1]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.SampleCountMaxPerSlice:2]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT.SampleCountMax:64.0]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.SkyAtmosphere.SampleCountMax:64.0]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.Fog.SeparateComposition:0		; Force fog separate composition disabled, forcing FSSS disabled for better performance]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[fx.Niagara.QualityLevel:2]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.MaxStepCount:96]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.Shadows.Resolution:256]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Applying CVar settings from Section [Startup] File [../../../Engine/Config/ConsoleVariables.ini]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[p.chaos.AllowCreatePhysxBodies:1]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[fx.SkipVectorVMBackendOptimizations:1]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Applying CVar settings from Section [Startup_Windows] File [../../../Engine/Config/ConsoleVariables.ini]
-[2026.10.31-03.19.05:847][  0]LogConfig: Applying CVar settings from Section [ConsoleVariables] File [Engine]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[WindowsApplication.UseWorkerThreadForRawInput:0]]
-[2026.10.31-03.19.05:847][  0]LogConfig: Set CVar [[r.PSOPrecache.KeepInMemoryForActiveMaterials:1]]
-[2026.10.31-03.19.05:847][  0]LogInit: Computer: WEYOUNG
-[2026.10.31-03.19.05:847][  0]LogInit: User: 24218
-[2026.10.31-03.19.05:847][  0]LogInit: CPU Page size=4096, Cores=16
-[2026.10.31-03.19.05:847][  0]LogInit: High frequency timer resolution =10.000000 MHz
-[2026.10.31-03.19.05:847][  0]LogInit: Gaming Handheld Device: 0
-[2026.10.31-03.19.05:938][  0]LogMemory: Process is running as part of a Windows Job with separate resource limits
-[2026.10.31-03.19.05:938][  0]LogMemory: Memory total: Physical=31.2GB (32GB approx) Virtual=40.7GB
-[2026.10.31-03.19.05:938][  0]LogMemory: Platform Memory Stats for Windows
-[2026.10.31-03.19.05:938][  0]LogMemory: Process Physical Memory: 329.45 MB used, 329.45 MB peak
-[2026.10.31-03.19.05:938][  0]LogMemory: Process Virtual Memory: 247.22 MB used, 247.22 MB peak
-[2026.10.31-03.19.05:938][  0]LogMemory: Physical Memory: 22636.36 MB used,  9331.99 MB free, 31968.36 MB total
-[2026.10.31-03.19.05:938][  0]LogMemory: Virtual Memory: 34163.75 MB used,  7532.61 MB free, 41696.36 MB total
-[2026.10.31-03.19.05:938][  0]LogCsvProfiler: Display: Metadata set : extradevelopmentmemorymb="0"
-[2026.10.31-03.19.05:943][  0]LogWindows: WindowsPlatformFeatures enabled
-[2026.10.31-03.19.05:943][  0]LogSpline: Registered spline type: TypeId=0x54E3AD22, Impl=MultiSpline, Value=Vector
-[2026.10.31-03.19.05:943][  0]LogChaosDD: Chaos Debug Draw Startup
-[2026.10.31-03.19.05:943][  0]LogInit: Physics initialised using underlying interface: Chaos
-[2026.10.31-03.19.05:944][  0]LogInit: Using OS detected language (zh-CN).
-[2026.10.31-03.19.05:944][  0]LogInit: Using OS detected locale (zh-CN).
-[2026.10.31-03.19.05:944][  0]LogTextLocalizationManager: No localization for 'zh-CN' exists, so 'en' will be used for the language.
-[2026.10.31-03.19.05:944][  0]LogTextLocalizationManager: No localization for 'zh-CN' exists, so 'en' will be used for the locale.
-[2026.10.31-03.19.05:997][  0]LogObj: Display: Attempting to load config data for Default__SlateThemeManager before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
-[2026.10.31-03.19.05:999][  0]LogSlate: New Slate User Created. Platform User Id 0, User Index 0, Is Virtual User: 0
-[2026.10.31-03.19.05:999][  0]LogSlate: Slate User Registered.  User Index 0, Is Virtual User: 0
-[2026.10.31-03.19.06:015][  0]LogInit: Running DelayedAutoRegister Phase PreRHIInit
-[2026.10.31-03.19.06:015][  0]LogRHI: Using Default RHI: D3D12
-[2026.10.31-03.19.06:015][  0]LogRHI: Using Highest Feature Level of D3D12: SM5
-[2026.10.31-03.19.06:015][  0]LogRHI: Loading RHI module D3D12RHI
-[2026.10.31-03.19.06:015][  0]LogRHI: Checking if RHI D3D12 with Feature Level SM5 is supported by your system.
-[2026.10.31-03.19.06:015][  0]LogRHI: RHI D3D12 with Feature Level SM5 is supported and will be used.
-[2026.10.31-03.19.06:070][  0]LogD3D12RHI: Integrated GPU (iGPU): false
-[2026.10.31-03.19.06:070][  0]LogD3D12RHI: Display: Creating D3D12 RHI with Max Feature Level SM5
-[2026.10.31-03.19.06:080][  0]LogD3D12RHI: NVIDIA Architecture=432
-[2026.10.31-03.19.06:080][  0]LogRHI: Display: Timeout Detection and Recovery (TDR) summary: 
+[2026.10.31-05.48.25:512][  0]LogConfig: CVar [[con.DebugLateDefault:1]] deferred - dummy variable created
+[2026.10.31-05.48.25:512][  0]LogConfig: CVar [[con.DebugLateCheat:1]] deferred - dummy variable created
+[2026.10.31-05.48.25:512][  0]LogConfig: CVar [[LogNamedEventFilters:Frame *]] deferred - dummy variable created
+[2026.10.31-05.48.25:512][  0]LogConfig: CVar [[framepro.ScopeMinTimeMicroseconds:10]] deferred - dummy variable created
+[2026.10.31-05.48.25:512][  0]LogConfig: CVar [[QualityLevelMapping:high]] deferred - dummy variable created
+[2026.10.31-05.48.25:512][  0]LogConfig: CVar [[r.Occlusion.SingleRHIThreadStall:1]] deferred - dummy variable created
+[2026.10.31-05.48.25:512][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.RendererSettings] File [Engine]
+[2026.10.31-05.48.25:512][  0]LogConfig: CVar [[VisualizeCalibrationColorMaterialPath:/Engine/EngineMaterials/PPM_DefaultCalibrationColor.PPM_DefaultCalibrationColor]] deferred - dummy variable created
+[2026.10.31-05.48.25:512][  0]LogConfig: CVar [[VisualizeCalibrationGrayscaleMaterialPath:/Engine/EngineMaterials/PPM_DefaultCalibrationGrayscale.PPM_DefaultCalibrationGrayscale]] deferred - dummy variable created
+[2026.10.31-05.48.25:512][  0]LogConfig: Set CVar [[r.GPUCrashDebugging:0]]
+[2026.10.31-05.48.25:512][  0]LogConfig: CVar [[MaxSkinBones:(Default=65536,PerPlatform=(("Mobile", 256)))]] deferred - dummy variable created
+[2026.10.31-05.48.25:512][  0]LogConfig: Set CVar [[r.Shaders.RemoveUnusedInterpolators:1]]
+[2026.10.31-05.48.25:512][  0]LogConfig: Set CVar [[r.Shadow.DetectVertexShaderLayerAtRuntime:1]]
+[2026.10.31-05.48.25:512][  0]LogConfig: Set CVar [[r.Substrate.RoughDiffuse:1]]
+[2026.10.31-05.48.25:512][  0]LogConfig: Set CVar [[r.Substrate.ShadingQuality:1]]
+[2026.10.31-05.48.25:512][  0]LogConfig: Set CVar [[r.Substrate.TileCoord8bits:0]]
+[2026.10.31-05.48.25:512][  0]LogConfig: Set CVar [[r.Substrate.Glints:1]]
+[2026.10.31-05.48.25:512][  0]LogConfig: Set CVar [[r.Substrate.ClosuresPerPixel:4]]
+[2026.10.31-05.48.25:512][  0]LogConfig: Set CVar [[r.Refraction.Blur:1]]
+[2026.10.31-05.48.25:512][  0]LogConfig: Set CVar [[r.DynamicGlobalIlluminationMethod:0]]
+[2026.10.31-05.48.25:512][  0]LogConfig: Set CVar [[r.ReflectionMethod:0]]
+[2026.10.31-05.48.25:512][  0]LogConfig: Set CVar [[r.DefaultFeature.AutoExposure:0]]
+[2026.10.31-05.48.25:512][  0]LogConfig: Set CVar [[r.DefaultFeature.MotionBlur:0]]
+[2026.10.31-05.48.25:512][  0]LogConfig: Set CVar [[r.AntiAliasingMethod:2]]
+[2026.10.31-05.48.25:512][  0]LogConfig: Set CVar [[r.Shadow.Virtual.Enable:0]]
+[2026.10.31-05.48.25:512][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.RendererOverrideSettings] File [Engine]
+[2026.10.31-05.48.25:513][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.StreamingSettings] File [Engine]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[s.MinBulkDataSizeForAsyncLoading:131072]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[s.AsyncLoadingThreadEnabled:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[s.EventDrivenLoaderEnabled:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[s.WarnIfTimeLimitExceeded:0]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[s.TimeLimitExceededMultiplier:1.5]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[s.TimeLimitExceededMinTime:0.005]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[s.UseBackgroundLevelStreaming:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[s.PriorityAsyncLoadingExtraTime:15.0]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[s.LevelStreamingActorsUpdateTimeLimit:5.0]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[s.PriorityLevelStreamingActorsUpdateExtraTime:5.0]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[s.LevelStreamingComponentsRegistrationGranularity:10]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[s.UnregisterComponentsTimeLimit:1.0]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[s.LevelStreamingComponentsUnregistrationGranularity:5]]
+[2026.10.31-05.48.25:513][  0]LogConfig: CVar [[s.MaxPackageSummarySize:16384]] deferred - dummy variable created
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[s.FlushStreamingOnExit:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: CVar [[FixedBootOrder:/Script/Engine/Default__SoundBase]] deferred - dummy variable created
+[2026.10.31-05.48.25:513][  0]LogConfig: CVar [[FixedBootOrder:/Script/Engine/Default__MaterialInterface]] deferred - dummy variable created
+[2026.10.31-05.48.25:513][  0]LogConfig: CVar [[FixedBootOrder:/Script/Engine/Default__DeviceProfileManager]] deferred - dummy variable created
+[2026.10.31-05.48.25:513][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.GarbageCollectionSettings] File [Engine]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[gc.MaxObjectsNotConsideredByGC:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[gc.NumRetriesBeforeForcingGC:10]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[gc.AllowParallelGC:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[gc.TimeBetweenPurgingPendingKillObjects:61.1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[gc.MaxObjectsInEditor:25165824]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[gc.IncrementalBeginDestroyEnabled:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[gc.CreateGCClusters:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[gc.MinGCClusterSize:5]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[gc.AssetClustreringEnabled:0]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[gc.ActorClusteringEnabled:0]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[gc.VerifyUObjectsAreNotFGCObjects:0]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.NetworkSettings] File [Engine]
+[2026.10.31-05.48.25:513][  0]LogConfig: CVar [[NetworkEmulationProfiles:(ProfileName="Average",ToolTip="Simulates average internet conditions")]] deferred - dummy variable created
+[2026.10.31-05.48.25:513][  0]LogConfig: CVar [[NetworkEmulationProfiles:(ProfileName="Bad",ToolTip="Simulates laggy internet conditions")]] deferred - dummy variable created
+[2026.10.31-05.48.25:513][  0]LogConfig: CVar [[NetworkEmulationProfiles:(ProfileName="BufferBloat",ToolTip="Simulates a connection affected by buffer bloat (in and out)")]] deferred - dummy variable created
+[2026.10.31-05.48.25:513][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resx="1920"
+[2026.10.31-05.48.25:513][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resy="1080"
+[2026.10.31-05.48.25:513][  0]LogConfig: Applying CVar settings from Section [ViewDistanceQuality@3] File [Scalability]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.SkeletalMeshLODBias:0]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.ViewDistanceScale:1.0]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Applying CVar settings from Section [AntiAliasingQuality@3] File [Scalability]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.FXAA.Quality:4]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.TemporalAA.Quality:2]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.TSR.History.R11G11B10:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.TSR.History.ScreenPercentage:200]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.TSR.History.UpdateQuality:3]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.TSR.ShadingRejection.Flickering:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.TSR.RejectionAntiAliasingQuality:2]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.TSR.ReprojectionField:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.TSR.Resurrection:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Applying CVar settings from Section [ShadowQuality@3] File [Scalability]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.LightFunctionQuality:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.ShadowQuality:5]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Shadow.CSM.MaxCascades:10]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Shadow.MaxResolution:2048]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Shadow.MaxCSMResolution:2048]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Shadow.RadiusThreshold:0.01]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Shadow.DistanceScale:1.0]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Shadow.CSM.TransitionScale:1.0]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Shadow.PreShadowResolutionFactor:1.0]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.DistanceFieldShadowing:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.VolumetricFog:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.VolumetricFog.GridPixelSize:8]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.VolumetricFog.GridSizeZ:128]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.VolumetricFog.HistoryMissSupersampleCount:4]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.LightMaxDrawDistanceScale:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.CapsuleShadows:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Shadow.Virtual.MaxPhysicalPages:4096]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectional:-1.5]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectionalMoving:-1.5]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasLocal:0.0]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasLocalMoving:1.0]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.RayCountDirectional:8]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.SamplesPerRayDirectional:4]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.RayCountLocal:8]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.SamplesPerRayLocal:4]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Shadow.Virtual.MarkCoarsePagesLocal:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.MegaLights.NumSamplesPerPixel:4]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.MegaLights.DownsampleMode:2]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.MegaLights.ScreenTraces.Quality:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.MegaLights.FrontLayerTranslucency.Allow:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.MegaLights.FrontLayerTranslucency.SpecularOnly:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.MegaLights.FrontLayerTranslucency.SoftShadows:0]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.MegaLights.FrontLayerTranslucency.TexturedRectLights:0]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.MegaLights.Spatial.UseHistorySpatialVariance:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.MegaLights.Volume.GridPixelSize:8]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.MegaLights.Volume.GridSizeZ:128]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Applying CVar settings from Section [GlobalIlluminationQuality@3] File [Scalability]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.DistanceFieldAO:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.SkylightIntensityMultiplier:1.0]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.AOQuality:2]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.DiffuseIndirect.Allow:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.FinalGatherMethod:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.LumenScene.SurfaceCache.AtlasSize:4096]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.LumenScene.SurfaceCache.CardTexelDensityScale:100]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.LumenScene.SurfaceCache.CardMinResolution:2]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.LumenScene.SurfaceCache.CardMaxResolution:512]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.LumenScene.DirectLighting.MaxLightsPerTile:8]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.LumenScene.DirectLighting.UpdateFactor:32]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.LumenScene.Radiosity.UpdateFactor:64]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.LumenScene.Radiosity.ProbeSpacing:4]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.LumenScene.Radiosity.HemisphereProbeResolution:4]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.TraceMeshSDFs.Allow:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.RadianceCache.ProbeResolution:32]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.RadianceCache.NumProbesToTraceBudget:150]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.DownsampleFactor:16]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.NumAdaptiveProbes:8]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.TracingOctahedronResolution:8]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.IrradianceFormat:0]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.StochasticInterpolation:0]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.FullResolutionJitterWidth:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.TwoSidedFoliageBackfaceDiffuse:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ScreenTraces.HZBTraversal.FullResDepth:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.DownsampleFactor:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.HorizonSearch.SliceCount:2]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.BentNormal:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.HorizonSearch.HZB:0]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.HorizonSearch.ForegroundSampleRejectPower:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.FoliageOcclusionStrength:.7]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.GridPixelSize:32]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.TraceFromVolume:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.ShareRadianceCacheWithOpaque:0]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.SpatialFilter:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.TracingOctahedronResolution:3]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.RadianceCache.ProbeResolution:8]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.RadianceCache.GridResolution:24]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.RadianceCache.NumProbesToTraceBudget:100]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.HardwareRayTracing.HitLighting.Allowed:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.RayTracing.Scene.BuildMode:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.RayTracing.Geometry.SkeletalMeshes:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.MeshCardRepresentation.SkeletalMesh:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.RayTracing.DynamicGeometry.MaxUpdatePrimitivesPerFrame:-1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Applying CVar settings from Section [ReflectionQuality@3] File [Scalability]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.SSR.Quality:3]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.SSR.HalfResSceneColor:0]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.Reflections.Allow:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.Reflections.DownsampleFactor:1]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.Reflections.MaxRoughnessToTraceForFoliage:0.4]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.MaxRoughnessToEvaluateRoughSpecularForFoliage:0.8]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.NumSamples:5]]
+[2026.10.31-05.48.25:513][  0]LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.MinWeight:0]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyReflections.FrontLayer.Allow:1]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyReflections.FrontLayer.Enable:0]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Applying CVar settings from Section [PostProcessQuality@3] File [Scalability]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.MotionBlurQuality:4]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.MotionBlur.HalfResGather:0]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.AmbientOcclusionMipLevelFactor:0.4]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.AmbientOcclusionMaxQuality:100]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.AmbientOcclusionLevels:-1]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.AmbientOcclusionRadiusScale:1.0]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.DepthOfFieldQuality:2]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.RenderTargetPoolMin:400]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.LensFlareQuality:2]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.SceneColorFringeQuality:1]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.EyeAdaptationQuality:2]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.BloomQuality:5]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.Bloom.ScreenPercentage:50.000]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.FastBlurThreshold:100]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.Upscale.Quality:3]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.LightShaftQuality:1]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.Filter.SizeScale:1]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.LUT.Shaper:0]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.LUT.Size:32]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.Tonemapper.Quality:5]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.DOF.Gather.ResolutionDivisor:2         ; lower gathering resolution]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.DOF.Gather.AccumulatorQuality:1        ; higher gathering accumulator quality]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.DOF.Gather.PostfilterMethod:1          ; Median3x3 postfilering method]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.DOF.Gather.EnableBokehSettings:0       ; no bokeh simulation when gathering]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.DOF.Gather.RingCount:4                 ; medium number of samples when gathering]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.DOF.Scatter.ForegroundCompositing:1    ; additive foreground scattering]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.DOF.Scatter.BackgroundCompositing:2    ; additive background scattering]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.DOF.Scatter.EnableBokehSettings:1      ; bokeh simulation when scattering]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.DOF.Scatter.MaxSpriteRatio:0.1         ; only a maximum of 10% of scattered bokeh]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.DOF.Recombine.Quality:1                ; cheap slight out of focus]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.DOF.Recombine.EnableBokehSettings:0    ; no bokeh simulation on slight out of focus]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.DOF.TemporalAAQuality:1                ; more stable temporal accumulation]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.DOF.Kernel.MaxForegroundRadius:0.025]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.DOF.Kernel.MaxBackgroundRadius:0.025]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Applying CVar settings from Section [TextureQuality@3] File [Scalability]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.Streaming.MipBias:0]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.Streaming.AmortizeCPUToGPUCopy:0]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.Streaming.MaxNumTexturesToStreamPerFrame:0]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.Streaming.Boost:1]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.MaxAnisotropy:8]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.VT.MaxAnisotropy:8]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.Streaming.LimitPoolSizeToVRAM:0]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.Streaming.PoolSize:1000]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.Streaming.MaxEffectiveScreenSize:0]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Applying CVar settings from Section [EffectsQuality@3] File [Scalability]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.TranslucencyLightingVolume.Dim:64]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.RefractionQuality:2]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.SceneColorFormat:4]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.DetailMode:3]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.TranslucencyLightingVolume.Blur:1]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.MaterialQualityLevel:1 ; High quality]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.SSS.Scale:1]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.SSS.SampleSet:2]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.SSS.Quality:1]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.SSS.HalfRes:0]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.SSGI.Quality:3]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.EmitterSpawnRateScale:1.0]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.ParticleLightQuality:2]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.FastApplyOnOpaque:1 ; Always have FastSkyLUT 1 in this case to avoid wrong sky]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.SampleCountMaxPerSlice:4]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.DepthResolution:16.0]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT:1]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT.SampleCountMin:4.0]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT.SampleCountMax:128.0]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.SkyAtmosphere.SampleCountMin:4.0]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.SkyAtmosphere.SampleCountMax:128.0]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.SkyAtmosphere.TransmittanceLUT.UseSmallFormat:0]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.SkyAtmosphere.TransmittanceLUT.SampleCount:10.0]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.SkyAtmosphere.MultiScatteringLUT.SampleCount:15.0]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.Fog.SeparateComposition:-1	; Allow fog separate composition when FSSS is enabled.]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[fx.Niagara.QualityLevel:3]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.Refraction.OffsetQuality:1]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.Allowed:1]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.DownsampleFactor:2]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.MaxStepCount:256]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.Shadows.Resolution:512]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.Shadows.Precision:0]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.UseExistenceMask:0]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Applying CVar settings from Section [FoliageQuality@3] File [Scalability]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[foliage.DensityScale:1.0]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[grass.DensityScale:1.0]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[pcg.Quality:3]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Applying CVar settings from Section [ShadingQuality@3] File [Scalability]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.HairStrands.SkyLighting.IntegrationType:2]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.HairStrands.SkyAO.SampleCount:4]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.HairStrands.Visibility.MSAA.SamplePerPixel:4]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Set CVar [[r.AnisotropicMaterials:1]]
+[2026.10.31-05.48.25:514][  0]LogConfig: Applying CVar settings from Section [LandscapeQuality@3] File [Scalability]
+[2026.10.31-05.48.25:515][  0]LogRHI: Using Default RHI: D3D12
+[2026.10.31-05.48.25:890][  0]LogRHI: Using Highest Feature Level of D3D12: SM5
+[2026.10.31-05.48.25:890][  0]LogRHI: Loading RHI module D3D12RHI
+[2026.10.31-05.48.25:890][  0]LogD3D12RHI: Loading WinPixEventRuntime.dll for PIX profiling (from ../../../Engine/Binaries/ThirdParty/Windows/WinPixEventRuntime/x64).
+[2026.10.31-05.48.25:890][  0]LogRHI: Checking if RHI D3D12 with Feature Level SM5 is supported by your system.
+[2026.10.31-05.48.25:890][  0]LogD3D12RHI: Found D3D12 adapter 0: NVIDIA GeForce RTX 5060 Laptop GPU (VendorId: 10de, DeviceId: 2d19, SubSysId: 605c1d05, Revision: 00a1
+[2026.10.31-05.48.25:890][  0]LogD3D12RHI:   Max supported Feature Level 12_2, shader model 6.7, binding tier 3, wave ops supported, atomic64 supported
+[2026.10.31-05.48.25:890][  0]LogD3D12RHI:   Adapter has 7899MB of dedicated video memory, 0MB of dedicated system memory, and 15984MB of shared system memory, 1 output[s], TileBased:false UMA:false CacheCoherentUMA:false GPU Upload Heaps:true
+[2026.10.31-05.48.25:892][  0]LogD3D12RHI:   Driver Version: 617.42 (internal:32.0.16.1742, unified:617.42)
+[2026.10.31-05.48.25:892][  0]LogD3D12RHI:      Driver Date: 9-30-2026
+[2026.10.31-05.48.25:892][  0]LogD3D12RHI: Found D3D12 adapter 1: AMD Radeon(TM) 610M (VendorId: 1002, DeviceId: 164e, SubSysId: 50051d05, Revision: 00d8
+[2026.10.31-05.48.25:892][  0]LogD3D12RHI:   Max supported Feature Level 12_1, shader model 6.7, binding tier 3, wave ops supported, atomic64 supported
+[2026.10.31-05.48.25:892][  0]LogD3D12RHI:   Adapter has 465MB of dedicated video memory, 0MB of dedicated system memory, and 15984MB of shared system memory, 1 output[s], TileBased:false UMA:true CacheCoherentUMA:false GPU Upload Heaps:true
+[2026.10.31-05.48.25:892][  0]LogD3D12RHI:   Driver Version: AMD Software: Adrenalin Edition 24.30.34.07 (internal:32.0.13034.7001, unified:32.0.13034.7001)
+[2026.10.31-05.48.25:892][  0]LogD3D12RHI:      Driver Date: 5-30-2025
+[2026.10.31-05.48.25:893][  0]LogD3D12RHI: Found D3D12 adapter 2: Microsoft Basic Render Driver (VendorId: 1414, DeviceId: 008c, SubSysId: 0000, Revision: 0000
+[2026.10.31-05.48.25:893][  0]LogD3D12RHI:   Max supported Feature Level 12_1, shader model 6.7, binding tier 3, wave ops supported, atomic64 supported
+[2026.10.31-05.48.25:893][  0]LogD3D12RHI:   Adapter has 0MB of dedicated video memory, 0MB of dedicated system memory, and 15984MB of shared system memory, 0 output[s], TileBased:false UMA:true CacheCoherentUMA:true GPU Upload Heaps:true
+[2026.10.31-05.48.25:893][  0]LogD3D12RHI:   D3D10Warp Version: 10.0.26100.9711
+[2026.10.31-05.48.25:893][  0]LogD3D12RHI: DirectX Agility SDK runtime found.
+[2026.10.31-05.48.25:893][  0]LogD3D12RHI: Chosen D3D12 Adapter Id = 0
+[2026.10.31-05.48.25:893][  0]LogRHI: RHI D3D12 with Feature Level SM5 is supported and will be used.
+[2026.10.31-05.48.25:893][  0]LogInit: Selected Device Profile: [Windows]
+[2026.10.31-05.48.25:893][  0]LogHAL: Display: Platform has ~ 32 GB [33521250304 / 34359738368 / 32], which maps to Largest [LargestMinGB=32, LargerMinGB=12, DefaultMinGB=8, SmallerMinGB=6, SmallestMinGB=0)
+[2026.10.31-05.48.25:893][  0]LogDeviceProfileManager: Going up to parent DeviceProfile []
+[2026.10.31-05.48.25:893][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[UI.SlateSDFText.RasterizationMode:Bitmap -> Msdf]]
+[2026.10.31-05.48.25:893][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[UI.SlateSDFText.ResolutionLevel:2 -> 2]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Applying CVar settings from Section [ViewDistanceQuality@2] File [Scalability]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.ViewDistanceScale:0.8]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Applying CVar settings from Section [AntiAliasingQuality@2] File [Scalability]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.FXAA.Quality:3]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.TemporalAA.Quality:1]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.TSR.History.ScreenPercentage:100]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.TSR.History.UpdateQuality:2]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.TSR.RejectionAntiAliasingQuality:1]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Applying CVar settings from Section [ShadowQuality@2] File [Scalability]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.Shadow.CSM.MaxCascades:4]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.Shadow.MaxResolution:1024]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.Shadow.RadiusThreshold:0.04]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.Shadow.DistanceScale:0.85]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.Shadow.CSM.TransitionScale:0.8]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.Shadow.PreShadowResolutionFactor:0.5]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.VolumetricFog.GridPixelSize:16]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.VolumetricFog.GridSizeZ:64]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.Shadow.Virtual.MaxPhysicalPages:2048]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectional:0.0]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectionalMoving:0.0]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.RayCountLocal:4]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.Shadow.Virtual.MarkCoarsePagesLocal:2]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.MegaLights.Volume.GridPixelSize:16]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.MegaLights.Volume.GridSizeZ:64]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Applying CVar settings from Section [GlobalIlluminationQuality@0] File [Scalability]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.AOQuality:0]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.DistanceFieldAO:0]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.SkylightIntensityMultiplier:0.8]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.Lumen.DiffuseIndirect.Allow:0]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.RayTracing.Scene.BuildMode:0]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Applying CVar settings from Section [ReflectionQuality@0] File [Scalability]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.SSR.Quality:0]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.SSR.HalfResSceneColor:1]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.Lumen.Reflections.Allow:0]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Applying CVar settings from Section [PostProcessQuality@2] File [Scalability]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.MotionBlurQuality:3]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.AmbientOcclusionMipLevelFactor:0.6]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.AmbientOcclusionRadiusScale:1.5]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.FastBlurThreshold:3]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.Upscale.Quality:2]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.Filter.SizeScale:0.8]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.DOF.Gather.AccumulatorQuality:0        ; lower gathering accumulator quality]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.DOF.Gather.PostfilterMethod:2          ; Max3x3 postfilering method]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.DOF.Scatter.BackgroundCompositing:1    ; no background occlusion]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.DOF.Scatter.EnableBokehSettings:0      ; no bokeh simulation when scattering]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.DOF.Scatter.MaxSpriteRatio:0.04        ; only a maximum of 4% of scattered bokeh]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.DOF.Recombine.Quality:0                ; no slight out of focus]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.DOF.TemporalAAQuality:0                ; faster temporal accumulation]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.DOF.Kernel.MaxForegroundRadius:0.012   ; required because of AccumulatorQuality=0]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.DOF.Kernel.MaxBackgroundRadius:0.012   ; required because of AccumulatorQuality=0]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Applying CVar settings from Section [TextureQuality@2] File [Scalability]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.MaxAnisotropy:4]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.Streaming.LimitPoolSizeToVRAM:1]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.Streaming.PoolSize:800]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Applying CVar settings from Section [EffectsQuality@2] File [Scalability]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.TranslucencyLightingVolume.Dim:48]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.SceneColorFormat:3]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.DetailMode:1]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.SSS.SampleSet:1]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.SSS.Quality:-1]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.SSS.HalfRes:1]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.SSGI.Quality:2]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.EmitterSpawnRateScale:0.5]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.ParticleLightQuality:1]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.SampleCountMaxPerSlice:2]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT.SampleCountMax:64.0]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.SkyAtmosphere.SampleCountMax:64.0]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.Fog.SeparateComposition:0		; Force fog separate composition disabled, forcing FSSS disabled for better performance]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[fx.Niagara.QualityLevel:2]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.MaxStepCount:96]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.Shadows.Resolution:256]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Applying CVar settings from Section [Startup] File [../../../Engine/Config/ConsoleVariables.ini]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[p.chaos.AllowCreatePhysxBodies:1]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[fx.SkipVectorVMBackendOptimizations:1]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Applying CVar settings from Section [Startup_Windows] File [../../../Engine/Config/ConsoleVariables.ini]
+[2026.10.31-05.48.25:893][  0]LogConfig: Applying CVar settings from Section [ConsoleVariables] File [Engine]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[WindowsApplication.UseWorkerThreadForRawInput:0]]
+[2026.10.31-05.48.25:893][  0]LogConfig: Set CVar [[r.PSOPrecache.KeepInMemoryForActiveMaterials:1]]
+[2026.10.31-05.48.25:893][  0]LogInit: Computer: WEYOUNG
+[2026.10.31-05.48.25:893][  0]LogInit: User: 24218
+[2026.10.31-05.48.25:893][  0]LogInit: CPU Page size=4096, Cores=16
+[2026.10.31-05.48.25:893][  0]LogInit: High frequency timer resolution =10.000000 MHz
+[2026.10.31-05.48.25:894][  0]LogInit: Gaming Handheld Device: 0
+[2026.10.31-05.48.25:974][  0]LogMemory: Process is running as part of a Windows Job with separate resource limits
+[2026.10.31-05.48.25:974][  0]LogMemory: Memory total: Physical=31.2GB (32GB approx) Virtual=40.7GB
+[2026.10.31-05.48.25:974][  0]LogMemory: Platform Memory Stats for Windows
+[2026.10.31-05.48.25:974][  0]LogMemory: Process Physical Memory: 329.56 MB used, 329.56 MB peak
+[2026.10.31-05.48.25:974][  0]LogMemory: Process Virtual Memory: 248.64 MB used, 248.64 MB peak
+[2026.10.31-05.48.25:974][  0]LogMemory: Physical Memory: 17988.72 MB used,  13979.64 MB free, 31968.36 MB total
+[2026.10.31-05.48.25:974][  0]LogMemory: Virtual Memory: 29740.31 MB used,  11956.04 MB free, 41696.36 MB total
+[2026.10.31-05.48.25:974][  0]LogCsvProfiler: Display: Metadata set : extradevelopmentmemorymb="0"
+[2026.10.31-05.48.25:979][  0]LogWindows: WindowsPlatformFeatures enabled
+[2026.10.31-05.48.25:979][  0]LogSpline: Registered spline type: TypeId=0x54E3AD22, Impl=MultiSpline, Value=Vector
+[2026.10.31-05.48.25:979][  0]LogChaosDD: Chaos Debug Draw Startup
+[2026.10.31-05.48.25:979][  0]LogInit: Physics initialised using underlying interface: Chaos
+[2026.10.31-05.48.25:980][  0]LogInit: Using OS detected language (zh-CN).
+[2026.10.31-05.48.25:980][  0]LogInit: Using OS detected locale (zh-CN).
+[2026.10.31-05.48.25:980][  0]LogTextLocalizationManager: No localization for 'zh-CN' exists, so 'en' will be used for the language.
+[2026.10.31-05.48.25:980][  0]LogTextLocalizationManager: No localization for 'zh-CN' exists, so 'en' will be used for the locale.
+[2026.10.31-05.48.26:029][  0]LogObj: Display: Attempting to load config data for Default__SlateThemeManager before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+[2026.10.31-05.48.26:030][  0]LogSlate: New Slate User Created. Platform User Id 0, User Index 0, Is Virtual User: 0
+[2026.10.31-05.48.26:030][  0]LogSlate: Slate User Registered.  User Index 0, Is Virtual User: 0
+[2026.10.31-05.48.26:047][  0]LogInit: Running DelayedAutoRegister Phase PreRHIInit
+[2026.10.31-05.48.26:047][  0]LogRHI: Using Default RHI: D3D12
+[2026.10.31-05.48.26:047][  0]LogRHI: Using Highest Feature Level of D3D12: SM5
+[2026.10.31-05.48.26:047][  0]LogRHI: Loading RHI module D3D12RHI
+[2026.10.31-05.48.26:047][  0]LogRHI: Checking if RHI D3D12 with Feature Level SM5 is supported by your system.
+[2026.10.31-05.48.26:047][  0]LogRHI: RHI D3D12 with Feature Level SM5 is supported and will be used.
+[2026.10.31-05.48.26:099][  0]LogD3D12RHI: Integrated GPU (iGPU): false
+[2026.10.31-05.48.26:099][  0]LogD3D12RHI: Display: Creating D3D12 RHI with Max Feature Level SM5
+[2026.10.31-05.48.26:112][  0]LogD3D12RHI: NVIDIA Architecture=432
+[2026.10.31-05.48.26:113][  0]LogRHI: Display: Timeout Detection and Recovery (TDR) summary: 
 	- TDR using non-default settings - Level: Recover, Delay: 10, DdiDelay: 5
-[2026.10.31-03.19.06:081][  0]LogWindows: Attached monitors:
-[2026.10.31-03.19.06:081][  0]LogWindows:     resolution: 1707x1067, work area: (1920, -241) -> (3627, 778), device: '\\.\DISPLAY1'
-[2026.10.31-03.19.06:081][  0]LogWindows:     resolution: 1920x1080, work area: (0, 0) -> (1920, 1032), device: '\\.\DISPLAY6' [PRIMARY]
-[2026.10.31-03.19.06:081][  0]LogWindows: Found 2 attached monitors.
-[2026.10.31-03.19.06:081][  0]LogWindows: Gathering driver information using Windows Setup API
-[2026.10.31-03.19.06:081][  0]LogRHI: RHI Adapter Info:
-[2026.10.31-03.19.06:081][  0]LogRHI:             Name: NVIDIA GeForce RTX 5060 Laptop GPU
-[2026.10.31-03.19.06:081][  0]LogRHI:   Driver Version: 617.42 (internal:32.0.16.1742, unified:617.42)
-[2026.10.31-03.19.06:081][  0]LogRHI:      Driver Date: 9-30-2026
-[2026.10.31-03.19.06:081][  0]LogRHI: Performing driver check for denylisted drivers.
-[2026.10.31-03.19.06:081][  0]LogD3D12RHI:     GPU DeviceId: 0x2d19 (for the marketing name, search the web for "GPU Device Id")
-[2026.10.31-03.19.06:081][  0]LogD3D12RHI: InitD3DDevice: -D3DDebug = off -D3D12GPUValidation = off
-[2026.10.31-03.19.06:194][  0]LogNvidiaAftermath: Aftermath initialized
-[2026.10.31-03.19.06:194][  0]LogD3D12RHI: Emitting draw events for PIX profiling.
-[2026.10.31-03.19.06:274][  0]LogNvidiaAftermath: Aftermath enabled. Active feature flags: 
-[2026.10.31-03.19.06:274][  0]LogD3D12RHI: ID3D12Device1 is supported.
-[2026.10.31-03.19.06:274][  0]LogD3D12RHI: ID3D12Device2 is supported.
-[2026.10.31-03.19.06:274][  0]LogD3D12RHI: ID3D12Device3 is supported.
-[2026.10.31-03.19.06:274][  0]LogD3D12RHI: ID3D12Device4 is supported.
-[2026.10.31-03.19.06:274][  0]LogD3D12RHI: ID3D12Device5 is supported.
-[2026.10.31-03.19.06:274][  0]LogD3D12RHI: ID3D12Device6 is supported.
-[2026.10.31-03.19.06:274][  0]LogD3D12RHI: ID3D12Device7 is supported.
-[2026.10.31-03.19.06:274][  0]LogD3D12RHI: ID3D12Device8 is supported.
-[2026.10.31-03.19.06:274][  0]LogD3D12RHI: ID3D12Device9 is supported.
-[2026.10.31-03.19.06:274][  0]LogD3D12RHI: ID3D12Device10 is supported.
-[2026.10.31-03.19.06:274][  0]LogD3D12RHI: ID3D12Device11 is supported.
-[2026.10.31-03.19.06:274][  0]LogD3D12RHI: ID3D12Device12 is supported.
-[2026.10.31-03.19.06:274][  0]LogD3D12RHI: Bindless is supported. MaxNonSamplerDescriptors: 1000000, MaxSamplerDescriptors: 2048
-[2026.10.31-03.19.06:274][  0]LogD3D12RHI: Stencil ref from pixel shader is not supported
-[2026.10.31-03.19.06:274][  0]LogD3D12RHI: Raster order views are supported
-[2026.10.31-03.19.06:274][  0]LogD3D12RHI: Wave Operations are supported (wave size: min=32 max=32).
-[2026.10.31-03.19.06:274][  0]LogD3D12RHI:      Legacy Barriers Present in Build: Yes
-[2026.10.31-03.19.06:274][  0]LogD3D12RHI:    Enhanced Barriers Present in Build: Yes
-[2026.10.31-03.19.06:274][  0]LogD3D12RHI:      Enhanced Barriers Driver Support: Yes
-[2026.10.31-03.19.06:274][  0]LogD3D12RHI: Preferred Barrier Implementation Type: Legacy
-[2026.10.31-03.19.06:274][  0]LogD3D12RHI:         Chosen Barrier Implementation: D3D12LegacyBarriers
-[2026.10.31-03.19.06:274][  0]LogD3D12RHI: Mesh shader tier 1.0 is supported
-[2026.10.31-03.19.06:274][  0]LogD3D12RHI: AtomicInt64OnTypedResource is supported
-[2026.10.31-03.19.06:274][  0]LogD3D12RHI: AtomicInt64OnGroupShared is supported
-[2026.10.31-03.19.06:274][  0]LogD3D12RHI: AtomicInt64OnDescriptorHeapResource is supported
-[2026.10.31-03.19.06:274][  0]LogD3D12RHI: Shader Model 6.6 atomic64 is supported
-[2026.10.31-03.19.06:274][  0]LogD3D12RHI: Work Graphs are supported
-[2026.10.31-03.19.06:346][  0]LogD3D12RHI: [GPUBreadCrumb] Successfully setup breadcrumb resource for DiagnosticBuffer (Queue: 0x00007FF298424400)
-[2026.10.31-03.19.06:346][  0]LogD3D12RHI: [GPUBreadCrumb] Successfully setup breadcrumb resource for DiagnosticBuffer (Queue: 0x00007FF2984246C0)
-[2026.10.31-03.19.06:346][  0]LogD3D12RHI: [GPUBreadCrumb] Successfully setup breadcrumb resource for DiagnosticBuffer (Queue: 0x00007FF298424980)
-[2026.10.31-03.19.06:347][  0]LogD3D12RHI: Display: Not using pipeline state disk cache per r.D3D12.PSO.DiskCache=0
-[2026.10.31-03.19.06:347][  0]LogD3D12RHI: Display: Not using driver-optimized pipeline state disk cache per r.D3D12.PSO.DriverOptimizedDiskCache=0
-[2026.10.31-03.19.06:347][  0]LogD3D12RHI: Skipped NVAPI RT queries since we the feature level is below SM6
-[2026.10.31-03.19.06:347][  0]LogRHI: Texture pool is 4492 MB (70% of 6417 MB)
-[2026.10.31-03.19.06:347][  0]LogD3D12RHI: Async texture creation enabled
-[2026.10.31-03.19.06:347][  0]LogD3D12RHI: RHI has support for 64 bit atomics
-[2026.10.31-03.19.06:353][  0]LogVRS: Current RHI supports per-draw and screenspace Variable Rate Shading
-[2026.10.31-03.19.06:353][  0]LogRHI: Render tracing channels set: 'Submission' -> 0xf
-[2026.10.31-03.19.06:353][  0]LogCsvProfiler: Display: Metadata set : verbatimrhiname="D3D12"
-[2026.10.31-03.19.06:353][  0]LogCsvProfiler: Display: Metadata set : rhiname="D3D12"
-[2026.10.31-03.19.06:353][  0]LogCsvProfiler: Display: Metadata set : rhifeaturelevel="SM5"
-[2026.10.31-03.19.06:353][  0]LogCsvProfiler: Display: Metadata set : shaderplatform="PCD3D_SM5"
-[2026.10.31-03.19.06:353][  0]LogCsvProfiler: Display: Metadata set : gpu="NVIDIA GeForce RTX 5060 Laptop GPU"
-[2026.10.31-03.19.06:353][  0]LogCsvProfiler: Display: Metadata set : gpudriver="617.42"
-[2026.10.31-03.19.06:353][  0]LogInit: Initializing FReadOnlyCVARCache
-[2026.10.31-03.19.06:359][  0]LogRendererCore: Ray tracing is disabled. Reason: disabled through project setting (r.RayTracing=0).
-[2026.10.31-03.19.06:359][  0]LogShaderLibrary: Display: Using IoDispatcher for shader code library Global. Total 3926 unique shaders.
-[2026.10.31-03.19.06:359][  0]LogShaderLibrary: Display: Cooked Context: Loaded Shared Shader Library Global
-[2026.10.31-03.19.06:359][  0]LogShaderLibrary: Display: Logical shader library 'Global' has been created as a monolithic library, components 1
-[2026.10.31-03.19.06:359][  0]LogTemp: Display: Clearing the OS Cache
-[2026.10.31-03.19.06:360][  0]LogInit: Running DelayedAutoRegister Phase ShaderTypesReady
-[2026.10.31-03.19.06:375][  0]LogInit: FStereoShaderAspects: --- StereoAspects begin ---
-[2026.10.31-03.19.06:375][  0]LogInit: FStereoShaderAspects: Platform=PCD3D_SM5 (0)
-[2026.10.31-03.19.06:375][  0]LogInit: FStereoShaderAspects: bInstancedStereo = 0
-[2026.10.31-03.19.06:375][  0]LogInit: FStereoShaderAspects: bMobilePlatform = 0
-[2026.10.31-03.19.06:375][  0]LogInit: FStereoShaderAspects: bMobilePostprocessing = 1
-[2026.10.31-03.19.06:375][  0]LogInit: FStereoShaderAspects: bMobileMultiView = 0
-[2026.10.31-03.19.06:375][  0]LogInit: FStereoShaderAspects: bMultiViewportCapable = 1
-[2026.10.31-03.19.06:375][  0]LogInit: FStereoShaderAspects: bInstancedStereoNative = 0
-[2026.10.31-03.19.06:375][  0]LogInit: FStereoShaderAspects: ---
-[2026.10.31-03.19.06:375][  0]LogInit: FStereoShaderAspects: bMobileMultiViewCoreSupport = 0
-[2026.10.31-03.19.06:375][  0]LogInit: FStereoShaderAspects: bMobileMultiViewNative = 0
-[2026.10.31-03.19.06:375][  0]LogInit: FStereoShaderAspects: ---
-[2026.10.31-03.19.06:375][  0]LogInit: FStereoShaderAspects: bInstancedStereoEnabled = 0
-[2026.10.31-03.19.06:375][  0]LogInit: FStereoShaderAspects: bMobileMultiViewEnabled = 0
-[2026.10.31-03.19.06:375][  0]LogInit: FStereoShaderAspects: --- StereoAspects end ---
-[2026.10.31-03.19.06:375][  0]LogInit: XR: Instanced Stereo Rendering is Disabled
-[2026.10.31-03.19.06:375][  0]LogInit: XR: Mobile Multiview is Disabled
-[2026.10.31-03.19.06:396][  0]LogSlate: Using FreeType 2.14.1
-[2026.10.31-03.19.06:396][  0]LogSlate: SlateFontServices - WITH_FREETYPE: 1, WITH_HARFBUZZ: 1
-[2026.10.31-03.19.06:418][  0]LogShaderLibrary: Display: Using IoDispatcher for shader code library QuanDaJiaoTi. Total 1316 unique shaders.
-[2026.10.31-03.19.06:418][  0]LogShaderLibrary: Display: Cooked Context: Loaded Shared Shader Library QuanDaJiaoTi
-[2026.10.31-03.19.06:418][  0]LogShaderLibrary: Display: Logical shader library 'QuanDaJiaoTi' has been created as a monolithic library, components 1
-[2026.10.31-03.19.06:418][  0]LogRHI: Could not open FPipelineCacheFile: ../../../QuanDaJiaoTi/Content/PipelineCaches/Windows/QuanDaJiaoTi_PCD3D_SM5.stable.upipelinecache
-[2026.10.31-03.19.06:418][  0]LogRHI: Could not open FPipelineCacheFile: ../../../QuanDaJiaoTi/Content/PipelineCaches/Windows/QuanDaJiaoTi_PCD3D_SM5.stable.upipelinecache
-[2026.10.31-03.19.06:418][  0]LogShaderLibrary: Display: Tried to open again shader library 'QuanDaJiaoTi', but could not find new components for it (existing components: 1).
-[2026.10.31-03.19.06:418][  0]LogRHI: Could not open FPipelineCacheFile: ../../../QuanDaJiaoTi/Content/PipelineCaches/Windows/QuanDaJiaoTi_PCD3D_SM5.stable.upipelinecache
-[2026.10.31-03.19.06:418][  0]LogInit: Using OS detected language (zh-CN).
-[2026.10.31-03.19.06:418][  0]LogInit: Using OS detected locale (zh-CN).
-[2026.10.31-03.19.06:418][  0]LogTextLocalizationManager: No localization for 'zh-CN' exists, so 'en' will be used for the language.
-[2026.10.31-03.19.06:418][  0]LogTextLocalizationManager: No localization for 'zh-CN' exists, so 'en' will be used for the locale.
-[2026.10.31-03.19.06:418][  0]LogAssetRegistry: ActiveMountsLoading is disabled.
-[2026.10.31-03.19.06:418][  0]LogAssetRegistry: FAssetRegistry took 0.0001 seconds to start up
-[2026.10.31-03.19.06:423][  0]LogInit: Running DelayedAutoRegister Phase PreObjectSystemReady
-[2026.10.31-03.19.06:562][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64Editor not found.
-[2026.10.31-03.19.06:562][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64 not found.
-[2026.10.31-03.19.06:563][  0]LogDeviceProfileManager: Active device profile: [00007FE838CE2E00][00007FF398435800 82] Windows
-[2026.10.31-03.19.06:563][  0]LogCsvProfiler: Display: Metadata set : deviceprofile="Windows"
-[2026.10.31-03.19.06:563][  0]LogInit: Running DelayedAutoRegister Phase DeviceProfileManagerReady
-[2026.10.31-03.19.06:565][  0]LogStreaming: Display: FlushAsyncLoading(8): 8 QueuedPackages, 0 AsyncPackages
-[2026.10.31-03.19.06:565][  0]LogFilePackageStore: Updated: NewPackages=563, OldPackages=0, TotalPackages=564
-[2026.10.31-03.19.06:571][  0]LogStreaming: Display: Partially loaded package /Engine/EngineMaterials/WorldGridMaterial (state: WaitingForIo) to avoid deadlock when it was recursively flushed by package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: PostLoad). UniqueCallstack(-1).
-[2026.10.31-03.19.06:574][  0]LogStreaming: Display: Partially loaded package /Engine/EngineMaterials/DefaultDeferredDecalMaterial (state: WaitingForIo) to avoid deadlock when it was recursively flushed by package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: PostLoad). UniqueCallstack(-1).
-[2026.10.31-03.19.06:575][  0]LogStreaming: Display: Partially loaded package /Engine/EngineMaterials/DefaultLightFunctionMaterial (state: WaitingForIo) to avoid deadlock when it was recursively flushed by package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: PostLoad). UniqueCallstack(-1).
-[2026.10.31-03.19.06:576][  0]LogStreaming: Display: Partially loaded package /Engine/EngineMaterials/DefaultPostProcessMaterial (state: WaitingForIo) to avoid deadlock when it was recursively flushed by package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: PostLoad). UniqueCallstack(-1).
-[2026.10.31-03.19.06:635][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
-[2026.10.31-03.19.06:655][  0]LogMetaSound: Display: MetaSound Page Target Initialized to 'Default'
-[2026.10.31-03.19.06:659][  0]LogPackageLocalizationCache: Processed 83 localized package path(s) for 1 prioritized culture(s) in 0.000368 seconds
-[2026.10.31-03.19.06:665][  0]LogStats: UGameplayTagsManager::InitializeManager -  0.001 s
-[2026.10.31-03.19.06:666][  0]LogConfig: Applying CVar settings from Section [/Script/NNEDenoiser.NNEDenoiserSettings] File [Engine]
-[2026.10.31-03.19.06:668][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
-[2026.10.31-03.19.06:684][  0]LogInit: Running DelayedAutoRegister Phase ObjectSystemReady
-[2026.10.31-03.19.06:684][  0]LogModuleManager: StartProcessingNewlyLoadedObjects
-[2026.10.31-03.19.06:686][  0]LogMoviePlayer: Initializing movie player
-[2026.10.31-03.19.06:688][  0]LogNiagaraDebuggerClient: Niagara Debugger Client Initialized | Session: A968F70A80E542858000000000005200 | Instance: ECFE03154DF7B9C21A7B74950E93B643 (WEYOUNG-41592).
-[2026.10.31-03.19.06:697][  0]LogNNERuntimeORT: MakeRuntimeORTDml:
-[2026.10.31-03.19.06:697][  0]LogNNERuntimeORT:   DirectML:  yes
-[2026.10.31-03.19.06:697][  0]LogNNERuntimeORT:   RHI D3D12: yes
-[2026.10.31-03.19.06:697][  0]LogNNERuntimeORT:   D3D12:     n/a (checked in CanCreateModelGPU)
-[2026.10.31-03.19.06:697][  0]LogNNERuntimeORT: Interface availability:
-[2026.10.31-03.19.06:697][  0]LogNNERuntimeORT:   GPU: n/a (checked in CanCreateModelGPU)
-[2026.10.31-03.19.06:697][  0]LogNNERuntimeORT:   RDG: yes
-[2026.10.31-03.19.06:707][  0]LogAudio: Display: Registering Engine Module Parameter Interfaces...
-[2026.10.31-03.19.06:708][  0]LogMetaSound: MetaSound Engine Initialized
-[2026.10.31-03.19.06:715][  0]LogAndroidPermission: UAndroidPermissionCallbackProxy::GetInstance
-[2026.10.31-03.19.06:726][  0]LogUObjectArray: 34687 objects as part of root set at end of initial load.
-[2026.10.31-03.19.06:726][  0]LogUObjectArray: 4 objects are not in the root set, but can never be destroyed because they are in the DisregardForGC set.
-[2026.10.31-03.19.06:726][  0]LogUObjectArray: CloseDisregardForGC: 34687/34687 objects in disregard for GC pool
-[2026.10.31-03.19.06:881][  0]LogEngine: Initializing Engine...
-[2026.10.31-03.19.06:905][  0]LogNetVersion: Set ProjectVersion to 0.1.0. Version Checksum will be recalculated on next use.
-[2026.10.31-03.19.06:905][  0]LogInit: Texture streaming: Enabled
-[2026.10.31-03.19.06:905][  0]LogAudio: Display: Initializing Audio Device Manager...
-[2026.10.31-03.19.06:906][  0]LogAudio: Display: Loading Default Audio Settings Objects...
-[2026.10.31-03.19.06:907][  0]LogAudio: Display: No default SoundConcurrencyObject specified (or failed to load).
-[2026.10.31-03.19.06:907][  0]LogAudio: Display: Audio Device Manager Initialized
-[2026.10.31-03.19.06:907][  0]LogAudio: Display: Creating Audio Device:                 Id: 1, Scope: Shared, Realtime: True
-[2026.10.31-03.19.06:907][  0]LogAudioMixer: Display: bUseRenderScheduler set to true.
-[2026.10.31-03.19.06:907][  0]LogAudioMixer: Display: Audio Mixer Platform Settings:
-[2026.10.31-03.19.06:907][  0]LogAudioMixer: Display: 	Sample Rate:						  48000
-[2026.10.31-03.19.06:907][  0]LogAudioMixer: Display: 	Callback Buffer Frame Size Requested: 1024
-[2026.10.31-03.19.06:907][  0]LogAudioMixer: Display: 	Callback Buffer Frame Size To Use:	  1024
-[2026.10.31-03.19.06:907][  0]LogAudioMixer: Display: 	Number of buffers to queue:			  1
-[2026.10.31-03.19.06:907][  0]LogAudioMixer: Display: 	Max Channels (voices):				  32
-[2026.10.31-03.19.06:907][  0]LogAudioMixer: Display: 	Number of Async Source Workers:		  4
-[2026.10.31-03.19.06:907][  0]LogAudio: Display: AudioDevice MaxSources: 32
-[2026.10.31-03.19.06:907][  0]LogAudio: Display: Audio Spatialization Plugin: None (built-in).
-[2026.10.31-03.19.06:907][  0]LogAudio: Display: Audio Reverb Plugin: None (built-in).
-[2026.10.31-03.19.06:907][  0]LogAudio: Display: Audio Occlusion Plugin: None (built-in).
-[2026.10.31-03.19.07:164][  0]LogAudioEnumeration: Display: Refreshing FWindowsMMDeviceCache
-[2026.10.31-03.19.07:172][  0]LogAudioEnumeration: Display: FWindowsMMDeviceCache: Default Render Role='Console', Device='扬声器 (Senary Audio)'
-[2026.10.31-03.19.07:172][  0]LogAudioEnumeration: Display: FWindowsMMDeviceCache: Default Capture Role='Console', Device='麦克风阵列 (Senary Audio)'
-[2026.10.31-03.19.07:174][  0]LogAudioEnumeration: Display: FWindowsMMDeviceCache: Default Render Role='Multimedia', Device='扬声器 (Senary Audio)'
-[2026.10.31-03.19.07:175][  0]LogAudioEnumeration: Display: FWindowsMMDeviceCache: Default Capture Role='Multimedia', Device='麦克风阵列 (Senary Audio)'
-[2026.10.31-03.19.07:179][  0]LogAudioEnumeration: Display: FWindowsMMDeviceCache: Default Render Role='Communications', Device='2490W1 (NVIDIA High Definition Audio)'
-[2026.10.31-03.19.07:179][  0]LogAudioEnumeration: Display: FWindowsMMDeviceCache: Default Capture Role='Communications', Device='麦克风阵列 (Senary Audio)'
-[2026.10.31-03.19.07:181][  0]LogAudioMixerWasapi: Display: FWasapiServiceWatcher started.
-[2026.10.31-03.19.07:181][  0]LogAudioMixer: Display: Initializing audio mixer using platform API: 'WASAPIMixer'
-[2026.10.31-03.19.07:181][  0]LogAudioMixerWasapi: Display: FWasapiServiceWatcher initial state: Audiosrv=RUNNING, AudioEndpointBuilder=RUNNING
-[2026.10.31-03.19.07:186][  0]LogAudioMixerWasapi: FAudioMixerWasapiRenderStream::InitializeHardware DefaultDevicePeriod: 480 requesting buffer size: 1920
-[2026.10.31-03.19.07:192][  0]LogAudioMixerWasapi: Display: FAudioMixerWasapiRenderStream::InitializeHardware audio mixer requested num channels: 2, Wasapi render stream hardware supports num channels: 2
-[2026.10.31-03.19.07:192][  0]LogAudioMixerWasapi: Display: FAudioMixerWasapiRenderStream::InitializeHardware succeeded with sample rate: 48000, buffer period: 1024
-[2026.10.31-03.19.07:192][  0]LogAudioMixer: Display: FAudioMixerWasapi initialized: SampleRate=48000 NumChannels=2 NumDirectOutChannels=0 bIsAggregateDevice=0 StreamParams.Num()=1
-[2026.10.31-03.19.07:192][  0]LogAudioMixer: Display: Using Audio Hardware Device 扬声器 (Senary Audio)
-[2026.10.31-03.19.07:193][  0]LogAudioMixer: Display: Initializing Sound Submixes...
-[2026.10.31-03.19.07:194][  0]LogAudioMixer: Display: Creating Master Submix 'MasterSubmixDefault'
-[2026.10.31-03.19.07:194][  0]LogAudioMixer: Display: Creating Master Submix 'MasterReverbSubmixDefault'
-[2026.10.31-03.19.07:197][  0]LogAudioMixer: Display: Output buffers initialized: Frames=1024, Channels=2, Samples=2048, InstanceID=1
-[2026.10.31-03.19.07:198][  0]LogAudioMixer: Display: Starting AudioMixerPlatformInterface::RunInternal(), InstanceID=1
-[2026.10.31-03.19.07:198][  0]LogInit: FAudioDevice initialized with ID 1.
-[2026.10.31-03.19.07:198][  0]LogAudioMixer: Initializing Audio Bus Subsystem for audio device with ID 1
-[2026.10.31-03.19.07:199][  0]LogCsvProfiler: Display: Metadata set : largeworldcoordinates="1"
-[2026.10.31-03.19.07:205][  0]LogChaosDD: Creating Chaos Debug Draw Scene for world Untitled
-[2026.10.31-03.19.07:212][  0]LogAudio: Display: Audio Device (ID: 1) registered with world 'Untitled'.
-[2026.10.31-03.19.07:212][  0]LogSlate: Updating window title bar state: overlay mode, drag disabled, window buttons hidden, title bar hidden
-[2026.10.31-03.19.07:212][  0]LogInit: Display: Game Engine Initialized.
-[2026.10.31-03.19.07:213][  0]LogNNEDenoiser: Ray Tracing is not enabled, therefore NNEDenoiser is not registered!
-[2026.10.31-03.19.07:213][  0]LogMutable: Creating Mutable Customizable Object System.
-[2026.10.31-03.19.07:217][  0]LogCsvProfiler: Display: Metadata set : raytracing="0"
-[2026.10.31-03.19.07:226][  0]LogInit: Display: Starting Game.
-[2026.10.31-03.19.07:226][  0]LogGlobalStatus: UEngine::Browse Started Browse: "/Game/Maps/Table?Name=Player"
-[2026.10.31-03.19.07:227][  0]LogNet: Browse: /Game/Maps/Table?Name=Player
-[2026.10.31-03.19.07:227][  0]LogLoad: LoadMap: /Game/Maps/Table?Name=Player
-[2026.10.31-03.19.07:227][  0]LogWorld: BeginTearingDown for /Temp/Untitled_0
-[2026.10.31-03.19.07:227][  0]LogWorld: UWorld::CleanupWorld for Untitled, bSessionEnded=true, bCleanupResources=true
-[2026.10.31-03.19.07:227][  0]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
-[2026.10.31-03.19.07:231][  0]LogAudio: Display: Audio Device unregistered from world 'Untitled'.
-[2026.10.31-03.19.07:233][  0]LogUObjectHash: Compacting FUObjectHashTables data took   0.69ms
-[2026.10.31-03.19.07:236][  0]LogAudio: Display: Audio Device (ID: 1) registered with world 'Table'.
-[2026.10.31-03.19.07:236][  0]LogChaosDD: Creating Chaos Debug Draw Scene for world Table
-[2026.10.31-03.19.07:241][  0]LogLoad: Game class is 'BP_MahjongGame_C'
-[2026.10.31-03.19.07:241][  0]LogWorld: Bringing World /Game/Maps/Table.Table up for play (max tick rate 60) at 2026.10.31-11.19.07
-[2026.10.31-03.19.07:242][  0]LogWorld: Bringing up level for play took: 0.000966
-[2026.10.31-03.19.07:242][  0]LogGameMode: FindPlayerStart: PATHS NOT DEFINED or NO PLAYERSTART with positive rating
-[2026.10.31-03.19.07:242][  0]LogEnhancedInput: Enhanced Input local player subsystem has initialized the user settings!
-[2026.10.31-03.19.07:372][  0]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockInFullscreen
-[2026.10.31-03.19.07:372][  0]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> NoCapture
-[2026.10.31-03.19.07:374][  0]t.MaxFPS = "60"
-[2026.10.31-03.19.07:374][  0]LogLoad: Took 0.146396 seconds to LoadMap(/Game/Maps/Table)
-[2026.10.31-03.19.07:374][  0]LogGlobalStatus: UEngine::LoadMap Load map complete /Game/Maps/Table
-[2026.10.31-03.19.07:379][  0]LogSlate: Display: Synchronously lazy loading font file '../../../QuanDaJiaoTi/Content/Fonts/DroidSansFallback.ttf' with subface index 0 in Game thread.
-[2026.10.31-03.19.07:379][  0]LogSlate: Display: Took 0.005065 seconds to synchronously load lazily loaded font '../../../QuanDaJiaoTi/Content/Fonts/DroidSansFallback.ttf' (3848K) on Game thread.
-[2026.10.31-03.19.07:379][  0]LogSlate: Display: Freetype font face in memory successfully created with synchronously loaded raw font file '../../../QuanDaJiaoTi/Content/Fonts/DroidSansFallback.ttf' subface 0 in Game thread.
-[2026.10.31-03.19.07:379][  0]LogSlate: Display: Font face '../../../QuanDaJiaoTi/Content/Fonts/DroidSansFallback.ttf' subface index 0 successfully added to font face map in Game thread.
-[2026.10.31-03.19.07:394][  0]LogSlate: Display: Synchronously lazy loading font file '../../../Engine/Content/Slate/Fonts/Roboto-Regular.ttf' with subface index 0 in Game thread.
-[2026.10.31-03.19.07:394][  0]LogSlate: Display: Took 0.000502 seconds to synchronously load lazily loaded font '../../../Engine/Content/Slate/Fonts/Roboto-Regular.ttf' (155K) on Game thread.
-[2026.10.31-03.19.07:394][  0]LogSlate: Display: Freetype font face in memory successfully created with synchronously loaded raw font file '../../../Engine/Content/Slate/Fonts/Roboto-Regular.ttf' subface 0 in Game thread.
-[2026.10.31-03.19.07:394][  0]LogSlate: Display: Font face '../../../Engine/Content/Slate/Fonts/Roboto-Regular.ttf' subface index 0 successfully added to font face map in Game thread.
-[2026.10.31-03.19.07:395][  0]LogRHI: Display: ShaderPipelineCache: Paused Batching. 1
-[2026.10.31-03.19.07:395][  0]LogPakFile: AllPaks IndexSizes: DirectoryHashSize=32, PathHashSize=16, EntriesSize=24576, DirTreeIndexSize=159920, TotalSize=184544
-[2026.10.31-03.19.07:395][  0]LogRHI: Display: ShaderPipelineCache: Resumed Batching. 0
-[2026.10.31-03.19.07:395][  0]LogRHI: Display: ShaderPipelineCache: Batching Resumed.
-[2026.10.31-03.19.07:395][  0]LogInit: Running DelayedAutoRegister Phase EndOfEngineInit
-[2026.10.31-03.19.07:396][  0]LogInit: Display: Engine is initialized. Leaving FEngineLoop::Init()
-[2026.10.31-03.19.07:396][  0]LogLoad: (Engine Initialization) Total time: 2.32 seconds
-[2026.10.31-03.19.07:404][  0]LogRenderer: Pixel format for LUT is PF_A2B10G10R10
-[2026.10.31-03.19.07:414][  0]LogInit: Adding external input plugin.
-[2026.10.31-03.19.07:417][  0]LogContentStreaming: Texture pool size now 800 MB
-[2026.10.31-03.19.07:417][  0]LogCsvProfiler: Display: Metadata set : streamingpoolsizemb="800"
-[2026.10.31-03.19.07:421][  0]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
-[2026.10.31-03.19.07:421][  0]LogTrace: Display: Control listening on port 1985
-[2026.10.31-03.19.07:423][  1]LogRHI: Display: Encountered a new graphics PSO: 2005300987 (PSOPrecacheState: Missed)
-[2026.10.31-03.19.07:423][  1]LogRHI: Display: Encountered a new graphics PSO: 2103596676 (PSOPrecacheState: Missed)
-[2026.10.31-03.19.07:424][  1]LogRHI: Display: Encountered a new graphics PSO: 3822403465 (PSOPrecacheState: Missed)
-[2026.10.31-03.19.07:424][  1]LogRHI: Display: Encountered a new graphics PSO: 3365803695 (PSOPrecacheState: Missed)
-[2026.10.31-03.19.07:424][  1]LogRHI: Display: Encountered a new compute PSO: 2492016147 (PSOPrecacheState: Missed)
-[2026.10.31-03.19.07:424][  1]LogRHI: Display: Encountered a new graphics PSO: 1562664903 (PSOPrecacheState: Missed)
-[2026.10.31-03.19.07:424][  1]LogRHI: Display: Encountered a new graphics PSO: 2577428162 (PSOPrecacheState: Missed)
-[2026.10.31-03.19.07:424][  1]LogRHI: Display: Encountered a new graphics PSO: 3946204628 (PSOPrecacheState: Missed)
-[2026.10.31-03.19.07:425][  1]LogRHI: Display: Encountered a new graphics PSO: 1835504191 (PSOPrecacheState: Missed)
-[2026.10.31-03.19.07:425][  1]LogRHI: Display: Encountered a new graphics PSO: 2159209290 (PSOPrecacheState: Missed)
-[2026.10.31-03.19.07:425][  1]LogRHI: Display: Encountered a new graphics PSO: 2892634799 (PSOPrecacheState: Missed)
-[2026.10.31-03.19.07:425][  1]LogRHI: Display: Encountered a new graphics PSO: 2392108409 (PSOPrecacheState: Missed)
-[2026.10.31-03.19.07:425][  1]LogRHI: Display: Encountered a new graphics PSO: 281625407 (PSOPrecacheState: Missed)
-[2026.10.31-03.19.07:426][  1]LogRHI: Display: Encountered a new graphics PSO: 3648768273 (PSOPrecacheState: Missed)
-[2026.10.31-03.19.07:426][  1]LogRHI: Display: Encountered a new graphics PSO: 2958147769 (PSOPrecacheState: Missed)
-[2026.10.31-03.19.07:426][  1]LogRHI: Display: Encountered a new graphics PSO: 2689199172 (PSOPrecacheState: Missed)
-[2026.10.31-03.19.07:426][  1]LogRHI: Display: Encountered a new graphics PSO: 983238819 (PSOPrecacheState: Missed)
-[2026.10.31-03.19.07:426][  1]LogRHI: Display: Encountered a new graphics PSO: 2038517355 (PSOPrecacheState: Missed)
-[2026.10.31-03.19.07:426][  1]LogRHI: Display: Encountered a new graphics PSO: 4055241057 (PSOPrecacheState: Missed)
-[2026.10.31-03.19.07:427][  1]LogRHI: Display: Encountered a new graphics PSO: 2753159397 (PSOPrecacheState: Missed)
-[2026.10.31-03.19.07:427][  1]LogRHI: Display: Encountered a new graphics PSO: 912779085 (PSOPrecacheState: Missed)
-[2026.10.31-03.19.07:428][  1]LogRHI: Display: Encountered a new graphics PSO: 2201795546 (PSOPrecacheState: Missed)
-[2026.10.31-03.19.19:694][703]LogTemp: Display: MJ_SMOKE_CANCEL_PASSED
-[2026.10.31-03.19.19:708][704]LogTemp: Display: MJ_SMOKE_STALE_PASSED
-[2026.10.31-03.19.29:308][280]LogTemp: Display: MJ_AI_DEADLINE revision=5 elapsed=1.510
-[2026.10.31-03.19.30:075][326]LogTemp: Display: MJ_AI generation=2 revision=6 actor=1 ev-mc-v3 seed=11542345911792372389 simulations=2040 worlds=204 rejected=42 completed=1 cancelled=0 fallback=0 reason=simulation budget exhausted
-0:0 n=204 mean=-0.4852941176 se=0.2577381519
-0:2 n=204 mean=-0.7450980392 se=0.2342676183
-0:5 n=204 mean=-0.362745098 se=0.2441806457
-0:9 n=204 mean=-0.3823529412 se=0.2386300038
-0:12 n=204 mean=-0.4656862745 se=0.2239391534
-0:13 n=204 mean=-0.9950980392 se=0.2194865003
-0:14 n=204 mean=-0.612745098 se=0.2002369204
-0:15 n=204 mean=-0.5049019608 se=0.2306447974
-0:17 n=204 mean=-0.4068627451 se=0.2137022607
-0:20 n=204 mean=-0.4607843137 se=0.2414722641
+[2026.10.31-05.48.26:113][  0]LogWindows: Attached monitors:
+[2026.10.31-05.48.26:113][  0]LogWindows:     resolution: 1707x1067, work area: (1920, -241) -> (3627, 778), device: '\\.\DISPLAY1'
+[2026.10.31-05.48.26:113][  0]LogWindows:     resolution: 1920x1080, work area: (0, 0) -> (1920, 1032), device: '\\.\DISPLAY6' [PRIMARY]
+[2026.10.31-05.48.26:113][  0]LogWindows: Found 2 attached monitors.
+[2026.10.31-05.48.26:113][  0]LogWindows: Gathering driver information using Windows Setup API
+[2026.10.31-05.48.26:113][  0]LogRHI: RHI Adapter Info:
+[2026.10.31-05.48.26:113][  0]LogRHI:             Name: NVIDIA GeForce RTX 5060 Laptop GPU
+[2026.10.31-05.48.26:113][  0]LogRHI:   Driver Version: 617.42 (internal:32.0.16.1742, unified:617.42)
+[2026.10.31-05.48.26:113][  0]LogRHI:      Driver Date: 9-30-2026
+[2026.10.31-05.48.26:113][  0]LogRHI: Performing driver check for denylisted drivers.
+[2026.10.31-05.48.26:113][  0]LogD3D12RHI:     GPU DeviceId: 0x2d19 (for the marketing name, search the web for "GPU Device Id")
+[2026.10.31-05.48.26:113][  0]LogD3D12RHI: InitD3DDevice: -D3DDebug = off -D3D12GPUValidation = off
+[2026.10.31-05.48.26:235][  0]LogNvidiaAftermath: Aftermath initialized
+[2026.10.31-05.48.26:235][  0]LogD3D12RHI: Emitting draw events for PIX profiling.
+[2026.10.31-05.48.26:313][  0]LogNvidiaAftermath: Aftermath enabled. Active feature flags: 
+[2026.10.31-05.48.26:313][  0]LogD3D12RHI: ID3D12Device1 is supported.
+[2026.10.31-05.48.26:313][  0]LogD3D12RHI: ID3D12Device2 is supported.
+[2026.10.31-05.48.26:313][  0]LogD3D12RHI: ID3D12Device3 is supported.
+[2026.10.31-05.48.26:313][  0]LogD3D12RHI: ID3D12Device4 is supported.
+[2026.10.31-05.48.26:313][  0]LogD3D12RHI: ID3D12Device5 is supported.
+[2026.10.31-05.48.26:313][  0]LogD3D12RHI: ID3D12Device6 is supported.
+[2026.10.31-05.48.26:313][  0]LogD3D12RHI: ID3D12Device7 is supported.
+[2026.10.31-05.48.26:313][  0]LogD3D12RHI: ID3D12Device8 is supported.
+[2026.10.31-05.48.26:313][  0]LogD3D12RHI: ID3D12Device9 is supported.
+[2026.10.31-05.48.26:313][  0]LogD3D12RHI: ID3D12Device10 is supported.
+[2026.10.31-05.48.26:314][  0]LogD3D12RHI: ID3D12Device11 is supported.
+[2026.10.31-05.48.26:314][  0]LogD3D12RHI: ID3D12Device12 is supported.
+[2026.10.31-05.48.26:314][  0]LogD3D12RHI: Bindless is supported. MaxNonSamplerDescriptors: 1000000, MaxSamplerDescriptors: 2048
+[2026.10.31-05.48.26:314][  0]LogD3D12RHI: Stencil ref from pixel shader is not supported
+[2026.10.31-05.48.26:314][  0]LogD3D12RHI: Raster order views are supported
+[2026.10.31-05.48.26:314][  0]LogD3D12RHI: Wave Operations are supported (wave size: min=32 max=32).
+[2026.10.31-05.48.26:314][  0]LogD3D12RHI:      Legacy Barriers Present in Build: Yes
+[2026.10.31-05.48.26:314][  0]LogD3D12RHI:    Enhanced Barriers Present in Build: Yes
+[2026.10.31-05.48.26:314][  0]LogD3D12RHI:      Enhanced Barriers Driver Support: Yes
+[2026.10.31-05.48.26:314][  0]LogD3D12RHI: Preferred Barrier Implementation Type: Legacy
+[2026.10.31-05.48.26:314][  0]LogD3D12RHI:         Chosen Barrier Implementation: D3D12LegacyBarriers
+[2026.10.31-05.48.26:314][  0]LogD3D12RHI: Mesh shader tier 1.0 is supported
+[2026.10.31-05.48.26:314][  0]LogD3D12RHI: AtomicInt64OnTypedResource is supported
+[2026.10.31-05.48.26:314][  0]LogD3D12RHI: AtomicInt64OnGroupShared is supported
+[2026.10.31-05.48.26:314][  0]LogD3D12RHI: AtomicInt64OnDescriptorHeapResource is supported
+[2026.10.31-05.48.26:314][  0]LogD3D12RHI: Shader Model 6.6 atomic64 is supported
+[2026.10.31-05.48.26:314][  0]LogD3D12RHI: Work Graphs are supported
+[2026.10.31-05.48.26:383][  0]LogD3D12RHI: [GPUBreadCrumb] Successfully setup breadcrumb resource for DiagnosticBuffer (Queue: 0x00007FF2F8A04400)
+[2026.10.31-05.48.26:384][  0]LogD3D12RHI: [GPUBreadCrumb] Successfully setup breadcrumb resource for DiagnosticBuffer (Queue: 0x00007FF2F8A046C0)
+[2026.10.31-05.48.26:384][  0]LogD3D12RHI: [GPUBreadCrumb] Successfully setup breadcrumb resource for DiagnosticBuffer (Queue: 0x00007FF2F8A04980)
+[2026.10.31-05.48.26:384][  0]LogD3D12RHI: Display: Not using pipeline state disk cache per r.D3D12.PSO.DiskCache=0
+[2026.10.31-05.48.26:384][  0]LogD3D12RHI: Display: Not using driver-optimized pipeline state disk cache per r.D3D12.PSO.DriverOptimizedDiskCache=0
+[2026.10.31-05.48.26:384][  0]LogD3D12RHI: Skipped NVAPI RT queries since we the feature level is below SM6
+[2026.10.31-05.48.26:384][  0]LogRHI: Texture pool is 4492 MB (70% of 6417 MB)
+[2026.10.31-05.48.26:384][  0]LogD3D12RHI: Async texture creation enabled
+[2026.10.31-05.48.26:384][  0]LogD3D12RHI: RHI has support for 64 bit atomics
+[2026.10.31-05.48.26:391][  0]LogVRS: Current RHI supports per-draw and screenspace Variable Rate Shading
+[2026.10.31-05.48.26:391][  0]LogRHI: Render tracing channels set: 'Submission' -> 0xf
+[2026.10.31-05.48.26:391][  0]LogCsvProfiler: Display: Metadata set : verbatimrhiname="D3D12"
+[2026.10.31-05.48.26:391][  0]LogCsvProfiler: Display: Metadata set : rhiname="D3D12"
+[2026.10.31-05.48.26:391][  0]LogCsvProfiler: Display: Metadata set : rhifeaturelevel="SM5"
+[2026.10.31-05.48.26:391][  0]LogCsvProfiler: Display: Metadata set : shaderplatform="PCD3D_SM5"
+[2026.10.31-05.48.26:391][  0]LogCsvProfiler: Display: Metadata set : gpu="NVIDIA GeForce RTX 5060 Laptop GPU"
+[2026.10.31-05.48.26:391][  0]LogCsvProfiler: Display: Metadata set : gpudriver="617.42"
+[2026.10.31-05.48.26:391][  0]LogInit: Initializing FReadOnlyCVARCache
+[2026.10.31-05.48.26:395][  0]LogRendererCore: Ray tracing is disabled. Reason: disabled through project setting (r.RayTracing=0).
+[2026.10.31-05.48.26:396][  0]LogShaderLibrary: Display: Using IoDispatcher for shader code library Global. Total 3926 unique shaders.
+[2026.10.31-05.48.26:396][  0]LogShaderLibrary: Display: Cooked Context: Loaded Shared Shader Library Global
+[2026.10.31-05.48.26:396][  0]LogShaderLibrary: Display: Logical shader library 'Global' has been created as a monolithic library, components 1
+[2026.10.31-05.48.26:396][  0]LogTemp: Display: Clearing the OS Cache
+[2026.10.31-05.48.26:396][  0]LogInit: Running DelayedAutoRegister Phase ShaderTypesReady
+[2026.10.31-05.48.26:411][  0]LogInit: FStereoShaderAspects: --- StereoAspects begin ---
+[2026.10.31-05.48.26:411][  0]LogInit: FStereoShaderAspects: Platform=PCD3D_SM5 (0)
+[2026.10.31-05.48.26:411][  0]LogInit: FStereoShaderAspects: bInstancedStereo = 0
+[2026.10.31-05.48.26:411][  0]LogInit: FStereoShaderAspects: bMobilePlatform = 0
+[2026.10.31-05.48.26:411][  0]LogInit: FStereoShaderAspects: bMobilePostprocessing = 1
+[2026.10.31-05.48.26:411][  0]LogInit: FStereoShaderAspects: bMobileMultiView = 0
+[2026.10.31-05.48.26:411][  0]LogInit: FStereoShaderAspects: bMultiViewportCapable = 1
+[2026.10.31-05.48.26:411][  0]LogInit: FStereoShaderAspects: bInstancedStereoNative = 0
+[2026.10.31-05.48.26:411][  0]LogInit: FStereoShaderAspects: ---
+[2026.10.31-05.48.26:411][  0]LogInit: FStereoShaderAspects: bMobileMultiViewCoreSupport = 0
+[2026.10.31-05.48.26:411][  0]LogInit: FStereoShaderAspects: bMobileMultiViewNative = 0
+[2026.10.31-05.48.26:411][  0]LogInit: FStereoShaderAspects: ---
+[2026.10.31-05.48.26:411][  0]LogInit: FStereoShaderAspects: bInstancedStereoEnabled = 0
+[2026.10.31-05.48.26:411][  0]LogInit: FStereoShaderAspects: bMobileMultiViewEnabled = 0
+[2026.10.31-05.48.26:411][  0]LogInit: FStereoShaderAspects: --- StereoAspects end ---
+[2026.10.31-05.48.26:411][  0]LogInit: XR: Instanced Stereo Rendering is Disabled
+[2026.10.31-05.48.26:411][  0]LogInit: XR: Mobile Multiview is Disabled
+[2026.10.31-05.48.26:419][  0]LogSlate: Using FreeType 2.14.1
+[2026.10.31-05.48.26:419][  0]LogSlate: SlateFontServices - WITH_FREETYPE: 1, WITH_HARFBUZZ: 1
+[2026.10.31-05.48.26:438][  0]LogShaderLibrary: Display: Using IoDispatcher for shader code library QuanDaJiaoTi. Total 1316 unique shaders.
+[2026.10.31-05.48.26:438][  0]LogShaderLibrary: Display: Cooked Context: Loaded Shared Shader Library QuanDaJiaoTi
+[2026.10.31-05.48.26:438][  0]LogShaderLibrary: Display: Logical shader library 'QuanDaJiaoTi' has been created as a monolithic library, components 1
+[2026.10.31-05.48.26:438][  0]LogRHI: Could not open FPipelineCacheFile: ../../../QuanDaJiaoTi/Content/PipelineCaches/Windows/QuanDaJiaoTi_PCD3D_SM5.stable.upipelinecache
+[2026.10.31-05.48.26:438][  0]LogRHI: Could not open FPipelineCacheFile: ../../../QuanDaJiaoTi/Content/PipelineCaches/Windows/QuanDaJiaoTi_PCD3D_SM5.stable.upipelinecache
+[2026.10.31-05.48.26:439][  0]LogShaderLibrary: Display: Tried to open again shader library 'QuanDaJiaoTi', but could not find new components for it (existing components: 1).
+[2026.10.31-05.48.26:439][  0]LogRHI: Could not open FPipelineCacheFile: ../../../QuanDaJiaoTi/Content/PipelineCaches/Windows/QuanDaJiaoTi_PCD3D_SM5.stable.upipelinecache
+[2026.10.31-05.48.26:439][  0]LogInit: Using OS detected language (zh-CN).
+[2026.10.31-05.48.26:439][  0]LogInit: Using OS detected locale (zh-CN).
+[2026.10.31-05.48.26:439][  0]LogTextLocalizationManager: No localization for 'zh-CN' exists, so 'en' will be used for the language.
+[2026.10.31-05.48.26:439][  0]LogTextLocalizationManager: No localization for 'zh-CN' exists, so 'en' will be used for the locale.
+[2026.10.31-05.48.26:440][  0]LogAssetRegistry: ActiveMountsLoading is disabled.
+[2026.10.31-05.48.26:440][  0]LogAssetRegistry: FAssetRegistry took 0.0002 seconds to start up
+[2026.10.31-05.48.26:444][  0]LogInit: Running DelayedAutoRegister Phase PreObjectSystemReady
+[2026.10.31-05.48.26:585][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64Editor not found.
+[2026.10.31-05.48.26:585][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64 not found.
+[2026.10.31-05.48.26:587][  0]LogDeviceProfileManager: Active device profile: [00007FE8992C2E00][00007FF3F8A10800 82] Windows
+[2026.10.31-05.48.26:587][  0]LogCsvProfiler: Display: Metadata set : deviceprofile="Windows"
+[2026.10.31-05.48.26:587][  0]LogInit: Running DelayedAutoRegister Phase DeviceProfileManagerReady
+[2026.10.31-05.48.26:588][  0]LogStreaming: Display: FlushAsyncLoading(8): 8 QueuedPackages, 0 AsyncPackages
+[2026.10.31-05.48.26:588][  0]LogFilePackageStore: Updated: NewPackages=563, OldPackages=0, TotalPackages=564
+[2026.10.31-05.48.26:593][  0]LogStreaming: Display: Partially loaded package /Engine/EngineMaterials/WorldGridMaterial (state: WaitingForIo) to avoid deadlock when it was recursively flushed by package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: PostLoad). UniqueCallstack(-1).
+[2026.10.31-05.48.26:596][  0]LogStreaming: Display: Partially loaded package /Engine/EngineMaterials/DefaultDeferredDecalMaterial (state: WaitingForIo) to avoid deadlock when it was recursively flushed by package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: PostLoad). UniqueCallstack(-1).
+[2026.10.31-05.48.26:597][  0]LogStreaming: Display: Partially loaded package /Engine/EngineMaterials/DefaultLightFunctionMaterial (state: WaitingForIo) to avoid deadlock when it was recursively flushed by package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: PostLoad). UniqueCallstack(-1).
+[2026.10.31-05.48.26:598][  0]LogStreaming: Display: Partially loaded package /Engine/EngineMaterials/DefaultPostProcessMaterial (state: WaitingForIo) to avoid deadlock when it was recursively flushed by package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: PostLoad). UniqueCallstack(-1).
+[2026.10.31-05.48.26:650][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.10.31-05.48.26:667][  0]LogMetaSound: Display: MetaSound Page Target Initialized to 'Default'
+[2026.10.31-05.48.26:673][  0]LogPackageLocalizationCache: Processed 83 localized package path(s) for 1 prioritized culture(s) in 0.000383 seconds
+[2026.10.31-05.48.26:679][  0]LogStats: UGameplayTagsManager::InitializeManager -  0.001 s
+[2026.10.31-05.48.26:682][  0]LogConfig: Applying CVar settings from Section [/Script/NNEDenoiser.NNEDenoiserSettings] File [Engine]
+[2026.10.31-05.48.26:685][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.10.31-05.48.26:699][  0]LogInit: Running DelayedAutoRegister Phase ObjectSystemReady
+[2026.10.31-05.48.26:699][  0]LogModuleManager: StartProcessingNewlyLoadedObjects
+[2026.10.31-05.48.26:701][  0]LogMoviePlayer: Initializing movie player
+[2026.10.31-05.48.26:704][  0]LogNiagaraDebuggerClient: Niagara Debugger Client Initialized | Session: A98BF70A55044581800000000000A500 | Instance: 3448D48349A7D425F2C194AC2DD77FFD (WEYOUNG-8364).
+[2026.10.31-05.48.26:715][  0]LogNNERuntimeORT: MakeRuntimeORTDml:
+[2026.10.31-05.48.26:715][  0]LogNNERuntimeORT:   DirectML:  yes
+[2026.10.31-05.48.26:715][  0]LogNNERuntimeORT:   RHI D3D12: yes
+[2026.10.31-05.48.26:715][  0]LogNNERuntimeORT:   D3D12:     n/a (checked in CanCreateModelGPU)
+[2026.10.31-05.48.26:715][  0]LogNNERuntimeORT: Interface availability:
+[2026.10.31-05.48.26:715][  0]LogNNERuntimeORT:   GPU: n/a (checked in CanCreateModelGPU)
+[2026.10.31-05.48.26:715][  0]LogNNERuntimeORT:   RDG: yes
+[2026.10.31-05.48.26:724][  0]LogAudio: Display: Registering Engine Module Parameter Interfaces...
+[2026.10.31-05.48.26:724][  0]LogMetaSound: MetaSound Engine Initialized
+[2026.10.31-05.48.26:733][  0]LogAndroidPermission: UAndroidPermissionCallbackProxy::GetInstance
+[2026.10.31-05.48.26:745][  0]LogUObjectArray: 34687 objects as part of root set at end of initial load.
+[2026.10.31-05.48.26:745][  0]LogUObjectArray: 4 objects are not in the root set, but can never be destroyed because they are in the DisregardForGC set.
+[2026.10.31-05.48.26:745][  0]LogUObjectArray: CloseDisregardForGC: 34687/34687 objects in disregard for GC pool
+[2026.10.31-05.48.26:891][  0]LogEngine: Initializing Engine...
+[2026.10.31-05.48.26:922][  0]LogNetVersion: Set ProjectVersion to 0.1.0. Version Checksum will be recalculated on next use.
+[2026.10.31-05.48.26:923][  0]LogInit: Texture streaming: Enabled
+[2026.10.31-05.48.26:923][  0]LogAudio: Display: Initializing Audio Device Manager...
+[2026.10.31-05.48.26:923][  0]LogAudio: Display: Loading Default Audio Settings Objects...
+[2026.10.31-05.48.26:924][  0]LogAudio: Display: No default SoundConcurrencyObject specified (or failed to load).
+[2026.10.31-05.48.26:925][  0]LogAudio: Display: Audio Device Manager Initialized
+[2026.10.31-05.48.26:925][  0]LogAudio: Display: Creating Audio Device:                 Id: 1, Scope: Shared, Realtime: True
+[2026.10.31-05.48.26:925][  0]LogAudioMixer: Display: bUseRenderScheduler set to true.
+[2026.10.31-05.48.26:925][  0]LogAudioMixer: Display: Audio Mixer Platform Settings:
+[2026.10.31-05.48.26:925][  0]LogAudioMixer: Display: 	Sample Rate:						  48000
+[2026.10.31-05.48.26:925][  0]LogAudioMixer: Display: 	Callback Buffer Frame Size Requested: 1024
+[2026.10.31-05.48.26:925][  0]LogAudioMixer: Display: 	Callback Buffer Frame Size To Use:	  1024
+[2026.10.31-05.48.26:925][  0]LogAudioMixer: Display: 	Number of buffers to queue:			  1
+[2026.10.31-05.48.26:925][  0]LogAudioMixer: Display: 	Max Channels (voices):				  32
+[2026.10.31-05.48.26:925][  0]LogAudioMixer: Display: 	Number of Async Source Workers:		  4
+[2026.10.31-05.48.26:925][  0]LogAudio: Display: AudioDevice MaxSources: 32
+[2026.10.31-05.48.26:925][  0]LogAudio: Display: Audio Spatialization Plugin: None (built-in).
+[2026.10.31-05.48.26:925][  0]LogAudio: Display: Audio Reverb Plugin: None (built-in).
+[2026.10.31-05.48.26:925][  0]LogAudio: Display: Audio Occlusion Plugin: None (built-in).
+[2026.10.31-05.48.27:151][  0]LogAudioEnumeration: Display: Refreshing FWindowsMMDeviceCache
+[2026.10.31-05.48.27:163][  0]LogAudioEnumeration: Display: FWindowsMMDeviceCache: Default Render Role='Console', Device='扬声器 (Senary Audio)'
+[2026.10.31-05.48.27:164][  0]LogAudioEnumeration: Display: FWindowsMMDeviceCache: Default Capture Role='Console', Device='麦克风阵列 (Senary Audio)'
+[2026.10.31-05.48.27:167][  0]LogAudioEnumeration: Display: FWindowsMMDeviceCache: Default Render Role='Multimedia', Device='扬声器 (Senary Audio)'
+[2026.10.31-05.48.27:168][  0]LogAudioEnumeration: Display: FWindowsMMDeviceCache: Default Capture Role='Multimedia', Device='麦克风阵列 (Senary Audio)'
+[2026.10.31-05.48.27:172][  0]LogAudioEnumeration: Display: FWindowsMMDeviceCache: Default Render Role='Communications', Device='2490W1 (NVIDIA High Definition Audio)'
+[2026.10.31-05.48.27:173][  0]LogAudioEnumeration: Display: FWindowsMMDeviceCache: Default Capture Role='Communications', Device='麦克风阵列 (Senary Audio)'
+[2026.10.31-05.48.27:175][  0]LogAudioMixerWasapi: Display: FWasapiServiceWatcher started.
+[2026.10.31-05.48.27:175][  0]LogAudioMixer: Display: Initializing audio mixer using platform API: 'WASAPIMixer'
+[2026.10.31-05.48.27:175][  0]LogAudioMixerWasapi: Display: FWasapiServiceWatcher initial state: Audiosrv=RUNNING, AudioEndpointBuilder=RUNNING
+[2026.10.31-05.48.27:218][  0]LogAudioMixerWasapi: FAudioMixerWasapiRenderStream::InitializeHardware DefaultDevicePeriod: 480 requesting buffer size: 1920
+[2026.10.31-05.48.27:225][  0]LogAudioMixerWasapi: Display: FAudioMixerWasapiRenderStream::InitializeHardware audio mixer requested num channels: 2, Wasapi render stream hardware supports num channels: 2
+[2026.10.31-05.48.27:225][  0]LogAudioMixerWasapi: Display: FAudioMixerWasapiRenderStream::InitializeHardware succeeded with sample rate: 48000, buffer period: 1024
+[2026.10.31-05.48.27:226][  0]LogAudioMixer: Display: FAudioMixerWasapi initialized: SampleRate=48000 NumChannels=2 NumDirectOutChannels=0 bIsAggregateDevice=0 StreamParams.Num()=1
+[2026.10.31-05.48.27:226][  0]LogAudioMixer: Display: Using Audio Hardware Device 扬声器 (Senary Audio)
+[2026.10.31-05.48.27:226][  0]LogAudioMixer: Display: Initializing Sound Submixes...
+[2026.10.31-05.48.27:226][  0]LogAudioMixer: Display: Creating Master Submix 'MasterSubmixDefault'
+[2026.10.31-05.48.27:227][  0]LogAudioMixer: Display: Creating Master Submix 'MasterReverbSubmixDefault'
+[2026.10.31-05.48.27:229][  0]LogAudioMixer: Display: Output buffers initialized: Frames=1024, Channels=2, Samples=2048, InstanceID=1
+[2026.10.31-05.48.27:229][  0]LogAudioMixer: Display: Starting AudioMixerPlatformInterface::RunInternal(), InstanceID=1
+[2026.10.31-05.48.27:234][  0]LogInit: FAudioDevice initialized with ID 1.
+[2026.10.31-05.48.27:234][  0]LogAudioMixer: Initializing Audio Bus Subsystem for audio device with ID 1
+[2026.10.31-05.48.27:234][  0]LogCsvProfiler: Display: Metadata set : largeworldcoordinates="1"
+[2026.10.31-05.48.27:241][  0]LogChaosDD: Creating Chaos Debug Draw Scene for world Untitled
+[2026.10.31-05.48.27:247][  0]LogAudio: Display: Audio Device (ID: 1) registered with world 'Untitled'.
+[2026.10.31-05.48.27:247][  0]LogSlate: Updating window title bar state: overlay mode, drag disabled, window buttons hidden, title bar hidden
+[2026.10.31-05.48.27:247][  0]LogInit: Display: Game Engine Initialized.
+[2026.10.31-05.48.27:248][  0]LogNNEDenoiser: Ray Tracing is not enabled, therefore NNEDenoiser is not registered!
+[2026.10.31-05.48.27:248][  0]LogMutable: Creating Mutable Customizable Object System.
+[2026.10.31-05.48.27:252][  0]LogCsvProfiler: Display: Metadata set : raytracing="0"
+[2026.10.31-05.48.27:262][  0]LogInit: Display: Starting Game.
+[2026.10.31-05.48.27:262][  0]LogGlobalStatus: UEngine::Browse Started Browse: "/Game/Maps/Table?Name=Player"
+[2026.10.31-05.48.27:262][  0]LogNet: Browse: /Game/Maps/Table?Name=Player
+[2026.10.31-05.48.27:262][  0]LogLoad: LoadMap: /Game/Maps/Table?Name=Player
+[2026.10.31-05.48.27:262][  0]LogWorld: BeginTearingDown for /Temp/Untitled_0
+[2026.10.31-05.48.27:262][  0]LogWorld: UWorld::CleanupWorld for Untitled, bSessionEnded=true, bCleanupResources=true
+[2026.10.31-05.48.27:262][  0]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.10.31-05.48.27:266][  0]LogAudio: Display: Audio Device unregistered from world 'Untitled'.
+[2026.10.31-05.48.27:267][  0]LogUObjectHash: Compacting FUObjectHashTables data took   1.14ms
+[2026.10.31-05.48.27:270][  0]LogAudio: Display: Audio Device (ID: 1) registered with world 'Table'.
+[2026.10.31-05.48.27:270][  0]LogChaosDD: Creating Chaos Debug Draw Scene for world Table
+[2026.10.31-05.48.27:273][  0]LogLoad: Game class is 'BP_MahjongGame_C'
+[2026.10.31-05.48.27:273][  0]LogWorld: Bringing World /Game/Maps/Table.Table up for play (max tick rate 60) at 2026.10.31-13.48.27
+[2026.10.31-05.48.27:275][  0]LogWorld: Bringing up level for play took: 0.000866
+[2026.10.31-05.48.27:276][  0]LogGameMode: FindPlayerStart: PATHS NOT DEFINED or NO PLAYERSTART with positive rating
+[2026.10.31-05.48.27:276][  0]LogEnhancedInput: Enhanced Input local player subsystem has initialized the user settings!
+[2026.10.31-05.48.27:389][  0]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockInFullscreen
+[2026.10.31-05.48.27:389][  0]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> NoCapture
+[2026.10.31-05.48.27:391][  0]t.MaxFPS = "60"
+[2026.10.31-05.48.27:391][  0]LogLoad: Took 0.129384 seconds to LoadMap(/Game/Maps/Table)
+[2026.10.31-05.48.27:391][  0]LogGlobalStatus: UEngine::LoadMap Load map complete /Game/Maps/Table
+[2026.10.31-05.48.27:395][  0]LogSlate: Display: Synchronously lazy loading font file '../../../QuanDaJiaoTi/Content/Fonts/DroidSansFallback.ttf' with subface index 0 in Game thread.
+[2026.10.31-05.48.27:395][  0]LogSlate: Display: Took 0.004052 seconds to synchronously load lazily loaded font '../../../QuanDaJiaoTi/Content/Fonts/DroidSansFallback.ttf' (3848K) on Game thread.
+[2026.10.31-05.48.27:395][  0]LogSlate: Display: Freetype font face in memory successfully created with synchronously loaded raw font file '../../../QuanDaJiaoTi/Content/Fonts/DroidSansFallback.ttf' subface 0 in Game thread.
+[2026.10.31-05.48.27:395][  0]LogSlate: Display: Font face '../../../QuanDaJiaoTi/Content/Fonts/DroidSansFallback.ttf' subface index 0 successfully added to font face map in Game thread.
+[2026.10.31-05.48.27:406][  0]LogSlate: Display: Synchronously lazy loading font file '../../../Engine/Content/Slate/Fonts/Roboto-Regular.ttf' with subface index 0 in Game thread.
+[2026.10.31-05.48.27:406][  0]LogSlate: Display: Took 0.000429 seconds to synchronously load lazily loaded font '../../../Engine/Content/Slate/Fonts/Roboto-Regular.ttf' (155K) on Game thread.
+[2026.10.31-05.48.27:406][  0]LogSlate: Display: Freetype font face in memory successfully created with synchronously loaded raw font file '../../../Engine/Content/Slate/Fonts/Roboto-Regular.ttf' subface 0 in Game thread.
+[2026.10.31-05.48.27:406][  0]LogSlate: Display: Font face '../../../Engine/Content/Slate/Fonts/Roboto-Regular.ttf' subface index 0 successfully added to font face map in Game thread.
+[2026.10.31-05.48.27:408][  0]LogRHI: Display: ShaderPipelineCache: Paused Batching. 1
+[2026.10.31-05.48.27:408][  0]LogPakFile: AllPaks IndexSizes: DirectoryHashSize=32, PathHashSize=16, EntriesSize=24576, DirTreeIndexSize=159920, TotalSize=184544
+[2026.10.31-05.48.27:408][  0]LogRHI: Display: ShaderPipelineCache: Resumed Batching. 0
+[2026.10.31-05.48.27:408][  0]LogRHI: Display: ShaderPipelineCache: Batching Resumed.
+[2026.10.31-05.48.27:408][  0]LogInit: Running DelayedAutoRegister Phase EndOfEngineInit
+[2026.10.31-05.48.27:410][  0]LogInit: Display: Engine is initialized. Leaving FEngineLoop::Init()
+[2026.10.31-05.48.27:410][  0]LogLoad: (Engine Initialization) Total time: 2.20 seconds
+[2026.10.31-05.48.27:417][  0]LogRenderer: Pixel format for LUT is PF_A2B10G10R10
+[2026.10.31-05.48.27:427][  0]LogInit: Adding external input plugin.
+[2026.10.31-05.48.27:429][  0]LogContentStreaming: Texture pool size now 800 MB
+[2026.10.31-05.48.27:429][  0]LogCsvProfiler: Display: Metadata set : streamingpoolsizemb="800"
+[2026.10.31-05.48.27:432][  0]LogRHI: Display: Encountered a new graphics PSO: 2103596676 (PSOPrecacheState: Missed)
+[2026.10.31-05.48.27:432][  0]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.10.31-05.48.27:432][  0]LogRHI: Display: Encountered a new graphics PSO: 2005300987 (PSOPrecacheState: Missed)
+[2026.10.31-05.48.27:432][  0]LogRHI: Display: Encountered a new graphics PSO: 3822403465 (PSOPrecacheState: Missed)
+[2026.10.31-05.48.27:432][  0]LogRHI: Display: Encountered a new graphics PSO: 3365803695 (PSOPrecacheState: Missed)
+[2026.10.31-05.48.27:433][  0]LogRHI: Display: Encountered a new compute PSO: 2492016147 (PSOPrecacheState: Missed)
+[2026.10.31-05.48.27:433][  0]LogRHI: Display: Encountered a new graphics PSO: 1562664903 (PSOPrecacheState: Missed)
+[2026.10.31-05.48.27:433][  0]LogRHI: Display: Encountered a new graphics PSO: 2577428162 (PSOPrecacheState: Missed)
+[2026.10.31-05.48.27:433][  0]LogRHI: Display: Encountered a new graphics PSO: 1835504191 (PSOPrecacheState: Missed)
+[2026.10.31-05.48.27:433][  0]LogRHI: Display: Encountered a new graphics PSO: 3946204628 (PSOPrecacheState: Missed)
+[2026.10.31-05.48.27:433][  0]LogTrace: Display: Control listening on port 1985
+[2026.10.31-05.48.27:433][  0]LogRHI: Display: Encountered a new graphics PSO: 2159209290 (PSOPrecacheState: Missed)
+[2026.10.31-05.48.27:433][  0]LogRHI: Display: Encountered a new graphics PSO: 2892634799 (PSOPrecacheState: Missed)
+[2026.10.31-05.48.27:434][  0]LogRHI: Display: Encountered a new graphics PSO: 2392108409 (PSOPrecacheState: Missed)
+[2026.10.31-05.48.27:434][  0]LogRHI: Display: Encountered a new graphics PSO: 281625407 (PSOPrecacheState: Missed)
+[2026.10.31-05.48.27:434][  0]LogRHI: Display: Encountered a new graphics PSO: 3648768273 (PSOPrecacheState: Missed)
+[2026.10.31-05.48.27:434][  0]LogRHI: Display: Encountered a new graphics PSO: 2958147769 (PSOPrecacheState: Missed)
+[2026.10.31-05.48.27:434][  1]LogRHI: Display: Encountered a new graphics PSO: 2689199172 (PSOPrecacheState: Missed)
+[2026.10.31-05.48.27:434][  1]LogRHI: Display: Encountered a new graphics PSO: 4055241057 (PSOPrecacheState: Missed)
+[2026.10.31-05.48.27:434][  1]LogRHI: Display: Encountered a new graphics PSO: 983238819 (PSOPrecacheState: Missed)
+[2026.10.31-05.48.27:434][  1]LogRHI: Display: Encountered a new graphics PSO: 912779085 (PSOPrecacheState: Missed)
+[2026.10.31-05.48.27:434][  1]LogRHI: Display: Encountered a new graphics PSO: 2038517355 (PSOPrecacheState: Missed)
+[2026.10.31-05.48.27:434][  1]LogRHI: Display: Encountered a new graphics PSO: 2753159397 (PSOPrecacheState: Missed)
+[2026.10.31-05.48.27:436][  1]LogRHI: Display: Encountered a new graphics PSO: 2201795546 (PSOPrecacheState: Missed)
+[2026.10.31-05.48.39:713][702]LogTemp: Display: MJ_SMOKE_CANCEL_PASSED
+[2026.10.31-05.48.39:713][702]LogTemp: Display: MJ_SMOKE_STALE_PASSED
+[2026.10.31-05.48.49:331][279]LogTemp: Display: MJ_AI_DEADLINE revision=5 elapsed=1.514
+[2026.10.31-05.48.49:332][279]LogTemp: Display: MJ_LESSON actor=1 revision=6 kind=2
+[2026.10.31-05.48.50:098][325]LogTemp: Display: MJ_AI generation=2 revision=6 actor=1 ev-mc-v3 seed=15178687669498220084 simulations=2041 worlds=225 rejected=48 completed=1 cancelled=0 fallback=0 reason=simulation budget exhausted
+0:0 n=225 mean=-0.9555555556 se=0.2365239155
+0:2 n=225 mean=-1.08 se=0.2290664283
+0:5 n=225 mean=-0.6266666667 se=0.1896446133
+0:9 n=225 mean=-0.5688888889 se=0.182964034
+0:12 n=16 mean=-2.25 se=0.5880759588
+0:13 n=225 mean=-0.9288888889 se=0.2135704701
+0:14 n=225 mean=-1.062222222 se=0.1943205955
+0:15 n=225 mean=-0.9822222222 se=0.2106268464
+0:17 n=225 mean=-0.6177777778 se=0.2030095436
+0:20 n=225 mean=-0.7244444444 se=0.2095401028
 
-[2026.10.31-03.19.30:876][374]LogTemp: Display: MJ_AI generation=2 revision=8 actor=2 ev-mc-v3 seed=4677030862601972198 simulations=2046 worlds=203 rejected=51 completed=1 cancelled=0 fallback=0 reason=simulation budget exhausted
-0:1 n=203 mean=-0.9655172414 se=0.1939658559
-0:5 n=203 mean=-1.098522167 se=0.211945692
-0:6 n=203 mean=-0.8374384236 se=0.2170395508
-0:7 n=203 mean=-0.8078817734 se=0.26710185
-0:8 n=203 mean=-1.18226601 se=0.2206400924
-0:10 n=203 mean=-1.088669951 se=0.1970620145
-0:14 n=16 mean=-2.875 se=0.531311271
-0:16 n=203 mean=-1.034482759 se=0.2025756347
-0:17 n=203 mean=-0.9162561576 se=0.1975053136
-0:18 n=203 mean=-1.128078818 se=0.2202204532
-0:19 n=203 mean=-1.369458128 se=0.1804530383
+[2026.10.31-05.48.50:099][325]LogTemp: Display: MJ_LESSON actor=1 revision=7 kind=0
+[2026.10.31-05.48.50:981][378]LogTemp: Display: MJ_AI generation=2 revision=9 actor=2 ev-mc-v3 seed=15706709852214678371 simulations=2048 worlds=1024 rejected=409 completed=1 cancelled=0 fallback=0 reason=simulation budget exhausted
+7:-1 n=1024 mean=-1.044921875 se=0.08452344068
+2:16 n=1024 mean=-0.708984375 se=0.09781761701
 
-[2026.10.31-03.19.31:792][429]LogTemp: Display: MJ_AI generation=2 revision=12 actor=1 ev-mc-v3 seed=18013793364781539408 simulations=2043 worlds=253 rejected=138 completed=1 cancelled=0 fallback=0 reason=simulation budget exhausted
-0:0 n=253 mean=-0.3083003953 se=0.2273683162
-0:2 n=253 mean=-0.4268774704 se=0.2272974124
-0:9 n=253 mean=0.2845849802 se=0.2272150272
-0:12 n=253 mean=0.05928853755 se=0.2410357416
-0:13 n=128 mean=-0.6484375 se=0.332497899
-0:14 n=253 mean=-0.6640316206 se=0.2271781897
-0:15 n=16 mean=-0.8125 se=0.5261396361
-0:16 n=128 mean=-0.75 se=0.3411565554
-0:17 n=253 mean=-0.4822134387 se=0.2312404445
-0:20 n=253 mean=0.0395256917 se=0.256284482
+[2026.10.31-05.48.50:981][378]LogTemp: Display: MJ_LESSON actor=2 revision=10 kind=2
+[2026.10.31-05.48.51:631][417]LogTemp: Display: MJ_AI generation=2 revision=10 actor=2 ev-mc-v3 seed=6467665289160454718 simulations=2047 worlds=215 rejected=83 completed=1 cancelled=0 fallback=0 reason=simulation budget exhausted
+0:1 n=215 mean=-0.7069767442 se=0.2060031217
+0:5 n=215 mean=-1.144186047 se=0.1941622608
+0:6 n=112 mean=-1.678571429 se=0.2308336013
+0:7 n=215 mean=-1.334883721 se=0.2116929808
+0:8 n=215 mean=-0.976744186 se=0.1873460374
+0:10 n=215 mean=-0.8790697674 se=0.2173148166
+0:14 n=215 mean=-0.7813953488 se=0.2079032668
+0:17 n=215 mean=-0.6697674419 se=0.2065833194
+0:18 n=215 mean=-0.9162790698 se=0.2392888209
+0:19 n=215 mean=-1.311627907 se=0.157829836
 
-[2026.10.31-03.19.32:675][482]LogTemp: Display: MJ_AI generation=2 revision=15 actor=2 ev-mc-v3 seed=4742452095138441777 simulations=2048 worlds=1024 rejected=796 completed=1 cancelled=0 fallback=0 reason=simulation budget exhausted
-7:-1 n=1024 mean=-0.8330078125 se=0.1117010822
-2:16 n=1024 mean=-1.114257812 se=0.09337571831
+[2026.10.31-05.48.51:632][417]LogTemp: Display: MJ_LESSON actor=2 revision=12 kind=0
+[2026.10.31-05.48.52:381][462]LogTemp: Display: MJ_AI generation=2 revision=14 actor=1 ev-mc-v3 seed=12731310449655262922 simulations=2043 worlds=227 rejected=172 completed=1 cancelled=0 fallback=0 reason=simulation budget exhausted
+0:0 n=227 mean=-0.3303964758 se=0.2031015726
+0:2 n=227 mean=-0.3524229075 se=0.2195027965
+0:5 n=227 mean=-0.6079295154 se=0.2204907027
+0:12 n=227 mean=-0.8105726872 se=0.2327371788
+0:13 n=227 mean=-0.9471365639 se=0.2135413112
+0:14 n=227 mean=-0.9074889868 se=0.2264633891
+0:15 n=227 mean=-0.5814977974 se=0.2094806781
+0:17 n=227 mean=-0.7136563877 se=0.223052025
+0:20 n=227 mean=-0.6696035242 se=0.2139450622
 
-[2026.10.31-03.19.33:326][521]LogTemp: Display: MJ_AI generation=2 revision=17 actor=1 ev-mc-v3 seed=6254510365735538566 simulations=2042 worlds=262 rejected=188 completed=1 cancelled=0 fallback=0 reason=simulation budget exhausted
-0:0 n=262 mean=-0.02671755725 se=0.2427869977
-0:2 n=262 mean=-0.1259541985 se=0.2312502914
-0:12 n=262 mean=0.1564885496 se=0.2202290469
-0:13 n=262 mean=-0.2213740458 se=0.2090757695
-0:14 n=262 mean=-0.4503816794 se=0.223664177
-0:15 n=80 mean=-1.4125 se=0.3145690995
-0:16 n=128 mean=-1.3125 se=0.3416520626
-0:17 n=262 mean=-0.2251908397 se=0.2202001524
-0:20 n=262 mean=-0.1870229008 se=0.227456285
+[2026.10.31-05.48.52:383][462]LogTemp: Display: MJ_LESSON actor=1 revision=16 kind=0
+[2026.10.31-05.48.53:031][501]LogTemp: Display: MJ_AI generation=2 revision=16 actor=2 ev-mc-v3 seed=10655145127039116724 simulations=2048 worlds=356 rejected=221 completed=1 cancelled=0 fallback=0 reason=simulation budget exhausted
+0:1 n=356 mean=0.952247191 se=0.2246868053
+0:5 n=112 mean=0.4196428571 se=0.3470408072
+0:6 n=96 mean=0.1875 se=0.3579646716
+0:7 n=96 mean=0.2916666667 se=0.317928005
+0:8 n=144 mean=0.6111111111 se=0.3222382977
+0:10 n=356 mean=0.8258426966 se=0.2218696941
+0:14 n=356 mean=0.9466292135 se=0.2002922764
+0:16 n=64 mean=-0.234375 se=0.4056533699
+4:16 n=356 mean=1.480337079 se=0.1698249091
+0:18 n=16 mean=-0.75 se=0.9013878189
+0:19 n=96 mean=0.02083333333 se=0.3337647975
 
-[2026.10.31-03.19.33:976][560]LogTemp: Display: MJ_AI generation=2 revision=19 actor=2 ev-mc-v3 seed=9904370276369478983 simulations=2046 worlds=186 rejected=203 completed=1 cancelled=0 fallback=0 reason=simulation budget exhausted
-0:1 n=186 mean=-0.8440860215 se=0.239300449
-0:5 n=186 mean=-1.005376344 se=0.2287777961
-0:6 n=186 mean=-1.150537634 se=0.1875045245
-0:8 n=186 mean=-0.9193548387 se=0.2318563076
-0:10 n=186 mean=-1.02688172 se=0.2160963539
-0:14 n=186 mean=-1.435483871 se=0.1986386249
-0:15 n=186 mean=-1.424731183 se=0.2097206343
-0:16 n=186 mean=-1.107526882 se=0.2429984077
-0:17 n=186 mean=-1.279569892 se=0.2266380116
-0:18 n=186 mean=-0.8494623656 se=0.2414347882
-0:19 n=186 mean=-1.521505376 se=0.1817297157
+[2026.10.31-05.48.53:033][501]LogTemp: Display: MJ_LESSON actor=2 revision=18 kind=4
+[2026.10.31-05.48.53:681][540]LogTemp: Display: MJ_AI generation=2 revision=18 actor=2 ev-mc-v3 seed=15876102357106286215 simulations=2048 worlds=256 rejected=181 completed=1 cancelled=0 fallback=0 reason=simulation budget exhausted
+0:1 n=256 mean=-0.12890625 se=0.223563843
+0:5 n=256 mean=-0.41015625 se=0.2094553216
+0:6 n=176 mean=-1.125 se=0.2328012641
+0:7 n=192 mean=-1.057291667 se=0.2179730838
+0:8 n=256 mean=-0.31640625 se=0.1974628864
+0:10 n=256 mean=-0.16015625 se=0.2261420361
+0:14 n=256 mean=-0.76953125 se=0.1983156071
+0:18 n=256 mean=-0.26953125 se=0.215314491
+0:19 n=144 mean=-1.381944444 se=0.2529922959
 
-[2026.10.31-03.19.34:759][607]LogTemp: Display: MJ_AI generation=2 revision=23 actor=1 ev-mc-v3 seed=10718473511025378203 simulations=2046 worlds=474 rejected=581 completed=1 cancelled=0 fallback=0 reason=simulation budget exhausted
-0:0 n=474 mean=0.03797468354 se=0.1580047669
-0:2 n=272 mean=-0.4632352941 se=0.2155134918
-0:12 n=48 mean=-1.125 se=0.4132394511
-0:13 n=48 mean=-0.5 se=0.434545495
-0:14 n=144 mean=-0.6388888889 se=0.2833455213
-0:15 n=16 mean=-2.8125 se=0.4492470553
-0:16 n=32 mean=-1.59375 se=0.6489125131
-0:17 n=64 mean=-0.34375 se=0.4173914827
-0:18 n=474 mean=0.2784810127 se=0.1582857317
-0:20 n=474 mean=0.2573839662 se=0.1552895906
+[2026.10.31-05.48.53:683][540]LogTemp: Display: MJ_LESSON actor=2 revision=20 kind=0
+[2026.10.31-05.48.54:431][585]LogTemp: Display: MJ_AI generation=2 revision=22 actor=1 ev-mc-v3 seed=16792754345472091784 simulations=2043 worlds=227 rejected=233 completed=1 cancelled=0 fallback=0 reason=simulation budget exhausted
+0:2 n=227 mean=-0.6828193833 se=0.2183166
+0:5 n=227 mean=-0.4933920705 se=0.2255008887
+0:8 n=227 mean=-0.5991189427 se=0.2162243041
+0:12 n=227 mean=-0.9251101322 se=0.1869868257
+0:13 n=227 mean=-1.259911894 se=0.1745841195
+0:14 n=227 mean=-1.145374449 se=0.1836459425
+0:15 n=227 mean=-0.8678414097 se=0.2353680891
+0:17 n=227 mean=-0.718061674 se=0.216289027
+0:20 n=227 mean=-0.7092511013 se=0.198666688
 
-[2026.10.31-03.19.35:409][646]LogTemp: Display: MJ_AI generation=2 revision=25 actor=2 ev-mc-v3 seed=698569942864553494 simulations=2046 worlds=186 rejected=297 completed=1 cancelled=0 fallback=0 reason=simulation budget exhausted
-0:5 n=186 mean=-0.9462365591 se=0.2147876878
-0:6 n=186 mean=-0.9946236559 se=0.2032141201
-0:8 n=186 mean=-0.9139784946 se=0.2245227206
-0:10 n=186 mean=-1.188172043 se=0.2054484522
-0:11 n=186 mean=-1.279569892 se=0.1888694677
-0:14 n=186 mean=-0.9892473118 se=0.236582916
-0:15 n=186 mean=-0.7795698925 se=0.2563895683
-0:16 n=186 mean=-0.935483871 se=0.2323218292
-0:17 n=186 mean=-0.8225806452 se=0.2182560905
-0:18 n=186 mean=-0.7634408602 se=0.2176191078
-0:19 n=186 mean=-1.413978495 se=0.1840109526
+[2026.10.31-05.48.54:431][585]LogTemp: Display: MJ_LESSON actor=1 revision=24 kind=0
+[2026.10.31-05.48.55:082][624]LogTemp: Display: MJ_AI generation=2 revision=24 actor=2 ev-mc-v3 seed=6115340380206000118 simulations=2048 worlds=364 rejected=495 completed=1 cancelled=0 fallback=0 reason=simulation budget exhausted
+0:5 n=364 mean=1.230769231 se=0.1856614979
+0:6 n=96 mean=-0.3854166667 se=0.3732766811
+0:7 n=96 mean=-0.5 se=0.4012043273
+0:8 n=364 mean=1.065934066 se=0.187402132
+0:10 n=364 mean=1.197802198 se=0.177644364
+0:14 n=364 mean=0.75 se=0.2262589778
+0:18 n=48 mean=-1.0625 se=0.5038911093
+0:19 n=352 mean=0.3778409091 se=0.1977344151
 
-[2026.10.31-03.19.36:258][697]LogTemp: Display: MJ_AI generation=2 revision=31 actor=1 ev-mc-v3 seed=11551870193535452430 simulations=2045 worlds=297 rejected=453 completed=1 cancelled=0 fallback=0 reason=simulation budget exhausted
-0:0 n=297 mean=-0.06734006734 se=0.1829554962
-0:2 n=297 mean=-0.1818181818 se=0.1923963492
-0:6 n=16 mean=-0.5 se=0.5552777083
-0:12 n=297 mean=-0.5488215488 se=0.1676717608
-0:13 n=288 mean=-0.7395833333 se=0.1658468787
-0:14 n=297 mean=-0.4276094276 se=0.1712678285
-0:15 n=96 mean=-1.072916667 se=0.2755555758
-0:16 n=144 mean=-0.9791666667 se=0.2523142208
-0:17 n=297 mean=0.05050505051 se=0.1777710302
-0:20 n=16 mean=-1 se=0.6123724357
+[2026.10.31-05.48.55:083][624]LogTemp: Display: MJ_LESSON actor=2 revision=26 kind=0
+[2026.10.31-05.48.55:833][669]LogTemp: Display: MJ_AI generation=2 revision=28 actor=1 ev-mc-v3 seed=4319562277589390628 simulations=2043 worlds=227 rejected=531 completed=1 cancelled=0 fallback=0 reason=simulation budget exhausted
+0:2 n=227 mean=-0.704845815 se=0.2021879787
+0:8 n=227 mean=-0.6431718062 se=0.197450561
+0:9 n=227 mean=-0.4757709251 se=0.2127755039
+0:12 n=227 mean=-0.9207048458 se=0.1688463129
+0:13 n=227 mean=-0.7841409692 se=0.1673300778
+0:14 n=227 mean=-1.044052863 se=0.2252768698
+0:15 n=227 mean=-0.6784140969 se=0.1964324633
+0:17 n=227 mean=-0.6343612335 se=0.2065481012
+0:20 n=227 mean=-0.6387665198 se=0.206251884
 
-[2026.10.31-03.19.36:909][736]LogTemp: Display: MJ_AI generation=2 revision=33 actor=2 ev-mc-v3 seed=15327869873946791159 simulations=2046 worlds=186 rejected=414 completed=1 cancelled=0 fallback=0 reason=simulation budget exhausted
-0:1 n=186 mean=-0.7204301075 se=0.220001213
-0:5 n=186 mean=-0.7956989247 se=0.2093593665
-0:6 n=186 mean=-1.166666667 se=0.1779662737
-0:8 n=186 mean=-0.6612903226 se=0.2226404445
-0:10 n=186 mean=-0.7903225806 se=0.1988650287
-0:11 n=186 mean=-0.876344086 se=0.1689459875
-0:14 n=186 mean=-1.053763441 se=0.1857665822
-0:15 n=186 mean=-1.059139785 se=0.1794717184
-0:16 n=186 mean=-1.193548387 se=0.1960843263
-0:17 n=186 mean=-0.5537634409 se=0.2175103084
-0:19 n=186 mean=-0.9086021505 se=0.1959667603
+[2026.10.31-05.48.55:834][669]LogTemp: Display: MJ_LESSON actor=1 revision=30 kind=0
+[2026.10.31-05.48.56:482][708]LogTemp: Display: MJ_AI generation=2 revision=30 actor=2 ev-mc-v3 seed=3413696308995465898 simulations=2048 worlds=384 rejected=643 completed=1 cancelled=0 fallback=0 reason=simulation budget exhausted
+0:6 n=384 mean=0.9505208333 se=0.2417038949
+0:7 n=384 mean=0.8828125 se=0.2369259611
+0:8 n=384 mean=1.135416667 se=0.1917749238
+0:10 n=384 mean=0.9661458333 se=0.18328338
+0:14 n=208 mean=0.06730769231 se=0.2712134025
+0:18 n=160 mean=-0.2 se=0.2960430871
+0:19 n=144 mean=-0.7013888889 se=0.3433913575
 
-[2026.10.31-03.19.37:693][783]LogTemp: Display: MJ_AI generation=2 revision=37 actor=1 ev-mc-v3 seed=9042864011662399573 simulations=2048 worlds=464 rejected=1076 completed=1 cancelled=0 fallback=0 reason=simulation budget exhausted
-0:0 n=464 mean=0.8448275862 se=0.165872603
-0:2 n=464 mean=0.5431034483 se=0.1489008213
-0:6 n=464 mean=0.5732758621 se=0.1521840914
-1:6 n=464 mean=0.4870689655 se=0.1532571688
-0:12 n=48 mean=-0.7083333333 se=0.4231324564
-0:13 n=80 mean=-0.625 se=0.5067190943
-0:14 n=16 mean=-0.25 se=0.7664854858
-0:15 n=16 mean=-1.6875 se=0.9296896884
-0:16 n=16 mean=-1.8125 se=0.9229425316
-0:20 n=16 mean=-0.75 se=0.6020797289
+[2026.10.31-05.48.56:483][708]LogTemp: Display: MJ_LESSON actor=2 revision=32 kind=0
+[2026.10.31-05.48.57:233][753]LogTemp: Display: MJ_AI generation=2 revision=34 actor=1 ev-mc-v3 seed=9176583849047264566 simulations=2044 worlds=274 rejected=753 completed=1 cancelled=0 fallback=0 reason=simulation budget exhausted
+0:1 n=274 mean=-0.4489051095 se=0.2059184417
+0:2 n=224 mean=-0.6383928571 se=0.2279563159
+0:8 n=274 mean=0.295620438 se=0.1905866996
+0:12 n=80 mean=-1.025 se=0.3332687174
+0:13 n=274 mean=-0.3649635036 se=0.1734150343
+0:14 n=96 mean=-0.9375 se=0.3314020257
+0:15 n=274 mean=-0.03649635036 se=0.2130609691
+0:17 n=274 mean=-0.1934306569 se=0.1903653853
+0:20 n=274 mean=-0.1204379562 se=0.1804243528
 
-[2026.10.31-03.19.38:343][822]LogTemp: Display: MJ_AI generation=2 revision=39 actor=2 ev-mc-v3 seed=1911917693870433450 simulations=2046 worlds=186 rejected=688 completed=1 cancelled=0 fallback=0 reason=simulation budget exhausted
-0:1 n=186 mean=-0.03225806452 se=0.2423971184
-0:3 n=186 mean=-0.1182795699 se=0.2381390269
-0:5 n=186 mean=-0.3494623656 se=0.2065679011
-0:6 n=186 mean=-0.6075268817 se=0.2047353863
-0:8 n=186 mean=0.123655914 se=0.2612288441
-0:10 n=186 mean=-0.4301075269 se=0.2320944024
-0:11 n=186 mean=-0.188172043 se=0.2464755328
-0:14 n=186 mean=-0.5430107527 se=0.2224115479
-0:15 n=186 mean=-0.3010752688 se=0.2235183893
-0:16 n=186 mean=-0.1021505376 se=0.2266121577
-0:19 n=186 mean=-0.6612903226 se=0.2006717352
+[2026.10.31-05.48.57:234][753]LogTemp: Display: MJ_LESSON actor=1 revision=36 kind=0
+[2026.10.31-05.48.57:883][792]LogTemp: Display: MJ_AI generation=2 revision=36 actor=2 ev-mc-v3 seed=7158629401092970053 simulations=2048 worlds=976 rejected=2381 completed=1 cancelled=0 fallback=0 reason=simulation budget exhausted
+0:6 n=16 mean=-2.75 se=0.7216878365
+0:7 n=16 mean=-1.6875 se=0.656497969
+0:8 n=16 mean=-0.4375 se=0.9035520184
+0:10 n=976 mean=1.0625 se=0.109860565
+0:14 n=16 mean=-0.75 se=1.152894907
+0:15 n=976 mean=1.151639344 se=0.109479055
+0:18 n=16 mean=-1.75 se=0.392640633
+0:19 n=16 mean=-1.375 se=1.040332479
 
-[2026.10.31-03.19.39:093][867]LogTemp: Display: MJ_AI generation=2 revision=43 actor=1 ev-mc-v3 seed=294884574606102253 simulations=1360 worlds=288 rejected=950 completed=1 cancelled=0 fallback=0 reason=paired estimates separated
-0:1 n=208 mean=0.7548076923 se=0.24471823
-0:2 n=144 mean=0.5625 se=0.2838776395
-0:6 n=288 mean=1.510416667 se=0.1745371884
-1:6 n=288 mean=2.055555556 se=0.1832327062
-0:12 n=112 mean=0.2053571429 se=0.3039154592
-0:13 n=96 mean=-0.2708333333 se=0.3342572175
-0:14 n=32 mean=-0.4375 se=0.5273516838
-0:15 n=32 mean=-0.21875 se=0.6036421295
-0:16 n=128 mean=0.359375 se=0.3031036907
-0:20 n=32 mean=-0.0625 se=0.6301201562
-
-[2026.10.31-03.19.39:743][906]LogTemp: Display: MJ_AI generation=2 revision=44 actor=2 ev-mc-v3 seed=10685539692765687562 simulations=2048 worlds=1024 rejected=1463 completed=1 cancelled=0 fallback=0 reason=simulation budget exhausted
-7:-1 n=1024 mean=-1.094726562 se=0.06636546314
-2:6 n=1024 mean=-1.205078125 se=0.06809156055
-
-[2026.10.31-03.19.40:393][945]LogTemp: Display: MJ_AI generation=2 revision=46 actor=2 ev-mc-v3 seed=16333117230464867224 simulations=2041 worlds=225 rejected=378 completed=1 cancelled=0 fallback=0 reason=simulation budget exhausted
-0:1 n=225 mean=-0.5822222222 se=0.202304623
+[2026.10.31-05.48.57:883][792]LogTemp: Display: MJ_LESSON actor=2 revision=38 kind=0
+[2026.10.31-05.48.58:633][837]LogTemp: Display: MJ_AI generation=2 revision=40 actor=1 ev-mc-v3 seed=6855445426317901960 simulations=2048 worlds=608 rejected=516 completed=1 cancelled=0 fallback=0 reason=simulation budget exhausted
+0:1 n=16 mean=-2.6875 se=0.5966486264
+0:2 n=16 mean=-3.5 se=0.5845225972
 0:3 n=16 mean=-4 se=0
-0:5 n=225 mean=-0.7688888889 se=0.189191168
-0:6 n=225 mean=-0.9688888889 se=0.1392142221
-0:10 n=225 mean=-0.5822222222 se=0.1988423285
-0:11 n=225 mean=-0.9244444444 se=0.137848804
-0:14 n=225 mean=-0.7066666667 se=0.1949073854
-0:15 n=225 mean=-0.5377777778 se=0.2010848005
-0:16 n=225 mean=-0.5688888889 se=0.1639772428
-0:19 n=225 mean=-1.137777778 se=0.1118680566
+0:12 n=272 mean=-1.323529412 se=0.2307703562
+0:13 n=224 mean=-1.25 se=0.1811946971
+0:14 n=112 mean=-2.044642857 se=0.3102673508
+0:15 n=608 mean=-0.6513157895 se=0.1443508229
+0:17 n=608 mean=-0.7582236842 se=0.1434977857
+0:20 n=176 mean=-1.335227273 se=0.2218006001
 
-[2026.10.31-03.19.41:142][990]LogTemp: Display: MJ_AI_FORCED actor=1 kind=0 tile=1
-[2026.10.31-03.19.41:793][ 29]LogTemp: Display: MJ_AI generation=2 revision=52 actor=2 ev-mc-v3 seed=7041298379484460323 simulations=2041 worlds=225 rejected=459 completed=1 cancelled=0 fallback=0 reason=simulation budget exhausted
-0:1 n=225 mean=-1.146666667 se=0.1387415091
-0:2 n=225 mean=-1.235555556 se=0.1321761958
+[2026.10.31-05.48.58:634][837]LogTemp: Display: MJ_LESSON actor=1 revision=42 kind=0
+[2026.10.31-05.48.59:281][876]LogTemp: Display: MJ_AI generation=2 revision=42 actor=2 ev-mc-v3 seed=12557741716794443404 simulations=2048 worlds=368 rejected=353 completed=1 cancelled=0 fallback=0 reason=simulation budget exhausted
+0:4 n=368 mean=-0.1711956522 se=0.1469443202
+0:6 n=48 mean=-1.645833333 se=0.3101269234
+0:7 n=192 mean=-0.9895833333 se=0.1853593015
+0:8 n=144 mean=-1.298611111 se=0.2227973993
+0:10 n=368 mean=-0.2201086957 se=0.1456526353
+0:14 n=368 mean=-0.6032608696 se=0.1295329638
+0:18 n=240 mean=-0.7916666667 se=0.1560933082
+0:19 n=320 mean=-0.690625 se=0.1389324739
+
+[2026.10.31-05.48.59:284][876]LogTemp: Display: MJ_LESSON actor=2 revision=44 kind=0
+[2026.10.31-05.49.00:033][921]LogTemp: Display: MJ_AI generation=2 revision=46 actor=1 ev-mc-v3 seed=415377909495152997 simulations=1600 worlds=368 rejected=512 completed=1 cancelled=0 fallback=0 reason=paired estimates separated
+0:1 n=32 mean=-2.03125 se=0.4589705675
+0:2 n=32 mean=-1.90625 se=0.4843506107
 0:3 n=16 mean=-4 se=0
-0:5 n=225 mean=-1.137777778 se=0.1811958123
-0:6 n=225 mean=-0.7822222222 se=0.13171103
-0:10 n=225 mean=-0.9466666667 se=0.1403906115
-0:11 n=225 mean=-1.004444444 se=0.1297888667
-0:14 n=225 mean=-0.8755555556 se=0.154336493
-0:16 n=225 mean=-1.017777778 se=0.1387249827
-0:19 n=225 mean=-1.071111111 se=0.1090054446
+0:11 n=176 mean=-0.875 se=0.3052170826
+0:12 n=160 mean=-0.9625 se=0.3332807545
+0:13 n=32 mean=-2.0625 se=0.4792835295
+0:14 n=32 mean=-1.5 se=0.5350610457
+0:17 n=368 mean=-0.3858695652 se=0.1826013529
+1:17 n=32 mean=-1.3125 se=0.1706102661
+0:20 n=352 mean=-0.4318181818 se=0.1955036289
+1:20 n=368 mean=0.4076086957 se=0.1317091984
 
-[2026.10.31-03.19.42:642][ 80]LogTemp: Display: MJ_AI_FORCED actor=1 kind=0 tile=12
-[2026.10.31-03.19.43:293][119]LogTemp: Display: MJ_AI generation=2 revision=60 actor=2 ev-mc-v3 seed=9458253110644035485 simulations=2041 worlds=225 rejected=444 completed=1 cancelled=0 fallback=0 reason=simulation budget exhausted
-0:1 n=225 mean=-1.24 se=0.1273228617
-0:2 n=225 mean=-1.24 se=0.1265412913
-0:3 n=16 mean=-4 se=0
-0:5 n=225 mean=-1.24 se=0.1406504166
-0:6 n=225 mean=-1.142222222 se=0.1191445108
-0:10 n=225 mean=-1.408888889 se=0.07616583596
-0:11 n=225 mean=-1.466666667 se=0.06606874726
-0:14 n=225 mean=-1.413333333 se=0.07618898808
-0:16 n=225 mean=-1.44 se=0.07338742594
-0:19 n=225 mean=-1.28 se=0.09186774483
+[2026.10.31-05.49.00:034][921]LogTemp: Display: MJ_LESSON actor=1 revision=47 kind=1
+[2026.10.31-05.49.00:886][972]LogTemp: Display: MJ_LESSON actor=1 revision=53 kind=0
+[2026.10.31-05.49.00:886][972]LogTemp: Display: MJ_AI_FORCED actor=1 kind=0 tile=1
+[2026.10.31-05.49.01:533][ 11]LogTemp: Display: MJ_AI generation=2 revision=53 actor=2 ev-mc-v3 seed=744598754535836949 simulations=2048 worlds=283 rejected=0 completed=1 cancelled=0 fallback=0 reason=simulation budget exhausted
+0:2 n=283 mean=-0.4876325088 se=0.120598936
+0:6 n=240 mean=-0.9916666667 se=0.1163112238
+0:7 n=240 mean=-1.058333333 se=0.1119734955
+0:8 n=282 mean=-0.9290780142 se=0.1087164061
+0:10 n=283 mean=-0.4876325088 se=0.120598936
+0:14 n=272 mean=-0.9044117647 se=0.09473286115
+0:18 n=272 mean=-0.9044117647 se=0.09866118011
+0:19 n=176 mean=-1 se=0.1237928727
 
-[2026.10.31-03.19.44:043][164]LogTemp: Display: MJ_AI_FORCED actor=1 kind=0 tile=13
-[2026.10.31-03.19.44:693][203]LogTemp: Display: MJ_AI generation=2 revision=66 actor=2 ev-mc-v3 seed=1936797951634584681 simulations=2041 worlds=225 rejected=409 completed=1 cancelled=0 fallback=0 reason=simulation budget exhausted
-0:1 n=225 mean=-1.6 se=0.05875696514
-0:2 n=225 mean=-1.537777778 se=0.07739930592
-0:3 n=16 mean=-4 se=0
-0:5 n=225 mean=-1.568888889 se=0.1057083272
-0:10 n=225 mean=-1.675555556 se=0.0733706014
-0:11 n=225 mean=-1.542222222 se=0.07180342556
-0:14 n=225 mean=-1.475555556 se=0.1009985419
-0:16 n=225 mean=-1.657777778 se=0.07800194453
-0:17 n=225 mean=-1.608888889 se=0.1055580618
-0:19 n=225 mean=-1.537777778 se=0.09278847006
-
-[2026.10.31-03.19.45:443][248]LogTemp: Display: MJ_AI generation=2 revision=70 actor=1 ev-mc-v3 seed=15941761404789699632 simulations=128 worlds=64 rejected=486 completed=1 cancelled=0 fallback=0 reason=paired estimates separated
-6:3 n=64 mean=4 se=0
-0:3 n=64 mean=2.09375 se=0.3194417486
-
-[2026.10.31-03.19.46:474][307]LogTemp: Display: MJ_SMOKE_RESULT_PASSED
-[2026.10.31-03.19.46:476][307]LogTemp: Display: MJ_SMOKE_NEXT_PASSED
-[2026.10.31-03.19.46:476][307]LogTemp: Display: MJ_PERF avg_fps=59.22 p95_ms=16.67 samples=2017
-[2026.10.31-03.19.48:456][426]LogTemp: Display: MJ_SMOKE_COMPLETE
-[2026.10.31-03.19.48:456][426]LogWindows: FPlatformMisc::RequestExit(0, <NoCallSiteInfo>)
-[2026.10.31-03.19.48:456][426]LogWindows: FPlatformMisc::RequestExitWithStatus(0, 0, <NoCallSiteInfo>)
-[2026.10.31-03.19.48:456][426]LogCore: Engine exit requested (reason: Win RequestExit)
-[2026.10.31-03.19.48:457][427]LogCore: Engine exit requested (reason: EngineExit() was called; note: exit was already requested)
-[2026.10.31-03.19.48:460][427]LogInit: Display: PreExit Game.
-[2026.10.31-03.19.48:461][427]LogWorld: BeginTearingDown for /Game/Maps/Table
-[2026.10.31-03.19.48:461][427]LogWorld: UWorld::CleanupWorld for Table, bSessionEnded=true, bCleanupResources=true
-[2026.10.31-03.19.48:461][427]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
-[2026.10.31-03.19.48:465][427]LogRuntimeTelemetry: Recording EnginePreExit events
-[2026.10.31-03.19.48:908][427]LogAudio: Display: Beginning Audio Device Manager Shutdown (Module: AudioMixerWasapi)...
-[2026.10.31-03.19.48:908][427]LogAudio: Display: Destroying 1 Remaining Audio Device(s)...
-[2026.10.31-03.19.48:908][427]LogAudio: Display: Audio Device unregistered from world 'Table'.
-[2026.10.31-03.19.48:908][427]LogAudio: Display: Shutting down audio device while 1 references to it are still alive. For more information, compile with INSTRUMENT_AUDIODEVICE_HANDLES.
-[2026.10.31-03.19.48:908][427]LogAudioMixer: Display: FAudioMixerWasapi::StopAudioStream() InstanceID=1, StreamState=4
-[2026.10.31-03.19.48:911][427]LogAudioMixerWasapi: Display: FWasapiServiceWatcher stopped.
-[2026.10.31-03.19.48:915][427]LogAudioMixer: Deinitializing Audio Bus Subsystem for audio device with ID -1
-[2026.10.31-03.19.48:915][427]LogAudio: Display: Audio Device Manager Shutdown
-[2026.10.31-03.19.48:915][427]LogSlate: Request Window 'QuanDaJiaoTi (64-bit Development PCD3D_SM5) ' being destroyed
-[2026.10.31-03.19.48:915][427]LogSlate: Window 'QuanDaJiaoTi (64-bit Development PCD3D_SM5) ' being destroyed
-[2026.10.31-03.19.48:916][427]LogSlate: Slate User Destroyed.  User Index 0, Is Virtual User: 0
-[2026.10.31-03.19.48:918][427]LogExit: Preparing to exit.
-[2026.10.31-03.19.48:918][427]LogMoviePlayer: Shutting down movie player
-[2026.10.31-03.19.48:928][427]LogSlate: Updating window title bar state: overlay mode, drag disabled, window buttons hidden, title bar hidden
-[2026.10.31-03.19.48:935][427]LogDemo: Cleaned up 0 splitscreen connections, owner deletion: enabled
-[2026.10.31-03.19.48:939][427]LogExit: Game engine shut down
-[2026.10.31-03.19.48:984][427]LogExit: Object subsystem successfully closed.
-[2026.10.31-03.19.48:991][427]LogShaderLibrary: Display: Closing logical shader library 'Global' with 1 components
-[2026.10.31-03.19.48:997][427]LogShaderLibrary: Display: Closing logical shader library 'QuanDaJiaoTi' with 1 components
-[2026.10.31-03.19.49:004][427]LogChaosDD: Chaos Debug Draw Shutdown
-[2026.10.31-03.19.49:006][427]LogNFORDenoise: NFORDenoise function shutting down
-[2026.10.31-03.19.49:006][427]RenderDocPlugin: plugin has been unloaded.
-[2026.10.31-03.19.49:007][427]LogPakFile: Destroying PakPlatformFile
-[2026.10.31-03.19.49:107][427]LogD3D12RHI: ~FD3D12DynamicRHI
-[2026.10.31-03.19.49:188][427]LogExit: Exiting.
-[2026.10.31-03.19.49:198][427]Log file closed, 10/31/26 11:19:49
+[2026.10.31-05.49.01:533][ 11]LogTemp: Display: MJ_LESSON actor=2 revision=55 kind=0
+[2026.10.31-05.49.02:283][ 56]LogTemp: Display: MJ_LESSON actor=1 revision=58 kind=0
+[2026.10.31-05.49.02:283][ 56]LogTemp: Display: MJ_AI_FORCED actor=1 kind=0 tile=3
+[2026.10.31-05.49.03:412][121]LogTemp: Display: MJ_SMOKE_RESULT_PASSED
+[2026.10.31-05.49.03:414][121]LogTemp: Display: MJ_SMOKE_NEXT_PASSED
+[2026.10.31-05.49.03:414][121]LogTemp: Display: MJ_PERF avg_fps=59.11 p95_ms=16.67 samples=1832
+[2026.10.31-05.49.05:394][240]LogTemp: Display: MJ_SMOKE_COMPLETE
+[2026.10.31-05.49.05:394][240]LogWindows: FPlatformMisc::RequestExit(0, <NoCallSiteInfo>)
+[2026.10.31-05.49.05:394][240]LogWindows: FPlatformMisc::RequestExitWithStatus(0, 0, <NoCallSiteInfo>)
+[2026.10.31-05.49.05:394][240]LogCore: Engine exit requested (reason: Win RequestExit)
+[2026.10.31-05.49.05:394][241]LogCore: Engine exit requested (reason: EngineExit() was called; note: exit was already requested)
+[2026.10.31-05.49.05:397][241]LogInit: Display: PreExit Game.
+[2026.10.31-05.49.05:398][241]LogWorld: BeginTearingDown for /Game/Maps/Table
+[2026.10.31-05.49.05:399][241]LogWorld: UWorld::CleanupWorld for Table, bSessionEnded=true, bCleanupResources=true
+[2026.10.31-05.49.05:399][241]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.10.31-05.49.05:402][241]LogRuntimeTelemetry: Recording EnginePreExit events
+[2026.10.31-05.49.05:918][241]LogAudio: Display: Beginning Audio Device Manager Shutdown (Module: AudioMixerWasapi)...
+[2026.10.31-05.49.05:918][241]LogAudio: Display: Destroying 1 Remaining Audio Device(s)...
+[2026.10.31-05.49.05:918][241]LogAudio: Display: Audio Device unregistered from world 'Table'.
+[2026.10.31-05.49.05:918][241]LogAudio: Display: Shutting down audio device while 1 references to it are still alive. For more information, compile with INSTRUMENT_AUDIODEVICE_HANDLES.
+[2026.10.31-05.49.05:918][241]LogAudioMixer: Display: FAudioMixerWasapi::StopAudioStream() InstanceID=1, StreamState=4
+[2026.10.31-05.49.05:920][241]LogAudioMixerWasapi: Display: FWasapiServiceWatcher stopped.
+[2026.10.31-05.49.05:924][241]LogAudioMixer: Deinitializing Audio Bus Subsystem for audio device with ID -1
+[2026.10.31-05.49.05:924][241]LogAudio: Display: Audio Device Manager Shutdown
+[2026.10.31-05.49.05:924][241]LogSlate: Request Window 'QuanDaJiaoTi (64-bit Development PCD3D_SM5) ' being destroyed
+[2026.10.31-05.49.05:924][241]LogSlate: Window 'QuanDaJiaoTi (64-bit Development PCD3D_SM5) ' being destroyed
+[2026.10.31-05.49.05:925][241]LogSlate: Slate User Destroyed.  User Index 0, Is Virtual User: 0
+[2026.10.31-05.49.05:928][241]LogExit: Preparing to exit.
+[2026.10.31-05.49.05:928][241]LogMoviePlayer: Shutting down movie player
+[2026.10.31-05.49.05:938][241]LogSlate: Updating window title bar state: overlay mode, drag disabled, window buttons hidden, title bar hidden
+[2026.10.31-05.49.05:945][241]LogDemo: Cleaned up 0 splitscreen connections, owner deletion: enabled
+[2026.10.31-05.49.05:948][241]LogExit: Game engine shut down
+[2026.10.31-05.49.05:999][241]LogExit: Object subsystem successfully closed.
+[2026.10.31-05.49.06:010][241]LogShaderLibrary: Display: Closing logical shader library 'Global' with 1 components
+[2026.10.31-05.49.06:017][241]LogShaderLibrary: Display: Closing logical shader library 'QuanDaJiaoTi' with 1 components
+[2026.10.31-05.49.06:024][241]LogChaosDD: Chaos Debug Draw Shutdown
+[2026.10.31-05.49.06:026][241]LogNFORDenoise: NFORDenoise function shutting down
+[2026.10.31-05.49.06:026][241]RenderDocPlugin: plugin has been unloaded.
+[2026.10.31-05.49.06:027][241]LogPakFile: Destroying PakPlatformFile
+[2026.10.31-05.49.06:140][241]LogD3D12RHI: ~FD3D12DynamicRHI
+[2026.10.31-05.49.06:203][241]LogExit: Exiting.
+[2026.10.31-05.49.06:214][241]Log file closed, 10/31/26 13:49:06

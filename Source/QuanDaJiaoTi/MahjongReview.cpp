@@ -41,6 +41,7 @@ void AMahjongGameMode::ReviewTick(float Dt){
     Receipt->SetBoolField(TEXT("resultOpen"),Playing&&Game.phase==mj::Phase::Finished&&ResultOpen);Receipt->SetBoolField(TEXT("confirmReady"),ConfirmReady);
     Receipt->SetNumberField(TEXT("selectedIndex"),SelectedIndex);Receipt->SetNumberField(TEXT("drawn"),V.own.drawn);
     Receipt->SetBoolField(TEXT("twoClick"),TwoClick);
+    Receipt->SetBoolField(TEXT("teaching"),Teaching);Receipt->SetBoolField(TEXT("lessonPaused"),LessonPaused);Receipt->SetBoolField(TEXT("lessonOpen"),LessonOpen);Receipt->SetNumberField(TEXT("lessonCount"),Lessons.Num());Receipt->SetNumberField(TEXT("lessonIndex"),LessonIndex);
     auto Integers=[](const auto& Values){TArray<TSharedPtr<FJsonValue>> Out;for(auto N:Values)Out.Add(MakeShared<FJsonValueNumber>(N));return Out;};
     Receipt->SetArrayField(TEXT("hand"),Integers(V.own.hand));Receipt->SetArrayField(TEXT("scores"),Integers(Game.scores));
     Receipt->SetArrayField(TEXT("delta"),Integers(Game.delta));Receipt->SetArrayField(TEXT("winners"),Integers(Game.winners));

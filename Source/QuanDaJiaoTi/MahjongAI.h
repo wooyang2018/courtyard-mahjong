@@ -31,6 +31,8 @@ struct HandAnalysis {
 HandAnalysis AnalyseHand(const Observation& view,const Player& hand);
 double ImmediateLoss(const Observation& view,int tile,bool declaringReady=false,bool rob=false);
 Action DecideFast(const Observation& view);
+// Diagnostic: the actual discard-ranking score used by DecideFast, before ready gates.
+double FastDiscardScore(const Observation& view,int tile);
 // These APIs receive no reference to the real Match or its seed.
 bool SampleWorld(const Observation& view,uint64_t seed,Match& result,double* likelihood=nullptr);
 SearchResult DecideSearch(const Observation& view,uint64_t seed,const SearchOptions& options={},const std::atomic<bool>* cancel=nullptr);

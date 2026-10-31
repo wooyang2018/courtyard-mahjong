@@ -90,6 +90,7 @@ static double DiscardValue(const Observation& v,const Player& before,int tile,bo
     value-=ImmediateLoss(v,tile,declaring)*18.0;
     return value;
 }
+double FastDiscardScore(const Observation& v,int tile){return DiscardValue(v,v.own,tile);}
 Action DecideFast(const Observation& v){
     if(v.legal.empty())return {};
     for(auto a:v.legal)if(a.kind==Kind::Hu)return a;
