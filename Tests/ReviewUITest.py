@@ -21,15 +21,24 @@ def capture(name):
     assert path.exists(),path
     shutil.copyfile(path,root/(name+'.png'))
     return s
-s=send('start');rev=s['revision'];assert s['current']==0
-# Seed 42 has two 3-dots in slots 0 and 1; one-bamboo is legal but not in slot 0.
-assert s['hand'].count(2)==2 and any(x['tile']==9 and x['kind']==0 for x in s['legal'])
-s=send('tile:9:0',rev);assert s['selected']==-1 and s['revision']==rev
-s=send('tile:2:0',rev);assert s['selectedIndex']==0 and s['revision']==rev
-s=send('tile:2:1',rev);assert s['selectedIndex']==1 and s['revision']==rev
+s=send('start')
+for _ in range(50):
+    if not s.get('opening',False):break
+    time.sleep(.2);s=send('capture')
+assert not s['opening']
+rev=s['revision'];assert s['current']==0
+hand=list(s['hand']);draw=s['drawn'];hand.remove(draw);hand.sort();hand.append(draw)
+t=next(t for t in hand if hand.count(t)>1);slots=[i for i,x in enumerate(hand) if x==t]
+other=next(x['tile'] for x in s['legal'] if x['kind']==0 and x['tile']!=hand[slots[0]])
+s=send(f'tile:{other}:{slots[0]}',rev);assert s['selected']==-1 and s['revision']==rev
+s=send(f'tile:{t}:{slots[0]}',rev);assert s['selectedIndex']==slots[0] and s['revision']==rev
+s=send(f'tile:{t}:{slots[1]}',rev);assert s['selectedIndex']==slots[1] and s['revision']==rev
 capture('PairSelection')
-s=send('tile:2:1',rev-1,stale=True);assert s['status'].startswith('stale;') and s['revision']==rev
-send('rules',rev);capture('Rules');send('close',rev)
+s=send(f'tile:{t}:{slots[1]}',rev-1,stale=True);assert s['status'].startswith('stale;') and s['revision']==rev
+send('rules',rev);capture('Rules')
+send('rules-kong',rev);capture('KongRules')
+send('rules-pay',rev);capture('PaymentRules')
+send('rules-opening',rev);capture('OpeningRules');send('close',rev)
 send('settings',rev);capture('Settings');send('close',rev)
 send('quit',rev);capture('QuitConfirmation');s=send('close',rev)
 assert s['playing'] and s['revision']==rev

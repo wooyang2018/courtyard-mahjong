@@ -115,7 +115,7 @@ int Shanten(const std::vector<int>& hand,int open) {
     if(cache.size()>=131072)cache.clear();cache.emplace(key,best);return best;
 }
 static void Remove(std::vector<int>& v,int t,int n=1) {for(int i=0;i<n;++i){auto it=std::find(v.begin(),v.end(),t);if(it!=v.end())v.erase(it);}}
-void Match::Start(uint32_t s,int d,bool reset) {
+void Match::Start(uint32_t s,int d,bool reset,int opening) {
     seed=s;dealer=d;nextDealer=d;current=d;source=-1;offered=-1;chain=0;afterKong=false;kongDiscard=false;pendingAdded=false;
     players={};delta={};payments.clear();log.clear();history.clear();winners.clear();winningHands={};wall.clear();
     if(reset)scores={};
@@ -123,9 +123,14 @@ void Match::Start(uint32_t s,int d,bool reset) {
     // Explicit Fisher-Yates and rejection sampling: reproducible across C++ libraries.
     std::mt19937 rng(s);
     for(int i=83;i>0;--i){uint32_t bound=uint32_t(i+1), x,limit=UINT32_MAX-(UINT32_MAX%bound);do{x=rng();}while(x>=limit);std::swap(wall[i],wall[x%bound]);}
-    for(int n=0;n<13;++n)for(int i=0;i<3;++i){players[i].hand.push_back(wall.back());wall.pop_back();}
+    if(opening>=0){
+        opening%=84;std::rotate(wall.begin(),wall.end()-opening,wall.end());
+        for(int batch=0;batch<3;++batch)for(int seat=0;seat<3;++seat)for(int n=0;n<4;++n){players[(d+seat)%3].hand.push_back(wall.back());wall.pop_back();}
+        for(int seat=0;seat<3;++seat){players[(d+seat)%3].hand.push_back(wall.back());wall.pop_back();}
+    }else for(int n=0;n<13;++n)for(int i=0;i<3;++i){players[i].hand.push_back(wall.back());wall.pop_back();}
     for(auto& p:players)std::sort(p.hand.begin(),p.hand.end());
     log.push_back("seed="+std::to_string(seed)+" dealer="+std::to_string(d));
+    if(opening>=0)log.back()+=" opening="+std::to_string(opening);
     phase=Phase::Turn;Draw(d,false);
 }
 void Match::Draw(int actor,bool kong) {

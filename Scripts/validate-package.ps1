@@ -1,4 +1,4 @@
-param([int]$Width=1920,[int]$Height=1080,[switch]$Editor,[switch]$LayoutOnly)
+param([int]$Width=1920,[int]$Height=1080,[switch]$Editor,[switch]$LayoutOnly,[string]$PackageRoot='')
 $ErrorActionPreference = 'Stop'
 $taskProject = Split-Path $PSScriptRoot -Parent
 $taskEvidence = Join-Path $taskProject "Tests/Evidence/${Width}x${Height}"
@@ -10,7 +10,8 @@ if ($Editor) {
     $taskExe = 'D:/Software/UE_5.8/Engine/Binaries/Win64/UnrealEditor.exe'
     $taskArgs = @("$taskProject/QuanDaJiaoTi.uproject",'/Game/Maps/Table','-game') + $taskArgs
 } else {
-    $taskExe = Join-Path $taskProject 'Builds/Windows/QuanDaJiaoTi/Binaries/Win64/QuanDaJiaoTi.exe'
+    if(!$PackageRoot){$PackageRoot=Join-Path $taskProject 'Builds/Windows'}
+    $taskExe = Join-Path $PackageRoot 'QuanDaJiaoTi/Binaries/Win64/QuanDaJiaoTi.exe'
     $taskEditors = Get-CimInstance Win32_Process -Filter "Name='UnrealEditor.exe'" | Where-Object { $_.CommandLine -like '*QuanDaJiaoTi.uproject*' }
     if ($taskEditors) { throw 'Close this project editor before standalone package acceptance.' }
 }

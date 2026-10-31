@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "revision": 1,
+  "wrongTileSlotRejected": true,
+  "identicalTileSlotSelection": true,
+  "staleCommandRejected": true,
+  "rules": true,
+  "settings": true,
+  "quitCancelledWithoutMutation": true
+}

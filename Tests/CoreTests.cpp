@@ -53,7 +53,7 @@ int main(int argc,char** argv){try{
     // Decisions are identical when hidden information changes but Observation does not.
     auto view=original.View(2);auto decision=Decide(view);std::reverse(original.wall.begin(),original.wall.end());std::swap(original.players[0].hand,original.players[1].hand);check(Decide(original.View(2))==decision,"AI hidden-information independence");
     const int games=argc>1?std::stoi(argv[1]):1000;int draws=0,hu=0,kongs=0;auto start=std::chrono::steady_clock::now();
-    for(int n=0;n<games;++n){Match game,copy;game.Start(uint32_t(n+100),n%3,true);copy.Start(uint32_t(n+100),n%3,true);int steps=0;
+    for(int n=0;n<games;++n){Match game,copy;game.Start(uint32_t(n+100),n%3,true,(n%42)*2);copy.Start(uint32_t(n+100),n%3,true,(n%42)*2);int steps=0;
         while(game.phase!=Phase::Finished){std::string error;check(game.Invariant(&error),error.c_str());check(++steps<800,"simulation timeout");bool moved=false;
             for(int a=0;a<3;++a){auto v=game.View(a);if(v.legal.empty())continue;Action action;
                 // Full heuristic AI on a representative batch; broader seeded policy fuzzes state transitions.

@@ -79,7 +79,7 @@ public:
     uint32_t seed=0;
     bool afterKong=false, kongDiscard=false, pendingAdded=false;
     std::string message;
-    void Start(uint32_t newSeed, int newDealer, bool resetScores=false);
+    void Start(uint32_t newSeed, int newDealer, bool resetScores=false, int opening=-1);
     std::vector<Action> Legal(int actor,bool includeReady=true) const;
     bool IsLegal(int actor,Action action) const;
     bool Submit(int actor, Action action);

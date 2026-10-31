@@ -1,0 +1,11 @@
+simulated 0
+simulated 100
+simulated 200
+simulated 300
+simulated 400
+simulated 500
+simulated 600
+simulated 700
+simulated 800
+simulated 900
+PASS checks=134678 games=1000 wins=998 draws=2 kong_actions=402 seconds=69.6782

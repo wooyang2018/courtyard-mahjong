@@ -9,6 +9,9 @@ struct FMahjongSearchJob {
     mj::Observation View;
     mj::SearchResult Result;
     std::atomic<bool> Cancel=false,Done=false;
+    std::atomic<bool> FastReady=false;
+    mj::Action FastAction;
+    double Started=0;
     uint64 Generation=0,Seed=0;
     int Revision=0,Actor=0;
     std::string ReceiptPath;
@@ -119,6 +122,8 @@ void UGameBoardWidget::Dialog(const FString& Title,const FString& Body,const FSt
     else if(Mode=="settings"){
         H->AddChildToHorizontalBox(Button(TEXT("音量 -"),"vol-",120));H->AddChildToHorizontalBox(Button(TEXT("音量 +"),"vol+",120));
         H->AddChildToHorizontalBox(Button(TEXT("切换节奏"),"speed",140));H->AddChildToHorizontalBox(Button(TEXT("出牌确认"),"twoclick",140));H->AddChildToHorizontalBox(Button(TEXT("画质"),"quality",110));H->AddChildToHorizontalBox(Button(TEXT("关闭"),"close",110,52,true));
+    } else if(Mode=="rules"){
+        H->AddChildToHorizontalBox(Button(TEXT("完整桌规"),"rules",160,54));H->AddChildToHorizontalBox(Button(TEXT("杠钱详解"),"rules-kong",160,54));H->AddChildToHorizontalBox(Button(TEXT("亮倒包胡"),"rules-pay",160,54));H->AddChildToHorizontalBox(Button(TEXT("开门发牌"),"rules-opening",160,54));H->AddChildToHorizontalBox(Button(TEXT("关闭"),"close",120,54,true));
     } else if(Mode=="result"){
         H->AddChildToHorizontalBox(Button(TEXT("返回牌桌"),"close",200,54));
         H->AddChildToHorizontalBox(Button(TEXT("继续下一局  →"),"next",250,54,true))->SetPadding(FMargin(20,0,0,0));
@@ -143,7 +148,7 @@ void UGameBoardWidget::Refresh(){
     } else {
         auto& M=G->Game;
         Place(Panel(FLinearColor(.014f,.024f,.029f,.90f),16),-250,30,500,65,{.5f,0});
-        auto* Round=Text(FString::Printf(TEXT("第 %02d 局    ·    余牌 %d    ·    庄家 %s"),G->HandNumber,int(M.wall.size()),*Who(M.dealer)),18,Cream);Round->SetJustification(ETextJustify::Center);Place(Round,-240,48,480,32,{.5f,0});
+        auto* Round=Text(FString::Printf(TEXT("第 %02d 局    ·    余牌 %d    ·    庄家 %s"),G->HandNumber,G->IsOpening()?84-FMath::Clamp(int((G->OpeningAge-3)/.32f),0,10)*4:int(M.wall.size()),*Who(M.dealer)),18,Cream);Round->SetJustification(ETextJustify::Center);Place(Round,-240,48,480,32,{.5f,0});
         for(int a=1;a<3;++a){float x=a==1?44:-290;FVector2D anchor=a==1?FVector2D(0,0):FVector2D(1,0);
             Place(Panel(FLinearColor(.014f,.024f,.029f,.92f),16),x,137,246,84,anchor);
             Place(Text(Who(a),18,Cream),x+16,146,214,29,anchor);
@@ -154,13 +159,14 @@ void UGameBoardWidget::Refresh(){
         Place(Panel(FLinearColor(.014f,.024f,.029f,.94f),18),42,-112,256,84,{0,1});
         Place(Text(FString::Printf(TEXT("你    %+d 分%s"),M.scores[0],M.players[0].ready?TEXT(" · 亮倒"):TEXT("")),20,Gold),60,-90,222,44,{0,1});
         FString Hint=M.phase==mj::Phase::Turn?(M.current==0?(G->TwoClick?TEXT("轮到你 · 单击选牌，再次点击出牌"):TEXT("轮到你 · 单击出牌，Shift+点击选牌可亮倒")):TEXT("对手正在思考…")):TEXT("等待碰、杠、胡响应");
-        const auto legal=M.Legal(0);
+        auto legal=M.Legal(0);if(G->IsOpening())legal.clear();
         if(!G->Notice.IsEmpty())Hint=G->Notice;
         if(M.phase==mj::Phase::Responses&&!legal.empty())Hint=TEXT("有可响应的牌 · 请选择碰、杠、胡或过");
         if(M.phase==mj::Phase::Finished)Hint=TEXT("本局已结束 · 查看结算或继续下一局");
+        if(G->IsOpening())Hint=TEXT("开局中 · 请等待掷骰和发牌完成");
         ThinkingStatus=Text(Hint,17,Muted);ThinkingStatus->SetJustification(ETextJustify::Center);Place(ThinkingStatus,-550,-195,1100,30,{.5f,1});
         auto* Hand=WidgetTree->ConstructWidget<UHorizontalBox>();
-        auto tiles=M.players[0].hand;
+        auto tiles=M.players[0].hand;if(G->IsOpening())tiles.clear();
         // Keep the drawn tile separate. All other tiles are sorted by suit.
         int drawn=M.players[0].drawn;bool HasDrawn=false;if(drawn>=0){auto it=std::find(tiles.begin(),tiles.end(),drawn);if(it!=tiles.end()){tiles.erase(it);HasDrawn=true;}}std::sort(tiles.begin(),tiles.end());if(HasDrawn)tiles.push_back(drawn);
         float total=float(tiles.size())*75+(HasDrawn?16:0);Place(Hand,-total/2,-151,total,108,{0.5f,1});
@@ -194,7 +200,13 @@ void UGameBoardWidget::Refresh(){
             Dialog(M.winners.empty()?TEXT("流局 · 下局再战"):TEXT("这一局，有来有往"),Body,"result");
         }
     }
-    if(G->RulesOpen)Dialog(TEXT("拳打脚踢 · 默认桌规 v1"),TEXT("三人，84张：筒、条、中发白。可碰、杠、胡，不吃牌。\n任意对子作将，支持普通胡、七对。平胡可自摸，点炮至少2倍。\n\n×2：碰碰胡、卡五星、明四归、手抓一、杠开、杠上炮、抢补杠。\n×4：暗四归、七对、清一色、小三元。\n×8：龙七对、大三元。\n牌型相乘、封顶8倍。龙七对不重复计算七对和四归。\n\n亮倒后公开并锁定手牌，可做不改变听口的杠。涉及亮倒者的胡牌支付另乘2，双方亮倒只乘一次。未亮倒者点炮给亮倒者，承担两家胡牌支付。\n\n直杠：点杠者付2分；补杠：另两家各付1分；暗杠：另两家各付2分。连续杠逐次翻倍，杠分不封顶。\n\n支持一炮双响，过胡后至自己下次摸牌解除，仅补杠可抢。荒庄保留杠分、不换庄。胡者坐庄，双响放炮者坐庄。\n最后一张摸完仍可出牌和胡，不再碰杠。\n\n本桌不含买马、漂分和荒庄查叫。"),"rules");
+    if(G->IsOpening()){
+        FString Stage=G->OpeningAge<2?TEXT("掷骰 · 决定开门位置"):G->OpeningAge<3?TEXT("开门 · 从断牌处开始取牌"):TEXT("发牌 · 每次两墩四张，最后各一张，庄家再摸一张");
+        FString Detail=FString::Printf(TEXT("骰子 %d + %d = %d\n以庄家为 1，按座次计数：%s 门前开门\n从该边起端跳过 %d 墩，下一墩开始取牌"),G->DiceA,G->DiceB,G->DiceA+G->DiceB,*Who(G->OpeningSide),G->DiceA+G->DiceB);
+        Place(Panel(Ink,20),-360,-100,720,190,{.5f,.5f});auto* T=Text(Stage,21,Gold);T->SetJustification(ETextJustify::Center);Place(T,-345,-85,690,34,{.5f,.5f});
+        auto* D=Text(Detail,18,Cream);D->SetJustification(ETextJustify::Center);Place(D,-345,-40,690,125,{.5f,.5f});
+    }
+    if(G->RulesOpen){FString Guide;if(!FFileHelper::LoadFileToString(Guide,*(FPaths::ProjectContentDir()/TEXT("Rules/")+G->RulePage+TEXT(".txt"))))Guide=TEXT("桌规文件未能读取，请检查游戏安装是否完整。");Dialog(TEXT("拳打脚踢 · 完整桌规与账单"),Guide,"rules");}
     if(G->Settings){int Quality=GEngine->GetGameUserSettings()->GetOverallScalabilityLevel();Dialog(TEXT("牌桌设置"),FString::Printf(TEXT("音量：%d%%\n\n对手节奏：%s\n\n出牌方式：%s\n\n画质：%s\n\n设置自动保存，游戏完全离线。\n窗口可通过 Alt+Enter 切换全屏。"),FMath::RoundToInt(G->Volume*100),G->Fast?TEXT("快速"):TEXT("从容"),G->TwoClick?TEXT("点击选牌，再次点击确认"):TEXT("单击直接出牌"),Quality<0?TEXT("自定义"):Quality<=1?TEXT("流畅"):TEXT("精致")),"settings");}
     if(G->ConfirmQuit)Dialog(TEXT("结束当前对局？"),TEXT("未完成的牌局不会保存。已结束牌局的操作记录保存在本地 Saved/Records。"),"quit");
     if(G->ConfirmReady)Dialog(TEXT("亮倒确认"),TEXT("打出 ")+S(mj::TileName(G->Selected))+TEXT(" 后亮倒。\n\n手牌将公开并锁定，此后只能摸打或做不改变听口的杠。涉及你的胡牌支付另乘2。"),"ready");
@@ -202,7 +214,8 @@ void UGameBoardWidget::Refresh(){
 void UGameBoardWidget::Command(const FString& C){
     auto* G=GM(this);if(!G)return;G->PlayClick();
     if(C=="start"){G->Start(true);return;}if(C=="next"){G->Start(false);return;}
-    if(C=="rules")G->RulesOpen=true;
+    if(G->IsOpening()&&(C.StartsWith("tile:")||C.StartsWith("act:")||C=="ready"||C=="confirmready"))return;
+    if(C=="rules"||C=="rules-kong"||C=="rules-pay"||C=="rules-opening"){G->RulesOpen=true;G->RulePage=C=="rules-kong"?TEXT("guide-kong"):C=="rules-pay"?TEXT("guide-pay"):C=="rules-opening"?TEXT("guide-opening"):TEXT("guide");}
     else if(C=="settings")G->Settings=true;
     else if(C=="close"){G->RulesOpen=G->Settings=G->ConfirmQuit=G->ConfirmReady=false;if(G->Game.phase==mj::Phase::Finished)G->ResultOpen=false;}
     else if(C=="result"){G->ResultOpen=true;}
@@ -248,7 +261,7 @@ void AMahjongGameMode::BuildScene(){
     auto* Desk=LoadObject<UStaticMesh>(nullptr,TEXT("/Game/Mahjong/Meshes/SalonTable.SalonTable"));if(!Desk)Desk=LoadObject<UStaticMesh>(nullptr,TEXT("/Game/Mahjong/Meshes/Table.Table"));C->SetStaticMesh(Desk);Table->SetActorLocation({0,0,-5});
     if(auto* RoomMesh=LoadObject<UStaticMesh>(nullptr,TEXT("/Game/Mahjong/Meshes/SalonRoom.SalonRoom"))){auto* Room=GetWorld()->SpawnActor<AStaticMeshActor>();Room->GetStaticMeshComponent()->SetMobility(EComponentMobility::Movable);Room->GetStaticMeshComponent()->SetStaticMesh(RoomMesh);Room->SetActorRotation(FRotator(0,180,0));}
     auto* DiceMesh=LoadObject<UStaticMesh>(nullptr,TEXT("/Game/Mahjong/Meshes/Dice.Dice"));
-    for(int i=0;i<2;++i){auto* Dice=GetWorld()->SpawnActor<AStaticMeshActor>();auto* DC=Dice->GetStaticMeshComponent();DC->SetMobility(EComponentMobility::Movable);DC->SetStaticMesh(DiceMesh);Dice->SetActorLocationAndRotation(FVector(28+i*7,22,0),FRotator(i==0?0:90,25+i*35,0));}
+    for(int i=0;i<2;++i){auto* Dice=GetWorld()->SpawnActor<AStaticMeshActor>();auto* DC=Dice->GetStaticMeshComponent();DC->SetMobility(EComponentMobility::Movable);DC->SetStaticMesh(DiceMesh);DiceActors.Add(Dice);Dice->SetActorLocationAndRotation(FVector(28+i*7,22,0),FRotator(i==0?0:90,25+i*35,0));}
     auto* Light=GetWorld()->SpawnActor<ADirectionalLight>(FVector(0,0,180),FRotator(-62,-28,0));Light->GetLightComponent()->SetIntensity(1.8f);Light->GetLightComponent()->SetLightColor(FLinearColor(1,.86f,.66f));
     auto* Fill=GetWorld()->SpawnActor<APointLight>(FVector(-70,-55,135),FRotator::ZeroRotator);Fill->PointLightComponent->SetIntensity(2600);Fill->PointLightComponent->SetAttenuationRadius(520);Fill->PointLightComponent->SetLightColor(FLinearColor(.69f,.83f,1));
     auto* Warm=GetWorld()->SpawnActor<APointLight>(FVector(92,68,65),FRotator::ZeroRotator);Warm->PointLightComponent->SetIntensity(1000);Warm->PointLightComponent->SetAttenuationRadius(230);Warm->PointLightComponent->SetLightColor(FLinearColor(1,.62f,.28f));
@@ -270,8 +283,15 @@ void AMahjongGameMode::RebuildPieces(){
     PieceCursor=0;
     auto HideUnused=[this](){for(int i=PieceCursor;i<Pieces.Num();++i)Pieces[i]->SetActorHiddenInGame(true);};
     if(!Playing){for(int i=0;i<7;++i)Piece(std::array<int,7>{0,3,4,9,12,18,19}[i],FVector(-14-i*6,6-FMath::Abs(i-3)*2,0),FRotator(0,180+(i-3)*-7,0),false,FVector(2.4f));HideUnused();return;}
-    // Only the count is rendered. Wall faces are never exposed by the presentation layer.
-    for(size_t i=0;i<Game.wall.size();++i)Piece(0,FVector(-46+float(i/2)*4.4f,43,float(i%2)*1.9f),FRotator::ZeroRotator,true);
+    // Three walls, 14 two-tile stacks each. The break offset drives both dealing and presentation.
+    int Dealt=IsOpening()?FMath::Clamp(int((OpeningAge-3)/.32f),0,10)*4:40;
+    int Remaining=IsOpening()?84-FMath::Min(40,Dealt):int(Game.wall.size());
+    for(int i=0;i<Remaining;++i){int slot=(OpeningOffset+84-Remaining+i)%84,side=slot/28,col=(slot%28)/2;FVector P=side==0?FVector(28-col*4.4f,-47,0):FVector(side==1?53:-53,-29+col*4.4f,0);P.Z=(1-slot%2)*2.1f;auto* WallTile=Piece(0,P,FRotator(0,side==0?0:90,0),true);if(IsOpening()&&OpeningAge>=2&&slot/2==OpeningOffset/2)WallTile->SetActorLocation(P+FVector(0,0,6));}
+    if(IsOpening()){
+        int Taken=FMath::Min(40,Dealt);for(int n=0;n<Taken;++n){int batch=n/12,seat=(n%12)/4,p=(Game.dealer+seat)%3,index=batch*4+n%4;if(n>=36){p=(Game.dealer+n-36)%3;index=12+(n==39?1:0);}
+            Piece(0,p==0?FVector(28-index*4.4f,-40,0):FVector(p==1?62:-62,-29+index*4.4f,0),FRotator(0,p==0?180:90,0),true);}
+        HideUnused();return;
+    }
     for(int p=0;p<3;++p){
         const auto& P=Game.players[p];
         if(p>0){bool DrawHidden=false;for(size_t i=0;i<P.hand.size();++i){bool hiddenDraw=P.ready&&!DrawHidden&&P.drawn>=0&&P.hand[i]==P.drawn;if(hiddenDraw)DrawHidden=true;bool visible=(P.ready&&!hiddenDraw) || Game.phase==mj::Phase::Finished;float x=p==1?62:-62;float y=-29+float(i)*5.0f;Piece(visible?P.hand[i]:0,FVector(x,y,0),FRotator(0,p==1?90:-90,0),!visible,FVector(1.12f));}}
@@ -294,9 +314,12 @@ void AMahjongGameMode::Start(bool Reset){
     Playing=true;Selected=SelectedIndex=-1;Notice.Empty();RulesOpen=Settings=ConfirmQuit=ConfirmReady=false;ResultOpen=true;
     PreviousMelds={};
     uint32 Seed=uint32(FDateTime::UtcNow().GetTicks());FParse::Value(FCommandLine::Get(),TEXT("MjSeed="),Seed);
-    int Dealer=Reset?int(Seed%3):Game.nextDealer;Game.Start(Seed+uint32(HandNumber)*7919,Dealer,Reset);HandNumber=Reset?1:HandNumber+1;AiClock=0;Refresh();
+    int Dealer=Reset?int(Seed%3):Game.nextDealer;
+    std::mt19937 OpeningRng(Seed^uint32(HandNumber)*7919u);DiceA=int(OpeningRng()%6)+1;DiceB=int(OpeningRng()%6)+1;OpeningSide=(Dealer+DiceA+DiceB-1)%3;OpeningOffset=(OpeningSide*28+(DiceA+DiceB)*2)%84;
+    Game.Start(Seed+uint32(HandNumber)*7919,Dealer,Reset,OpeningOffset);HandNumber=Reset?1:HandNumber+1;AiClock=0;OpeningAge=0;Refresh();
 }
 void AMahjongGameMode::Execute(mj::Action A){
+    if(IsOpening())return;
     if(Game.Submit(0,A)){CancelSearch();Selected=SelectedIndex=-1;Notice.Empty();PlayClick();AiClock=0;Refresh();}
     else{Notice=TEXT("当前不能执行此操作，请选择允许的牌。 ");Board->Refresh();}
 }
@@ -317,6 +340,11 @@ void AMahjongGameMode::EndPlay(const EEndPlayReason::Type Reason){CancelSearch()
 void AMahjongGameMode::Tick(float Dt){
     Super::Tick(Dt);SmokeAge+=Dt;
     ReviewTick(Dt);
+    if(IsOpening()&&!Settings&&!RulesOpen&&!ConfirmQuit){float Before=OpeningAge;OpeningAge+=Dt;
+        for(int i=0;i<DiceActors.Num();++i){int Value=i==0?DiceA:DiceB;FRotator R=Value==1?FRotator::ZeroRotator:Value==6?FRotator(180,0,0):Value==2?FRotator(0,0,90):Value==5?FRotator(0,0,-90):Value==3?FRotator(90,0,0):FRotator(-90,0,0);
+            if(OpeningAge<2)R=FRotator(OpeningAge*720+i*93,OpeningAge*480,OpeningAge*630);
+            DiceActors[i]->SetActorRotation(R);DiceActors[i]->SetActorLocation(FVector(28+i*7,22,OpeningAge<2?FMath::Abs(FMath::Sin(OpeningAge*12))*9:0));}
+        RebuildPieces();if(Board&&int(Before*3)!=int(OpeningAge*3))Board->Refresh();if(OpeningAge>=8)Refresh();}
     for(int i=0;i<PieceCursor;++i)if(Pieces[i])Pieces[i]->SetActorLocation(FMath::VInterpTo(Pieces[i]->GetActorLocation(),PieceTargets[i],Dt,14));
     if(Smoke){
         if(!SmokeAsyncChecked&&SearchJob&&!SearchJob->Done.load(std::memory_order_acquire)){
@@ -361,11 +389,17 @@ void AMahjongGameMode::Tick(float Dt){
         if(SmokeAge>7200){UE_LOG(LogTemp,Error,TEXT("MJ_SMOKE_TIMEOUT"));FPlatformMisc::RequestExit(false);}
     }
     if(!Smoke && SmokeAge<0){if(SmokeAge+Dt>=0){UE_LOG(LogTemp,Display,TEXT("MJ_SMOKE_COMPLETE"));FPlatformMisc::RequestExit(false);}return;}
-    if(!Playing || Game.phase==mj::Phase::Finished || Settings || RulesOpen || ConfirmQuit || ConfirmReady)return;
+    if(!Playing || IsOpening() || Game.phase==mj::Phase::Finished || Settings || RulesOpen || ConfirmQuit || ConfirmReady)return;
     AiClock+=Dt;
     if(SearchJob){
         if(SearchJob->Generation!=MatchGeneration||SearchJob->Revision!=Game.revision){CancelSearch();return;}
-        if(!SearchJob->Done.load(std::memory_order_acquire))return;
+        if(!SearchJob->Done.load(std::memory_order_acquire)){
+            if(FPlatformTime::Seconds()-SearchJob->Started>=1.5){
+                auto Job=SearchJob;Job->Cancel.store(true);SearchJob.reset();SearchRecords.Add(TEXT("realtime deadline: fast policy used"));UE_LOG(LogTemp,Display,TEXT("MJ_AI_DEADLINE revision=%d elapsed=%.3f"),Game.revision,FPlatformTime::Seconds()-Job->Started);
+                auto Action=Job->View.legal.front();if(Job->FastReady.load(std::memory_order_acquire))Action=Job->FastAction;else for(auto A:Job->View.legal)if(A.kind==mj::Kind::Hu){Action=A;break;}
+                if(Game.Submit(Job->Actor,Action)){Notice.Empty();AiClock=0;Refresh();}return;
+            }return;
+        }
         if(AiClock<(Fast?0.12f:AiDelay))return;
         auto Job=SearchJob;SearchJob.reset();
         FString Record=FString::Printf(TEXT("generation=%llu revision=%d actor=%d "),Job->Generation,Job->Revision,Job->Actor)+S(mj::DescribeSearch(Job->Result));SearchRecords.Add(Record);UE_LOG(LogTemp,Display,TEXT("MJ_AI %s"),*Record);
@@ -377,7 +411,7 @@ void AMahjongGameMode::Tick(float Dt){
         // The search implementation and its benchmark remain unchanged.
         if(V.legal.size()==1){if(AiClock<(Fast?.12f:AiDelay))return;auto A=V.legal.front();if(Game.Submit(a,A)){SearchRecords.Add(FString::Printf(TEXT("forced actor=%d kind=%d tile=%d search=not_needed"),a,int(A.kind),A.tile));UE_LOG(LogTemp,Display,TEXT("MJ_AI_FORCED actor=%d kind=%d tile=%d"),a,int(A.kind),A.tile);AiClock=0;Refresh();}return;}
         auto Job=std::make_shared<FMahjongSearchJob>();Job->View=std::move(V);Job->Actor=a;Job->Revision=Game.revision;Job->Generation=MatchGeneration;
-        std::random_device Random;Job->Seed=(uint64(Random())<<32)^uint64(Random());SearchJob=Job;Notice=TEXT("电脑思考中……");Board->Refresh();
+        std::random_device Random;Job->Seed=(uint64(Random())<<32)^uint64(Random());Job->Started=FPlatformTime::Seconds();SearchJob=Job;Notice=TEXT("电脑思考中……");Board->Refresh();
         if(Smoke&&!SmokeAsyncChecked)FScreenshotRequest::RequestScreenshot(TEXT("Thinking.png"),true,false);
         FString ReceiptDir=FPaths::ProjectSavedDir()/TEXT("Records/AI");IFileManager::Get().MakeDirectory(*ReceiptDir,true);
         FString ReceiptPath=FPaths::ConvertRelativePathToFull(ReceiptDir/FString::Printf(TEXT("%llu-%d-%d-%llu.txt"),MatchGeneration,Job->Revision,a,Job->Seed));Job->ReceiptPath=TCHAR_TO_UTF8(*ReceiptPath);
@@ -385,9 +419,11 @@ void AMahjongGameMode::Tick(float Dt){
         for(const auto& Line:Game.log)Replay+=S(Line)+TEXT("\n");Replay+=TEXT("Search receipt:\n");
         FFileHelper::SaveStringToFile(Replay,*ReceiptPath,FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
         Async(EAsyncExecution::ThreadPool,[Job](){
-            try{Job->Result=mj::DecideSearch(Job->View,Job->Seed,{},&Job->Cancel);}
+            Job->FastAction=mj::DecideFast(Job->View);Job->FastReady.store(true,std::memory_order_release);
+            mj::SearchOptions Budget;Budget.minSimulations=128;Budget.maxSimulations=2048;Budget.workers=2;
+            try{Job->Result=mj::DecideSearch(Job->View,Job->Seed,Budget,&Job->Cancel);}
             catch(const std::exception& Error){Job->Result.seed=Job->Seed;Job->Result.action=mj::DecideFast(Job->View);Job->Result.fallback=true;Job->Result.reason=Error.what();}
-            std::ofstream Receipt(std::filesystem::u8path(Job->ReceiptPath),std::ios::app);Receipt<<"generation="<<Job->Generation<<" revision="<<Job->Revision<<" actor="<<Job->Actor<<"\n"<<mj::DescribeSearch(Job->Result);
+            std::ofstream Receipt(std::filesystem::u8path(Job->ReceiptPath),std::ios::app);Receipt<<"budget=128,2048,16,2\ngeneration="<<Job->Generation<<" revision="<<Job->Revision<<" actor="<<Job->Actor<<"\n"<<mj::DescribeSearch(Job->Result);
             Job->Done.store(true,std::memory_order_release);
         });break;
     }

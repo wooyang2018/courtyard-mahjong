@@ -73,6 +73,11 @@ public:
     float AiClock=0,Volume=0.65f,AiDelay=0.65f;
     bool Fast=false,TwoClick=true;
     FString Notice;
+    FString RulePage=TEXT("guide");
+    float OpeningAge=20;
+    int DiceA=1,DiceB=1,OpeningSide=0,OpeningOffset=0;
+    bool IsOpening()const{return Playing&&OpeningAge<8;}
+    UPROPERTY() TArray<TObjectPtr<AActor>> DiceActors;
     void Start(bool Reset);
     void Refresh();
     void RebuildPieces();

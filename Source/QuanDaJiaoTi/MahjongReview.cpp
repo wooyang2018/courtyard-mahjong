@@ -35,6 +35,7 @@ void AMahjongGameMode::ReviewTick(float Dt){
     Receipt->SetNumberField(TEXT("commandId"),ReviewCommand);Receipt->SetStringField(TEXT("status"),Status);
     Receipt->SetNumberField(TEXT("revision"),Game.revision);Receipt->SetNumberField(TEXT("phase"),int(Game.phase));
     Receipt->SetBoolField(TEXT("playing"),Playing);Receipt->SetBoolField(TEXT("thinking"),IsThinking());
+    Receipt->SetBoolField(TEXT("opening"),IsOpening());Receipt->SetNumberField(TEXT("openingAge"),OpeningAge);Receipt->SetNumberField(TEXT("diceA"),DiceA);Receipt->SetNumberField(TEXT("diceB"),DiceB);Receipt->SetNumberField(TEXT("openingOffset"),OpeningOffset);
     Receipt->SetNumberField(TEXT("current"),Game.current);Receipt->SetNumberField(TEXT("wall"),V.wallRemaining);
     Receipt->SetNumberField(TEXT("selected"),Selected);Receipt->SetNumberField(TEXT("handNumber"),HandNumber);
     Receipt->SetBoolField(TEXT("resultOpen"),Playing&&Game.phase==mj::Phase::Finished&&ResultOpen);Receipt->SetBoolField(TEXT("confirmReady"),ConfirmReady);
