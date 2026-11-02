@@ -23,6 +23,7 @@ for _ in range(80):
     if s['lessonPaused']:break
 assert s['lessonPaused'] and s['lessonOpen'] and s['lessonCount']>0
 s=capture('DecisionLesson');rev=s['revision'];count=s['lessonCount']
+send('lesson-scroll-end');capture('LessonFormula')
 time.sleep(1);s=send('capture');assert s['revision']==rev and s['lessonCount']==count
 send('lesson-prev');send('lesson-next');s=send('capture');assert s['revision']==rev
 send('lesson-resume')

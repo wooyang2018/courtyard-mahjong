@@ -1,4 +1,6 @@
 #include "MahjongGame.h"
+#include "Blueprint/WidgetTree.h"
+#include "Components/ScrollBox.h"
 #include "Misc/CommandLine.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
@@ -25,6 +27,11 @@ void AMahjongGameMode::ReviewTick(float Dt){
                 if(Command==TEXT("capture"))Status=TEXT("captured");
                 else if(Command==TEXT("exit")){CancelSearch();UE_LOG(LogTemp,Display,TEXT("MJ_REVIEW_EXIT"));FPlatformMisc::RequestExit(false);return;}
                 else if(Request->GetIntegerField(TEXT("revision"))!=Game.revision)Status=TEXT("stale; command not applied");
+                else if(Command==TEXT("lesson-scroll-end")&&LessonOpen){
+                    TArray<UWidget*> Widgets;Board->WidgetTree->GetAllWidgets(Widgets);
+                    for(auto* Widget:Widgets)if(auto* Scroll=Cast<UScrollBox>(Widget))Scroll->ScrollToEnd();
+                    Status=TEXT("lesson scrolled to end");
+                }
                 else{int Before=Game.revision;Board->Command(Command);Status=FString::Printf(TEXT("command=%s before=%d after=%d"),*Command,Before,Game.revision);UE_LOG(LogTemp,Display,TEXT("MJ_REVIEW %s"),*Status);}
             }
         }

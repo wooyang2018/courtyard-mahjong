@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-02",
+  "cause": "U+2212 mathematical minus missing in UI font",
+  "fix": "ASCII math operators and Chinese summation descriptions",
+  "package": "Builds/Teaching-Font-20261102/Windows",
+  "resolutions": {
+    "720": {
+      "passed": true,
+      "pausedRevision": 5,
+      "firstCount": 1,
+      "continuedRevision": 7,
+      "history": true,
+      "teachingDisabledWithoutPause": true
+    },
+    "1080": {
+      "passed": true,
+      "pausedRevision": 5,
+      "firstCount": 1,
+      "continuedRevision": 6,
+      "history": true,
+      "teachingDisabledWithoutPause": true
+    },
+    "1440": {
+      "passed": true,
+      "pausedRevision": 5,
+      "firstCount": 1,
+      "continuedRevision": 7,
+      "history": true,
+      "teachingDisabledWithoutPause": true
+    }
+  },
+  "sha256": {
+    "Source\\QuanDaJiaoTi\\MahjongTeaching.cpp": "b0a29c5009d91d95d558f29b26c2a977ecc0db486a43a0e4d0032c4149068cd0",
+    "Builds\\Teaching-Font-20261102\\Windows\\QuanDaJiaoTi\\Binaries\\Win64\\QuanDaJiaoTi.exe": "81afc6da00f43a0afdff392e691b6a23877f1403d46861164923fa45446da7d9"
+  }
+}

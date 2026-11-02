@@ -5,8 +5,8 @@ UE 5.8.1 三人地方麻将：Windows 离线单机，你与竹影、松风两名
 
 ## 运行
 
-双击根目录 `开始游戏.cmd`，或运行 `Builds/Teaching-20261031/Windows/QuanDaJiaoTi.exe`。
-**拷贝给另一台电脑时带上整个 `Builds/Teaching-20261031/Windows` 文件夹，不要只复制 exe。**
+双击根目录 `开始游戏.cmd`，或运行 `Builds/Teaching-Font-20261102/Windows/QuanDaJiaoTi.exe`。
+**拷贝给另一台电脑时带上整个 `Builds/Teaching-Font-20261102/Windows` 文件夹，不要只复制 exe。**
 不需要 UE 编辑器、Blender、账号或联网。缺少 VC++ 运行库时，可运行包内
 `Prerequisites/VC_redist.x64.exe`。它来自本机 Visual Studio 的官方可再发行组件，
 只随包提供，不会被游戏自动安装。
