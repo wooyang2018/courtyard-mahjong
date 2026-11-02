@@ -1,6 +1,6 @@
 // Drive an isolated headless Edge via CDP; never attach to the user's browser.
 import {spawn} from 'node:child_process';
-import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {mkdir,readFile,writeFile,copyFile} from 'node:fs/promises';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
@@ -20,9 +20,14 @@ try{
  const call=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});ws.send(JSON.stringify({id:n,method,params}))});
  const run=async expression=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});assert(!r.exceptionDetails,JSON.stringify(r.exceptionDetails));return r.result.value};
  await call('Page.enable');await call('Emulation.setDeviceMetricsOverride',{width:1280,height:1150,deviceScaleFactor:1,mobile:false});
- await call('Page.navigate',{url:pathToFileURL(path.join(root,'docs/胡牌识别练习.html')).href});
+ // Only copy the HTML: no SourceArt directory exists beside this isolated file.
+ const standalone=path.join(profile,'training.html');
+ await copyFile(path.join(root,'docs/胡牌识别练习.html'),standalone);
+ await call('Page.navigate',{url:pathToFileURL(standalone).href});
  for(let i=0;i<100;i++){try{if(await run('typeof bank!=="undefined"&&bank.length===72'))break}catch{}await new Promise(r=>setTimeout(r,100))}
  assert.equal(await run('bank.length'),72);
+ assert.equal(await run("faces.length===21&&faces.every(src=>src.startsWith('data:image/png;base64,'))"),true);
+ assert.equal(await run("Promise.all(faces.map(src=>new Promise(resolve=>{const img=new Image();img.onload=()=>resolve(img.naturalWidth>0);img.onerror=()=>resolve(false);img.src=src}))).then(results=>results.every(Boolean))"),true);
  await run("$('mode').value='all';reset();");
  for(let i=0;i<72;i++){
   assert.equal(await run(`queue[index].id`),i+1);
@@ -45,7 +50,7 @@ try{
  // Small screen: all controls remain within the horizontal viewport.
  await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
  assert.equal(await run('document.documentElement.scrollWidth<=window.innerWidth'),true);
- await writeFile(path.join(out,'ui-result.json'),JSON.stringify({passed:true,answered:72,wrongRetry:true,shuffleUnique:true,originalTileImages:true,mobileNoHorizontalOverflow:true},null,2));
+ await writeFile(path.join(out,'ui-result.json'),JSON.stringify({passed:true,answered:72,wrongRetry:true,shuffleUnique:true,originalTileImages:true,mobileNoHorizontalOverflow:true,standaloneHtml:true,embeddedFacesLoaded:21},null,2));
  console.log('PASS 72 real browser answers, wrong retry, shuffle, tile images and mobile layout');
  await call('Browser.close');
 }finally{ws?.close();if(edge.exitCode===null)edge.kill()}

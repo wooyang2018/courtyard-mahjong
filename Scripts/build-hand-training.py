@@ -2,6 +2,7 @@
 from collections import Counter
 from pathlib import Path
 import argparse
+import base64
 import json
 import random
 
@@ -235,7 +236,8 @@ def main():
     args=argparse.ArgumentParser();args.add_argument('--check',action='store_true');opts=args.parse_args()
     bank=make_bank();files=outputs(bank)
     template=(ROOT/'Scripts/hand-training.html').read_text(encoding='utf-8')
-    files['docs/胡牌识别练习.html']=template.replace('/*QUESTION_BANK*/',json.dumps(bank,ensure_ascii=False))
+    faces=['data:image/png;base64,'+base64.b64encode((ROOT/f'SourceArt/Faces/Face{t:02d}.png').read_bytes()).decode('ascii') for t in range(21)]
+    files['docs/胡牌识别练习.html']=template.replace('/*QUESTION_BANK*/',json.dumps(bank,ensure_ascii=False)).replace('/*TILE_IMAGES*/',json.dumps(faces))
     for file,content in files.items():
         path=ROOT/file
         if opts.check:
