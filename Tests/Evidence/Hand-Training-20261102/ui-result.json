@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "answered": 72,
+  "wrongRetry": true,
+  "shuffleUnique": true,
+  "originalTileImages": true,
+  "mobileNoHorizontalOverflow": true
+}

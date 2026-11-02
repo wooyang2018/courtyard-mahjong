@@ -7,6 +7,8 @@
 | `Scripts/test-core.cmd 1000 full` | 桌规、账单、合法操作、牌张守恒和 1,000 局完整规则回归 |
 | `Scripts/test-ai.cmd 1000` | 公平观察、采样、搜索、取消和快速策略推进 |
 | `Scripts/test-teaching.cmd` | 教学数字、公式显示、信息隔离 |
+| `Scripts/test-hand-training.cmd` | 72 题、所有听口与拆分的 C++ 规则交叉校验，以及基础小结构 |
+| `node Tests/HandTrainingUITest.mjs` | 独立无头 Edge 中完成 72 题，检查重练、随机、牌面和窄屏布局 |
 | `python Tests/ReportTests.py` | 对战统计及按种子分组的置信区间 |
 | `Scripts/validate-package.ps1` | 当前独立包完整对局、结算、续局和异步任务取消 |
 | `Tests/ReviewUITest.py` | 实际 UMG 选牌、过期操作、弹窗 |
