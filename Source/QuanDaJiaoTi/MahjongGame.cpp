@@ -271,12 +271,22 @@ void AMahjongGameMode::BeginPlay(){
     Board=CreateWidget<UGameBoardWidget>(PC,WidgetClass);Board->AddToViewport();Refresh();
     GEngine->Exec(GetWorld(),TEXT("t.MaxFPS 60"));
 }
+// The exported die pivot is on its original bottom face, not at its centre.
+// Anchor the rotated/scaled bounds to the felt so every orientation stays above it.
+static void PlaceDie(AActor* Actor,int Index,const FRotator& Rotation,float Lift=0){
+    auto* Die=CastChecked<AStaticMeshActor>(Actor);
+    UStaticMesh* Mesh=Die->GetStaticMeshComponent()->GetStaticMesh();if(!Mesh)return;
+    const FBox Bounds=Mesh->GetBoundingBox().TransformBy(FTransform(Rotation,FVector::ZeroVector,Die->GetActorScale3D()));
+    const FVector Centre=Bounds.GetCenter();
+    constexpr float FeltZ=-.3f,ContactClearance=.03f;
+    Die->SetActorLocationAndRotation(FVector(28+Index*7-Centre.X,22-Centre.Y,FeltZ+ContactClearance-Bounds.Min.Z+Lift),Rotation);
+}
 void AMahjongGameMode::BuildScene(){
     auto* Table=GetWorld()->SpawnActor<AStaticMeshActor>();auto* C=Table->GetStaticMeshComponent();C->SetMobility(EComponentMobility::Movable);
     auto* Desk=LoadObject<UStaticMesh>(nullptr,TEXT("/Game/Mahjong/Meshes/SalonTable.SalonTable"));if(!Desk)Desk=LoadObject<UStaticMesh>(nullptr,TEXT("/Game/Mahjong/Meshes/Table.Table"));C->SetStaticMesh(Desk);Table->SetActorLocation({0,0,-5});
     if(auto* RoomMesh=LoadObject<UStaticMesh>(nullptr,TEXT("/Game/Mahjong/Meshes/SalonRoom.SalonRoom"))){auto* Room=GetWorld()->SpawnActor<AStaticMeshActor>();Room->GetStaticMeshComponent()->SetMobility(EComponentMobility::Movable);Room->GetStaticMeshComponent()->SetStaticMesh(RoomMesh);Room->SetActorRotation(FRotator(0,180,0));}
     auto* DiceMesh=LoadObject<UStaticMesh>(nullptr,TEXT("/Game/Mahjong/Meshes/Dice.Dice"));
-    for(int i=0;i<2;++i){auto* Dice=GetWorld()->SpawnActor<AStaticMeshActor>();auto* DC=Dice->GetStaticMeshComponent();DC->SetMobility(EComponentMobility::Movable);DC->SetStaticMesh(DiceMesh);Dice->SetActorScale3D(FVector(1.6f));DiceActors.Add(Dice);Dice->SetActorLocationAndRotation(FVector(28+i*7,22,0),FRotator(i==0?0:90,25+i*35,0));}
+    for(int i=0;i<2;++i){auto* Dice=GetWorld()->SpawnActor<AStaticMeshActor>();auto* DC=Dice->GetStaticMeshComponent();DC->SetMobility(EComponentMobility::Movable);DC->SetStaticMesh(DiceMesh);Dice->SetActorScale3D(FVector(1.6f));DiceActors.Add(Dice);PlaceDie(Dice,i,FRotator(i==0?0:90,25+i*35,0));}
     auto* Light=GetWorld()->SpawnActor<ADirectionalLight>(FVector(0,0,180),FRotator(-62,-28,0));Light->GetLightComponent()->SetIntensity(1.8f);Light->GetLightComponent()->SetLightColor(FLinearColor(1,.86f,.66f));
     auto* Fill=GetWorld()->SpawnActor<APointLight>(FVector(-70,-55,135),FRotator::ZeroRotator);Fill->PointLightComponent->SetIntensity(2600);Fill->PointLightComponent->SetAttenuationRadius(520);Fill->PointLightComponent->SetLightColor(FLinearColor(.69f,.83f,1));
     auto* Warm=GetWorld()->SpawnActor<APointLight>(FVector(92,68,65),FRotator::ZeroRotator);Warm->PointLightComponent->SetIntensity(1000);Warm->PointLightComponent->SetAttenuationRadius(230);Warm->PointLightComponent->SetLightColor(FLinearColor(1,.62f,.28f));
@@ -358,7 +368,7 @@ void AMahjongGameMode::Tick(float Dt){
     if(IsOpening()&&!Settings&&!RulesOpen&&!ConfirmQuit&&!LessonOpen){float Before=OpeningAge;OpeningAge+=Dt;
         for(int i=0;i<DiceActors.Num();++i){int Value=i==0?DiceA:DiceB;FRotator R=Value==1?FRotator::ZeroRotator:Value==6?FRotator(180,0,0):Value==2?FRotator(0,0,90):Value==5?FRotator(0,0,-90):Value==3?FRotator(90,0,0):FRotator(-90,0,0);
             if(OpeningAge<2)R=FRotator(OpeningAge*720+i*93,OpeningAge*480,OpeningAge*630);
-            DiceActors[i]->SetActorRotation(R);DiceActors[i]->SetActorLocation(FVector(28+i*7,22,OpeningAge<2?FMath::Abs(FMath::Sin(OpeningAge*12))*9:0));}
+            PlaceDie(DiceActors[i],i,R,OpeningAge<2?FMath::Abs(FMath::Sin(OpeningAge*12))*9:0);}
         RebuildPieces();if(Board&&int(Before*3)!=int(OpeningAge*3))Board->Refresh();if(OpeningAge>=8)Refresh();}
     for(int i=0;i<PieceCursor;++i)if(Pieces[i])Pieces[i]->SetActorLocation(FMath::VInterpTo(Pieces[i]->GetActorLocation(),PieceTargets[i],Dt,14));
     if(Smoke){

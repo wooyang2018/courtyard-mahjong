@@ -1,6 +1,8 @@
 #include "MahjongGame.h"
 #include "Blueprint/WidgetTree.h"
 #include "Components/ScrollBox.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMeshActor.h"
 #include "Misc/CommandLine.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
@@ -45,6 +47,9 @@ void AMahjongGameMode::ReviewTick(float Dt){
     Receipt->SetBoolField(TEXT("opening"),IsOpening());Receipt->SetNumberField(TEXT("openingAge"),OpeningAge);Receipt->SetNumberField(TEXT("diceA"),DiceA);Receipt->SetNumberField(TEXT("diceB"),DiceB);Receipt->SetNumberField(TEXT("openingOffset"),OpeningOffset);
     Receipt->SetNumberField(TEXT("current"),Game.current);Receipt->SetNumberField(TEXT("wall"),V.wallRemaining);
     Receipt->SetNumberField(TEXT("selected"),Selected);Receipt->SetNumberField(TEXT("handNumber"),HandNumber);
+    TArray<TSharedPtr<FJsonValue>> DiceBottoms;
+    for(AActor* Die:DiceActors){auto* Mesh=CastChecked<AStaticMeshActor>(Die)->GetStaticMeshComponent();DiceBottoms.Add(MakeShared<FJsonValueNumber>(Mesh->Bounds.GetBox().Min.Z));}
+    Receipt->SetArrayField(TEXT("diceBottoms"),DiceBottoms);Receipt->SetNumberField(TEXT("feltZ"),-.3);
     Receipt->SetBoolField(TEXT("resultOpen"),Playing&&Game.phase==mj::Phase::Finished&&ResultOpen);Receipt->SetBoolField(TEXT("confirmReady"),ConfirmReady);
     Receipt->SetNumberField(TEXT("selectedIndex"),SelectedIndex);Receipt->SetNumberField(TEXT("drawn"),V.own.drawn);
     Receipt->SetBoolField(TEXT("twoClick"),TwoClick);
