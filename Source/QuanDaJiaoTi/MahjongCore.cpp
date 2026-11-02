@@ -279,7 +279,6 @@ Action DecideLegacy(const Observation& v) {
     }
     return result;
 }
-Action Decide(const Observation& v){return DecideLegacy(v);}
 bool Match::Invariant(std::string* error) const {
     auto fail=[&](const std::string& why){if(error)*error=why;return false;};Counts c{};
     for(int t:wall){if(t<0 || t>=21)return fail("invalid wall tile");++c[t];}

@@ -10,3 +10,11 @@ Tests/bin/
 *.blend1
 /Build/**/FileOpenOrder/
 **/runtime-backup-*.log
+**/__pycache__/
+Tests/Evidence/**/*.log
+Tests/Evidence/**/command.json
+Tests/Evidence/**/state.json
+Tests/Evidence/**/command.tmp
+Tests/Evidence/**/step-*.png
+Tests/Evidence/*.csv
+Tests/Evidence/*.searches

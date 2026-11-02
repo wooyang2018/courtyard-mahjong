@@ -550,6 +550,7 @@ A：`7+10.8=17.8`。B：`−80+11.2=−68.8`。C：`8.4+14.4−144=−121.2`。A
 | [MahjongAI.h](../Source/QuanDaJiaoTi/MahjongAI.h) | 搜索参数、候选统计及取消接口 |
 | [MahjongAI.cpp](../Source/QuanDaJiaoTi/MahjongAI.cpp) | `VisibleCounts` → `AnalyseHand` → `DiscardValue` / `DecideFast` → `SampleWorld` → `TerminalRollout` → `DecideSearch` |
 | [MahjongGame.cpp](../Source/QuanDaJiaoTi/MahjongGame.cpp) | 实际实时预算、后台执行、取消和版本校验；别只看库默认值 |
+| [MahjongWidget.cpp](../Source/QuanDaJiaoTi/MahjongWidget.cpp) | 2026-11-02 整理后，界面布局、教学弹窗和输入命令从 Game 文件移至此处 |
 | [MahjongTeaching.cpp](../Source/QuanDaJiaoTi/MahjongTeaching.cpp) | `ExplainDecision` 怎样把当时计算变成教学文字 |
 | [教学测试](../Tests/TeachingTests.cpp) | 隐藏状态不改变解释、无采样标注、未来普通摸牌不继承杠开 |
 | [AI 测试](../Tests/AITests.cpp) | 信息隔离、采样、搜索与取消相关检查 |

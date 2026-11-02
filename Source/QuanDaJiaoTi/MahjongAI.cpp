@@ -117,8 +117,9 @@ Action DecideFast(const Observation& v){
 static double WorldLikelihood(const Observation& v,const std::array<Player,3>& p){
     double weight=1;
     for(int a=0;a<3;++a)if(a!=v.self&&!v.ready[a]){
+        const auto c=Count(p[a].hand);
         int ownDiscards=0, recentCompatible=0;
-        for(const auto& e:v.history)if(e.actor==a && (e.kind==EventKind::Discard||e.kind==EventKind::Ready)){++ownDiscards;auto c=Count(p[a].hand);if(e.tile>=0){if(c[e.tile])++recentCompatible;if(e.tile<18){if(e.tile%9>0&&c[e.tile-1])++recentCompatible;if(e.tile%9<8&&c[e.tile+1])++recentCompatible;}}}
+        for(const auto& e:v.history)if(e.actor==a && (e.kind==EventKind::Discard||e.kind==EventKind::Ready)){++ownDiscards;if(e.tile>=0){if(c[e.tile])++recentCompatible;if(e.tile<18){if(e.tile%9>0&&c[e.tile-1])++recentCompatible;if(e.tile%9<8&&c[e.tile+1])++recentCompatible;}}}
         int s=Shanten(p[a].hand,int(p[a].melds.size()));double expected=std::max(0.0,3.0-ownDiscards*.32-p[a].melds.size()*.35);
         // A robust, deliberately soft behaviour model, not an exact posterior. Uniform
         // support remains for unusual human play; no observed discard is declared impossible.

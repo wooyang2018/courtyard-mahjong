@@ -51,13 +51,13 @@ int main(int argc,char** argv){try{
     Match original,replay;original.Start(42,2,true);replay.Start(42,2,true);for(int i=0;i<3;++i)check(original.players[i].hand==replay.players[i].hand,"deterministic deal");check(original.wall==replay.wall,"deterministic wall");
     auto oldLog=original.log;check(!original.Submit(0,{Kind::Discard,20}) && original.log==oldLog,"illegal action does not mutate");
     // Decisions are identical when hidden information changes but Observation does not.
-    auto view=original.View(2);auto decision=Decide(view);std::reverse(original.wall.begin(),original.wall.end());std::swap(original.players[0].hand,original.players[1].hand);check(Decide(original.View(2))==decision,"AI hidden-information independence");
+    auto view=original.View(2);auto decision=DecideLegacy(view);std::reverse(original.wall.begin(),original.wall.end());std::swap(original.players[0].hand,original.players[1].hand);check(DecideLegacy(original.View(2))==decision,"AI hidden-information independence");
     const int games=argc>1?std::stoi(argv[1]):1000;int draws=0,hu=0,kongs=0;auto start=std::chrono::steady_clock::now();
     for(int n=0;n<games;++n){Match game,copy;game.Start(uint32_t(n+100),n%3,true,(n%42)*2);copy.Start(uint32_t(n+100),n%3,true,(n%42)*2);int steps=0;
         while(game.phase!=Phase::Finished){std::string error;check(game.Invariant(&error),error.c_str());check(++steps<800,"simulation timeout");bool moved=false;
             for(int a=0;a<3;++a){auto v=game.View(a);if(v.legal.empty())continue;Action action;
                 // Full heuristic AI on a representative batch; broader seeded policy fuzzes state transitions.
-                if(n<12 || argc>2)action=Decide(v);
+                if(n<12 || argc>2)action=DecideLegacy(v);
                 else {action=v.legal[(n+steps*7)%v.legal.size()];for(auto x:v.legal)if(x.kind==Kind::Hu){action=x;break;}}
                 if(action.kind==Kind::KongAdded||action.kind==Kind::KongClosed||action.kind==Kind::KongOpen)++kongs;
                 check(game.Submit(a,action),"legal action accepted");check(copy.Submit(a,action),"replay legal action");check(game.wall==copy.wall && game.scores==copy.scores && game.phase==copy.phase && game.log==copy.log,"deterministic action replay");moved=true;break;

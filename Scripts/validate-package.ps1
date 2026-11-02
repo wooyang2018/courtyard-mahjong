@@ -10,7 +10,7 @@ if ($Editor) {
     $taskExe = 'D:/Software/UE_5.8/Engine/Binaries/Win64/UnrealEditor.exe'
     $taskArgs = @("$taskProject/QuanDaJiaoTi.uproject",'/Game/Maps/Table','-game') + $taskArgs
 } else {
-    if(!$PackageRoot){$PackageRoot=Join-Path $taskProject 'Builds/Windows'}
+    if(!$PackageRoot){$PackageRoot=Join-Path $taskProject 'Builds/Current/Windows'}
     $taskExe = Join-Path $PackageRoot 'QuanDaJiaoTi/Binaries/Win64/QuanDaJiaoTi.exe'
     $taskEditors = Get-CimInstance Win32_Process -Filter "Name='UnrealEditor.exe'" | Where-Object { $_.CommandLine -like '*QuanDaJiaoTi.uproject*' }
     if ($taskEditors) { throw 'Close this project editor before standalone package acceptance.' }

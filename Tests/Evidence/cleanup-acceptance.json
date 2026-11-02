@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-02",
+  "cleanup": {
+    "targets": 1496,
+    "reclaimedGB": 4.45,
+    "retainedRunningBuild": "Builds/Dice-Contact-20261102"
+  },
+  "package": "Builds/Current/Windows",
+  "core": {
+    "games": 1000,
+    "checks": 134678,
+    "wins": 998,
+    "draws": 2,
+    "kongActions": 402
+  },
+  "ai": {
+    "games": 1000,
+    "checks": 273803
+  },
+  "teachingUnit": true,
+  "reportUnit": true,
+  "ui": {
+    "passed": true,
+    "pausedRevision": 5,
+    "firstCount": 1,
+    "continuedRevision": 7,
+    "history": true,
+    "teachingDisabledWithoutPause": true
+  },
+  "standalone": {
+    "width": 1920,
+    "height": 1080,
+    "cancelledSearch": true,
+    "staleSearchDiscarded": true,
+    "observedUdpEndpoints": 0,
+    "fullMatch": true,
+    "networkTest": "Sampled process TCP connections; system network adapter was not disabled.",
+    "nextHand": true,
+    "performance": "[2026.11.02-05.13.11:805][415]LogTemp: Display: MJ_PERF avg_fps=59.19 p95_ms=16.67 samples=2130\r",
+    "resultDismissedAndReopened": true,
+    "executable": "D:\\Workspace\\QuanDaJiaoTi\\Builds\\Current\\Windows\\QuanDaJiaoTi\\Binaries\\Win64\\QuanDaJiaoTi.exe",
+    "standalone": true,
+    "observedExternalTcpConnections": 0,
+    "completed": true
+  },
+  "sourceSha256": {
+    "Source\\QuanDaJiaoTi\\MahjongAI.cpp": "510925666040dd5ba727526a3eaf827bac7e7087b475edd14fff5babe1e31ad4",
+    "Source\\QuanDaJiaoTi\\MahjongCore.cpp": "eaf44cd796c9ad95787f43f465fadbf0166156dc084154169cd40b42161e02b5",
+    "Source\\QuanDaJiaoTi\\MahjongGame.cpp": "f16296fed81074824bfc3855a6fce01552d9112118769c8339b1d7086512b8e2",
+    "Source\\QuanDaJiaoTi\\MahjongReview.cpp": "d14362de6dc22e96262737871246186e0b86811619110cb425c1a7c4479242f0",
+    "Source\\QuanDaJiaoTi\\MahjongTeaching.cpp": "b0a29c5009d91d95d558f29b26c2a977ecc0db486a43a0e4d0032c4149068cd0",
+    "Source\\QuanDaJiaoTi\\MahjongWidget.cpp": "aa35d28c47960e028fd191d16c992602624874339e9b0f7aad0e4933d0a8aa4f",
+    "Source\\QuanDaJiaoTi\\QuanDaJiaoTi.cpp": "4fdeaefa9d90d4aac910af0e63d676420f6dea9ce3c96d3b42e1b75522958174"
+  }
+}

@@ -12,7 +12,6 @@ class UCanvasPanel;
 class UTextBlock;
 class UPanelWidget;
 class UStaticMeshComponent;
-class UMaterialInterface;
 class UTexture2D;
 class USoundBase;
 class UStaticMesh;
@@ -61,7 +60,6 @@ public:
     mj::Match Game;
     UPROPERTY() TObjectPtr<UGameBoardWidget> Board;
     UPROPERTY() TArray<TObjectPtr<AActor>> Pieces;
-    UPROPERTY() TArray<TObjectPtr<UMaterialInterface>> Materials;
     UPROPERTY() TArray<TObjectPtr<UTexture2D>> Faces;
     UPROPERTY() TArray<TObjectPtr<UStaticMesh>> TileMeshes;
     TArray<FVector> PieceTargets;
@@ -69,7 +67,7 @@ public:
     std::array<std::vector<int>,3> PreviousMelds;
     UPROPERTY() TObjectPtr<USoundBase> ClickSound;
     bool Playing=false,Settings=false,RulesOpen=false,ConfirmQuit=false,ConfirmReady=false,ResultOpen=true;
-    int Selected=-1,SelectedIndex=-1,SeenRevision=-1,HandNumber=0;
+    int Selected=-1,SelectedIndex=-1,HandNumber=0;
     float AiClock=0,Volume=0.65f,AiDelay=0.65f;
     bool Fast=false,TwoClick=true;
     FString Notice;
@@ -102,7 +100,6 @@ private:
     TArray<FString> SearchRecords;
     void BuildScene();
     AActor* Piece(int Tile,FVector Position,FRotator Rotation,bool Back=false,FVector Scale=FVector::OneVector);
-    FVector CameraLocation;
     bool Smoke=false;
     bool SmokeLayout=false;
     bool SmokeAsyncChecked=false;

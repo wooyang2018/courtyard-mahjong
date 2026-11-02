@@ -1,4 +1,0 @@
-[2026.10.24-05.28.41:233][  0]LogPython: SALON_IMPORTED SalonTable extent=<Struct 'Vector' (0x000001FD7B3AA698) {x: 80.000008, y: 65.000008, z: 4.677500}>
-[2026.10.24-05.28.41:962][  0]LogPython: SALON_IMPORTED SalonRoom extent=<Struct 'Vector' (0x000001FD055B37D8) {x: 250.000015, y: 250.000015, z: 50.049999}>
-[2026.10.24-05.28.41:963][  0]LogPython: SALON_IMPORT_COMPLETE
-[2026.10.24-05.28.41:963][  0]LogInit: Display: Warning/Error Summary (Unique only)

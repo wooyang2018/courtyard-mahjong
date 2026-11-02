@@ -55,7 +55,6 @@ Counts Count(const std::vector<int>& hand);
 Win Evaluate(const Player& player, int winningTile, bool selfDraw, bool afterKong, bool robKong, const Rules& rules = {});
 std::vector<int> Waits(const Player& player);
 int Shanten(const std::vector<int>& hand, int meldCount);
-Action Decide(const Observation& view);
 Action DecideLegacy(const Observation& view);
 std::string TileName(int tile);
 std::string ActionName(Kind kind);

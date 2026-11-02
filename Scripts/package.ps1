@@ -1,7 +1,7 @@
 param([string]$ArchiveDirectory='')
 $ErrorActionPreference = 'Stop'
 $taskProject = Split-Path $PSScriptRoot -Parent
-if(!$ArchiveDirectory){$ArchiveDirectory=Join-Path $taskProject 'Builds'}
+if(!$ArchiveDirectory){$ArchiveDirectory=Join-Path $taskProject 'Builds/Current'}
 $taskEditors = Get-CimInstance Win32_Process -Filter "Name='UnrealEditor.exe'" | Where-Object { $_.CommandLine -like '*QuanDaJiaoTi.uproject*' }
 if ($taskEditors) { throw 'Close this project editor before rebuilding its loaded module.' }
 # UBT's Live Coding mutex is keyed by UnrealEditor.exe, shared by unrelated projects.
