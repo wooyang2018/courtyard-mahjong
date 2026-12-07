@@ -28,6 +28,16 @@ UE 5.8.1 三人地方麻将：Windows 离线单机，你与竹影、松风两名
 - 教学默认开启：电脑弃牌后显示候选动作计算并暂停，点击“继续对局”；“关闭教学”可连续正常打牌。左侧“决策回放”浏览本局历史，不会撤销或重复执行动作。讲解含电脑自身手牌信息，是教学视角。
 - 向听、进张张数上限、公开威胁、实际快速弃牌分 Q、采样净收益分别标示；没有完成采样时不会编造数字。公式及误差说明可在讲解面板向下滚动查看。详见 `docs/教学决策与桌面布局.md`。
 
+## 从 GitHub 继续开发
+
+公开仓库：[wooyang2018/courtyard-mahjong](https://github.com/wooyang2018/courtyard-mahjong)。游戏标题仍是「拳打脚踢」，工程文件仍是 `QuanDaJiaoTi.uproject`。
+
+```powershell
+git clone https://github.com/wooyang2018/courtyard-mahjong.git
+```
+
+clone 后需要本机安装 Unreal Engine 5.8。仓库不包含 `Binaries/`、`Intermediate/`、`DerivedDataCache/`、`Saved/` 和 `Builds/`，这些目录会在编译或打包时重新生成。先按本机安装位置修改 `Scripts/` 里的引擎路径（本仓库脚本默认 `D:/Software/UE_5.8`），再运行 `Scripts/build-editor.ps1` 编译编辑器模块。需要可直接双击运行的包时，再运行 `Scripts/package.ps1`。
+
 ## 开发与复现
 
 目录维护见 [工程目录与维护](docs/工程目录与维护.md)，测试入口见 [Tests/README](Tests/README.md)。`Scripts/clean-generated.ps1` 预览可清理产物，加 `-Apply` 执行；运行测试或基准期间不要清理 `Tests/bin`。
